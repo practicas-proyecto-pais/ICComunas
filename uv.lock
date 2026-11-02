@@ -387,7 +387,7 @@ wheels = [
 ]
 
 [[package]]
-name = "icc"
+name = "iccomunas"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
