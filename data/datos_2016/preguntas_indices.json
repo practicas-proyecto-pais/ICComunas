@@ -1,0 +1,222 @@
+{
+    "1": {
+        "Pregunta": "En la ciudad operan empresas con tecnología de punta, a nivel internacional.",
+        "Subsistema": "Economía",
+        "Sentido": "positivo"
+    },
+    "2": {
+        "Pregunta": "En los sectores productivos de la ciudad existen empresas líderes a nivel mundial en su sector.",
+        "Subsistema": "Economía",
+        "Sentido": "positivo"
+    },
+    "3": {
+        "Pregunta": "Las empresas grandes se abastecen de insumos intermedios a través de la economía local.",
+        "Subsistema": "Economía",
+        "Sentido": "positivo"
+    },
+    "4": {
+        "Pregunta": "Es frecuente que las empresas de menor tamaño de la ciudad, logren crecer.",
+        "Subsistema": "Economía",
+        "Sentido": "positivo"
+    },
+    "5": {
+        "Pregunta": "Esta ciudad proyecta una imagen de ciudad exitosa.",
+        "Subsistema": "Economía",
+        "Sentido": "positivo"
+    },
+    "6": {
+        "Pregunta": "Esta ciudad es atractiva para vivir, estudiar y trabajar.",
+        "Subsistema": "Economía",
+        "Sentido": "positivo"
+    },
+    "7": {
+        "Pregunta": "En esta ciudad existe un alto nivel de coordinación de proyectos de desarrollo entre el gobierno central, regional y local.",
+        "Subsistema": "Gobernanza",
+        "Sentido": "positivo"
+    },
+    "8": {
+        "Pregunta": "En la ciudad hay acuerdos transversales y en el tiempo, en torno a los proyectos claves.",
+        "Subsistema": "Gobernanza",
+        "Sentido": "positivo"
+    },
+    "9": {
+        "Pregunta": "La ciudad tiene una visión para su desarrollo, que es estable en el tiempo y que representa a los diversos actores sociales.",
+        "Subsistema": "Gobernanza",
+        "Sentido": "positivo"
+    },
+    "10": {
+        "Pregunta": "En la ciudad existe un Proyecto de Desarrollo que involucra aspectos económicos, urbanos, medioambientales y sociales.",
+        "Subsistema": "Gobernanza",
+        "Sentido": "positivo"
+    },
+    "11": {
+        "Pregunta": "Las conversaciones entre los actores relevantes para el desarrollo de la ciudad son eficaces.",
+        "Subsistema": "Gobernanza",
+        "Sentido": "positivo"
+    },
+    "12": {
+        "Pregunta": "En la ciudad existen mecanismos para incorporar la opinión de la comunidad en los proyectos de desarrollo.",
+        "Subsistema": "Gobernanza",
+        "Sentido": "positivo"
+    },
+    "13": {
+        "Pregunta": "La ciudad cuenta con las capacidades (humanas y de recursos) para ejecutar los proyectos de su desarrollo.",
+        "Subsistema": "Gobernanza",
+        "Sentido": "positivo"
+    },
+    "14": {
+        "Pregunta": "La ciudad realiza una adecuada gestión de sustentabilidad ambiental.",
+        "Subsistema": "Gobernanza",
+        "Sentido": "positivo"
+    },
+    "15": {
+        "Pregunta": "En esta ciudad, ¿qué sectores o actividades emergentes identifica usted?",
+        "Subsistema": "Gobernanza",
+        "Sentido": null
+    },
+    "16": {
+        "Pregunta": "En la ciudad existen casos de emprendedores exitosos que son reconocidos como modelos a seguir.",
+        "Subsistema": "Innovación",
+        "Sentido": "positivo"
+    },
+    "17": {
+        "Pregunta": "Hay medios de comunicación (radio, televisión, diarios) en la ciudad, que incluyen como parte importante de sus contenidos noticias de emprendedores de la zona.",
+        "Subsistema": "Innovación",
+        "Sentido": "positivo"
+    },
+    "18": {
+        "Pregunta": "Frecuentemente se desarrollan en la ciudad eventos relacionados al fomento del emprendimiento.",
+        "Subsistema": "Innovación",
+        "Sentido": "positivo"
+    },
+    "19": {
+        "Pregunta": "Existe vinculación entre las universidades y empresas para generar innovaciones.",
+        "Subsistema": "Innovación",
+        "Sentido": "positivo"
+    },
+    "20": {
+        "Pregunta": "Las posibilidades de emprendimiento e innovación atraen talentos.",
+        "Subsistema": "Innovación",
+        "Sentido": "positivo"
+    },
+    "21": {
+        "Pregunta": "Las redes de mentores o grupos de empresarios ayudan a orientar y apoyar a los nuevos emprendedores.",
+        "Subsistema": "Innovación",
+        "Sentido": "positivo"
+    },
+    "22": {
+        "Pregunta": "En la ciudad existen espacios de co-work donde los emprendedores pueden ir a trabajar y conectar con otros emprendedores.",
+        "Subsistema": "Innovación",
+        "Sentido": "positivo"
+    },
+    "23": {
+        "Pregunta": "Las relaciones laborales de las empresas con sus trabajadores se caracterizan por la horizontalidad, colaboración entre las partes y disposición a la innovación.",
+        "Subsistema": "Innovación",
+        "Sentido": "positivo"
+    },
+    "24": {
+        "Pregunta": "Existe un alto nivel de confianza de la comunidad hacia las empresas de la ciudad.",
+        "Subsistema": "Innovación",
+        "Sentido": "positivo"
+    },
+    "25": {
+        "Pregunta": "Las interacciones entre los actores locales, favorece la difusión de información e ideas.",
+        "Subsistema": "Innovación",
+        "Sentido": "positivo"
+    },
+    "26": {
+        "Pregunta": "La ciudad cuenta con profesionales especialistas que cubren las necesidades tecnológicas avanzadas y de innovación en las empresas.",
+        "Subsistema": "Innovación",
+        "Sentido": "positivo"
+    },
+    "27": {
+        "Pregunta": "Existen centros que trabajan en la frontera del conocimiento, lo que promueve el desarrollo de expertos científicos.",
+        "Subsistema": "Innovación",
+        "Sentido": "positivo"
+    },
+    "28": {
+        "Pregunta": "Los grupos sociales de esta ciudad, se caracterizan por potenciar el surgimiento de nuevos líderes.",
+        "Subsistema": "Sociedad",
+        "Sentido": "positivo"
+    },
+    "29": {
+        "Pregunta": "La ciudad facilita la participación de nuevos líderes.",
+        "Subsistema": "Sociedad",
+        "Sentido": "positivo"
+    },
+    "30": {
+        "Pregunta": "En esta ciudad predomina el valor del esfuerzo como mecanismo para promover el desarrollo individual.",
+        "Subsistema": "Sociedad",
+        "Sentido": "positivo"
+    },
+    "31": {
+        "Pregunta": "En la comunidad existe una alta cohesión social.",
+        "Subsistema": "Sociedad",
+        "Sentido": "positivo"
+    },
+    "32": {
+        "Pregunta": "El nivel de confianza que inspira el gobierno central, es alto en la ciudad.",
+        "Subsistema": "Sociedad",
+        "Sentido": "positivo"
+    },
+    "33": {
+        "Pregunta": "El nivel de confianza que inspira el gobierno local, es alto en la ciudad.",
+        "Subsistema": "Sociedad",
+        "Sentido": "positivo"
+    },
+    "34": {
+        "Pregunta": "Pensando en esta ciudad, se puede confiar en la mayoría de las personas.",
+        "Subsistema": "Sociedad",
+        "Sentido": "positivo"
+    },
+    "35": {
+        "Pregunta": "El nivel de confianza que inspiran las empresas de esta ciudad, es alto.",
+        "Subsistema": "Sociedad",
+        "Sentido": "positivo"
+    },
+    "36": {
+        "Pregunta": "En esta ciudad existe un alto grado de movilidad social.",
+        "Subsistema": "Sociedad",
+        "Sentido": "positivo"
+    },
+    "37": {
+        "Pregunta": "Las relaciones sociales abiertas en la ciudad, atraen a profesionales jóvenes con talento.",
+        "Subsistema": "Sociedad",
+        "Sentido": "positivo"
+    },
+    "38": {
+        "Pregunta": "El costo de vida, el clima y la seguridad de esta ciudad, es atractiva para atraer talento.",
+        "Subsistema": "Urbanismo",
+        "Sentido": "positivo"
+    },
+    "39": {
+        "Pregunta": "La calidad de los servicios de salud, vivienda y educación, es atractiva para atraer talento.",
+        "Subsistema": "Urbanismo",
+        "Sentido": "positivo"
+    },
+    "40": {
+        "Pregunta": "La infraestructura productiva de esta ciudad es adecuada a las necesidades de las empresas y la comunidad.",
+        "Subsistema": "Urbanismo",
+        "Sentido": "positivo"
+    },
+    "41": {
+        "Pregunta": "La ciudad cuenta con un proyecto coherente de ordenamiento del territorio y desarrollo urbano.",
+        "Subsistema": "Urbanismo",
+        "Sentido": "positivo"
+    },
+    "42": {
+        "Pregunta": "El gobierno local se preocupa de mantener en buenas condiciones el entorno de la ciudad (áreas verdes, iluminación, calles, entre otros).",
+        "Subsistema": "Urbanismo",
+        "Sentido": "positivo"
+    },
+    "43": {
+        "Pregunta": "En la ciudad se ven cambios que promueven la cultura y las relaciones entre las personas.",
+        "Subsistema": "Urbanismo",
+        "Sentido": "positivo"
+    },
+    "44": {
+        "Pregunta": "Los niveles de corrupción de esta ciudad, son bajos.",
+        "Subsistema": "Urbanismo",
+        "Sentido": "positivo"
+    }
+}

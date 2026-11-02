@@ -1,0 +1,522 @@
+{
+    "Arica": {
+        "Población": 231611,
+        "Región": "Arica y Parinacota",
+        "Codigo": 15101
+    },
+    "Iquique": {
+        "Población": 196437,
+        "Región": "Tarapacá",
+        "Codigo": 1101
+    },
+    "Alto Hospicio": {
+        "Población": 106078,
+        "Región": "Tarapacá",
+        "Codigo": 1107
+    },
+    "Calama": {
+        "Población": 173691,
+        "Región": "Antofagasta",
+        "Codigo": 2201
+    },
+    "Antofagasta": {
+        "Población": 372325,
+        "Región": "Antofagasta",
+        "Codigo": 2101
+    },
+    "Copiapó": {
+        "Población": 168946,
+        "Región": "Atacama",
+        "Codigo": 3101
+    },
+    "Coquimbo": {
+        "Población": 226223,
+        "Región": "Coquimbo",
+        "Codigo": 4102
+    },
+    "La Serena": {
+        "Población": 212621,
+        "Región": "Coquimbo",
+        "Codigo": 4101
+    },
+    "Andacollo": {
+        "Población": 11348,
+        "Región": "Coquimbo",
+        "Codigo": 4103
+    },
+    "Ovalle": {
+        "Población": 119014,
+        "Región": "Coquimbo",
+        "Codigo": 4301
+    },
+    "Calera": {
+        "Población": 54878,
+        "Región": "Valparaíso",
+        "Codigo": 5502
+    },
+    "Quillota": {
+        "Población": 92482,
+        "Región": "Valparaíso",
+        "Codigo": 5501
+    },
+    "La Cruz": {
+        "Población": 18647,
+        "Región": "Valparaíso",
+        "Codigo": 5504
+    },
+    "Valparaíso": {
+        "Población": 295075,
+        "Región": "Valparaíso",
+        "Codigo": 5101
+    },
+    "Viña Del Mar": {
+        "Población": 321760,
+        "Región": "Valparaíso",
+        "Codigo": 5109
+    },
+    "Quilpué": {
+        "Población": 165284,
+        "Región": "Valparaíso",
+        "Codigo": 5801
+    },
+    "Villa Alemana": {
+        "Población": 134999,
+        "Región": "Valparaíso",
+        "Codigo": 5804
+    },
+    "Concón": {
+        "Población": 47447,
+        "Región": "Valparaíso",
+        "Codigo": 5103
+    },
+    "Limache": {
+        "Población": 45061,
+        "Región": "Valparaíso",
+        "Codigo": 5802
+    },
+    "San Antonio": {
+        "Población": 96360,
+        "Región": "Valparaíso",
+        "Codigo": 5601
+    },
+    "Cartagena": {
+        "Población": 20035,
+        "Región": "Valparaíso",
+        "Codigo": 5603
+    },
+    "Santo Domingo": {
+        "Población": 9177,
+        "Región": "Valparaíso",
+        "Codigo": 5606
+    },
+    "Melipilla": {
+        "Población": 115197,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13501
+    },
+    "Rancagua": {
+        "Población": 232639,
+        "Región": "O'Higgins",
+        "Codigo": 6101
+    },
+    "Machalí": {
+        "Población": 50141,
+        "Región": "O'Higgins",
+        "Codigo": 6108
+    },
+    "Graneros": {
+        "Población": 33227,
+        "Región": "O'Higgins",
+        "Codigo": 6106
+    },
+    "Doñihue": {
+        "Población": 20127,
+        "Región": "O'Higgins",
+        "Codigo": 6105
+    },
+    "Olivar": {
+        "Población": 14823,
+        "Región": "O'Higgins",
+        "Codigo": 6111
+    },
+    "San Fernando": {
+        "Población": 73105,
+        "Región": "O'Higgins",
+        "Codigo": 6301
+    },
+    "Curicó": {
+        "Población": 142662,
+        "Región": "Maule",
+        "Codigo": 7301
+    },
+    "Rauco": {
+        "Población": 9970,
+        "Región": "Maule",
+        "Codigo": 7305
+    },
+    "Talca": {
+        "Población": 231860,
+        "Región": "Maule",
+        "Codigo": 7101
+    },
+    "Maule": {
+        "Población": 45676,
+        "Región": "Maule",
+        "Codigo": 7105
+    },
+    "Linares": {
+        "Población": 90845,
+        "Región": "Maule",
+        "Codigo": 7401
+    },
+    "Chillán": {
+        "Población": 178871,
+        "Región": "Ñuble",
+        "Codigo": 8401
+    },
+    "Chillán Viejo": {
+        "Población": 31502,
+        "Región": "Ñuble",
+        "Codigo": 8406
+    },
+    "San Nicolás": {
+        "Población": 11348,
+        "Región": "Ñuble",
+        "Codigo": 8419
+    },
+    "Concepción": {
+        "Población": 228848,
+        "Región": "Biobío",
+        "Codigo": 8101
+    },
+    "Talcahuano": {
+        "Población": 177567,
+        "Región": "Biobío",
+        "Codigo": 8110
+    },
+    "Chiguayante": {
+        "Población": 97909,
+        "Región": "Biobío",
+        "Codigo": 8103
+    },
+    "Coronel": {
+        "Población": 113850,
+        "Región": "Biobío",
+        "Codigo": 8102
+    },
+    "San Pedro De La Paz": {
+        "Población": 126416,
+        "Región": "Biobío",
+        "Codigo": 8108
+    },
+    "Tomé": {
+        "Población": 55693,
+        "Región": "Biobío",
+        "Codigo": 8111
+    },
+    "Hualpén": {
+        "Población": 106628,
+        "Región": "Biobío",
+        "Codigo": 8112
+    },
+    "Penco": {
+        "Población": 51346,
+        "Región": "Biobío",
+        "Codigo": 8107
+    },
+    "Hualqui": {
+        "Población": 24793,
+        "Región": "Biobío",
+        "Codigo": 8105
+    },
+    "Los Ángeles": {
+        "Población": 193252,
+        "Región": "Biobío",
+        "Codigo": 8301
+    },
+    "Temuco": {
+        "Población": 285487,
+        "Región": "La Araucanía",
+        "Codigo": 9101
+    },
+    "Padre Las Casas": {
+        "Población": 84684,
+        "Región": "La Araucanía",
+        "Codigo": 9112
+    },
+    "Lautaro": {
+        "Población": 36648,
+        "Región": "La Araucanía",
+        "Codigo": 9108
+    },
+    "Vilcún": {
+        "Población": 27349,
+        "Región": "La Araucanía",
+        "Codigo": 9119
+    },
+    "Valdivia": {
+        "Población": 166048,
+        "Región": "Los Ríos",
+        "Codigo": 14101
+    },
+    "Osorno": {
+        "Población": 157389,
+        "Región": "Los Lagos",
+        "Codigo": 10301
+    },
+    "Puerto Montt": {
+        "Población": 239534,
+        "Región": "Los Lagos",
+        "Codigo": 10101
+    },
+    "Puerto Varas": {
+        "Población": 40315,
+        "Región": "Los Lagos",
+        "Codigo": 10109
+    },
+    "Coihaique": {
+        "Población": 59862,
+        "Región": "Aysén",
+        "Codigo": 11101
+    },
+    "Punta Arenas": {
+        "Población": 129555,
+        "Región": "Magallanes y de la Antártica Chilena",
+        "Codigo": 12101
+    },
+    "Maipú": {
+        "Población": 544876,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13119
+    },
+    "Puente Alto": {
+        "Población": 602203,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13201
+    },
+    "La Florida": {
+        "Población": 388119,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13110
+    },
+    "San Bernardo": {
+        "Población": 294019,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13401
+    },
+    "Las Condes": {
+        "Población": 281623,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13114
+    },
+    "Pudahuel": {
+        "Población": 230833,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13124
+    },
+    "Peñalolén": {
+        "Población": 241576,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13122
+    },
+    "La Pintana": {
+        "Población": 211536,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13112
+    },
+    "Quilicura": {
+        "Población": 202151,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13125
+    },
+    "Santiago": {
+        "Población": 344711,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13101
+    },
+    "El Bosque": {
+        "Población": 193185,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13105
+    },
+    "Ñuñoa": {
+        "Población": 216452,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13120
+    },
+    "Cerro Navia": {
+        "Población": 158046,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13103
+    },
+    "Recoleta": {
+        "Población": 167258,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13127
+    },
+    "Renca": {
+        "Población": 150546,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13128
+    },
+    "La Granja": {
+        "Población": 142862,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13111
+    },
+    "Providencia": {
+        "Población": 145869,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13123
+    },
+    "Estación Central": {
+        "Población": 144188,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13106
+    },
+    "Conchalí": {
+        "Población": 140950,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13104
+    },
+    "Lo Espejo": {
+        "Población": 119842,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13116
+    },
+    "Macul": {
+        "Población": 123506,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13118
+    },
+    "Pedro Aguirre Cerda": {
+        "Población": 122093,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13121
+    },
+    "Colina": {
+        "Población": 117573,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13301
+    },
+    "Lo Prado": {
+        "Población": 112579,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13117
+    },
+    "La Reina": {
+        "Población": 101459,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13113
+    },
+    "Lo Barnechea": {
+        "Población": 101651,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13115
+    },
+    "Quinta Normal": {
+        "Población": 114297,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13126
+    },
+    "San Ramón": {
+        "Población": 99615,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13131
+    },
+    "San Joaquín": {
+        "Población": 104040,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13129
+    },
+    "Huechuraba": {
+        "Población": 94342,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13107
+    },
+    "Vitacura": {
+        "Población": 88065,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13132
+    },
+    "Peñaflor": {
+        "Población": 88139,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13605
+    },
+    "La Cisterna": {
+        "Población": 92289,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13109
+    },
+    "San Miguel": {
+        "Población": 107797,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13130
+    },
+    "Talagante": {
+        "Población": 70043,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13601
+    },
+    "Buin": {
+        "Población": 81760,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13402
+    },
+    "Cerrillos": {
+        "Población": 84437,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13102
+    },
+    "Paine": {
+        "Población": 65603,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13404
+    },
+    "Independencia": {
+        "Población": 81755,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13108
+    },
+    "Lampa": {
+        "Población": 82249,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13302
+    },
+    "Padre Hurtado": {
+        "Población": 54541,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13604
+    },
+    "Isla De Maipo": {
+        "Población": 34563,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13603
+    },
+    "El Monte": {
+        "Población": 34986,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13602
+    },
+    "Curacaví": {
+        "Población": 29288,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13503
+    },
+    "Calera De Tango": {
+        "Población": 24097,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13403
+    },
+    "Pirque": {
+        "Población": 21595,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13202
+    },
+    "San José De Maipo": {
+        "Población": 14922,
+        "Región": "Metropolitana de Santiago",
+        "Codigo": 13203
+    }
+}
