@@ -2,14 +2,14 @@
 
 from typing import Literal
 
-from . import io
+from . import _io
+from ._tipos import UNIDAD_TERRITORIAL, Metadatos, Ruta
 from .analisis_robustez import AnalisisRobustez
 from .clustering import Clustering
 from .indices import Indices
 from .matriz_datos import MatrizDatos
 from .pca import PCA
 from .reduccion import Reduccion
-from .tipos import UNIDAD_TERRITORIAL, Metadatos, Ruta
 
 COLUMNAS_EXTERNAS = ["Unidad Territorial", "Variable", "Subsistema", "Valor"]
 COLUMNAS_ENCUESTA = ["Unidad Territorial", "Pregunta", "Valor"]
@@ -57,8 +57,8 @@ class ICC:
     ) -> None:
         """Cargar las fuentes y crear las etapas del análisis del ICC."""
         self.filtrar_nan = filtrar_nan
-        self.datos_externos = io.leer_csv(datos_externos, COLUMNAS_EXTERNAS)
-        self.datos_encuesta = io.leer_csv(datos_encuesta, COLUMNAS_ENCUESTA)
+        self.datos_externos = _io.leer_csv(datos_externos, COLUMNAS_EXTERNAS)
+        self.datos_encuesta = _io.leer_csv(datos_encuesta, COLUMNAS_ENCUESTA)
 
         if filtrar_nan:
             self.datos_externos = self.datos_externos.dropna(
@@ -68,9 +68,9 @@ class ICC:
                 subset=COLUMNAS_ENCUESTA
             ).reset_index(drop=True)
 
-        self.preguntas_indices = io.leer_metadatos(preguntas_indices)
+        self.preguntas_indices = _io.leer_metadatos(preguntas_indices)
         self.datos_comunas = self._filtrar_datos_comunas(
-            io.leer_metadatos(datos_comunas)
+            _io.leer_metadatos(datos_comunas)
         )
 
         self.matriz = MatrizDatos(self)

@@ -8,8 +8,8 @@ from typing import TYPE_CHECKING, Literal, cast
 import numpy as np
 import pandas as pd
 
-from . import io
-from .tipos import (
+from . import _io
+from ._tipos import (
     NIVELES_VARIABLE,
     UNIDAD_TERRITORIAL,
     Sentido,
@@ -70,7 +70,7 @@ class MatrizDatos:
     @staticmethod
     def _preparar_claves(datos: pd.DataFrame, claves: list[str]) -> pd.DataFrame:
         """Validar y limpiar los identificadores de una fuente larga."""
-        io.validar_columnas(datos, [*claves, "Valor"])
+        _io.validar_columnas(datos, [*claves, "Valor"])
 
         resultado = datos.copy()
         for clave in claves:
@@ -157,7 +157,7 @@ class MatrizDatos:
         datos_externos = self._preparar_claves(
             self._normalizar_atributos(self.padre.datos_externos), CLAVES_EXTERNAS
         )
-        datos_externos["Valor"] = io.tratar_datos_no_validos(
+        datos_externos["Valor"] = _io.tratar_datos_no_validos(
             datos_externos["Valor"], invalidos
         )
 
@@ -234,7 +234,7 @@ class MatrizDatos:
         datos = datos.drop(columns="Pregunta").join(
             atributos_internos, on="Variable", validate="many_to_one"
         )
-        valores = io.tratar_datos_no_validos(datos["Valor"], invalidos)
+        valores = _io.tratar_datos_no_validos(datos["Valor"], invalidos)
 
         fuera_rango = valores.notna() & ~valores.between(1, 7)
         if fuera_rango.any() and invalidos == "error":

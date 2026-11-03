@@ -8,7 +8,7 @@ from typing import cast
 import numpy as np
 import pandas as pd
 
-from .tipos import Metadatos, Ruta, TipoDatoInvalido, ValorMetadato
+from ._tipos import Metadatos, Ruta, TipoDatoInvalido, ValorMetadato
 
 
 def leer_csv(ruta: Ruta, columnas: Sequence[str] = ()) -> pd.DataFrame:
