@@ -35,29 +35,33 @@ class MatrizDatos:
 
     Attributes
     ----------
-    matriz_externa, matriz_interna : pandas.DataFrame or None
-        Matrices con comunas en filas y columnas identificadas por
-        `(subsistema, fuente, variable, sentido)`. Las fuentes se denominan
-        `Externa` y `Encuesta`. Las ausencias se conservan como NaN.
     matriz_completa, matriz_completa_normalizada : pandas.DataFrame or None
-        Unión de fuentes y puntajes orientados al intervalo [0, 100].
+        Unión de fuentes y puntajes orientados al intervalo [0, 100], con columnas
+        identificadas por (Subsistema, Fuente, Variable, Sentido).
     atributos : pandas.DataFrame
         Atributos disponibles para cada variable de la matriz construida.
     parametros_normalizacion : pandas.DataFrame
         Límites, sentidos y motivos de exclusión de la última normalización.
     """
 
+    # Matrices y metadatos públicos utilizados por las etapas de análisis
+    matriz_completa: pd.DataFrame | None
+    matriz_completa_normalizada: pd.DataFrame | None
+    atributos: pd.DataFrame
+
+    # Registro público de límites y exclusiones de la normalización
+    parametros_normalizacion: pd.DataFrame
+
+    # Metadatos necesarios para ensamblar las fuentes y notificar cambios al ICC
+    _atributos_variables_externas: pd.DataFrame
+    _atributos_variables_internas: pd.DataFrame
+
     def __init__(self, padre: ICC) -> None:
         """Inicializar las matrices y metadatos del estudio."""
         self.padre = padre
 
-        # Matrices de datos
-        self.matriz_externa: pd.DataFrame | None = None
-        self.matriz_interna: pd.DataFrame | None = None
-        self.matriz_completa: pd.DataFrame | None = None
-        self.matriz_completa_normalizada: pd.DataFrame | None = None
-
-        # Datos extra
+        self.matriz_completa = None
+        self.matriz_completa_normalizada = None
         self.atributos = pd.DataFrame()
         self.parametros_normalizacion = pd.DataFrame()
         self._atributos_variables_externas = pd.DataFrame()
@@ -178,7 +182,6 @@ class MatrizDatos:
         atributos_externos = self._extraer_atributos(datos_externos, "Externa")
         matriz = self._pivotar(datos_externos, tipo_fuente="Externa")
 
-        self.matriz_externa = matriz
         self._atributos_variables_externas = atributos_externos.reindex(matriz.columns)
         self._restablecer_matrices()
         self.padre.hiperparametros.fuente_externa = invalidos
@@ -254,7 +257,6 @@ class MatrizDatos:
         atributos_internos = self._extraer_atributos(datos, "Encuesta")
         matriz = self._pivotar(datos, tipo_fuente="Encuesta")
 
-        self.matriz_interna = matriz
         self._atributos_variables_internas = atributos_internos.reindex(matriz.columns)
         self._restablecer_matrices()
         self.padre.hiperparametros.fuente_interna = invalidos

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from copy import deepcopy
+from logging import getLogger
 from typing import TYPE_CHECKING, cast
 
 import numpy as np
@@ -16,6 +17,8 @@ from .hiperparametros import ParametrosSeleccion
 
 if TYPE_CHECKING:
     from .icc import ICC
+
+logger = getLogger(__name__)
 
 
 class Reduccion:
@@ -35,17 +38,14 @@ class Reduccion:
     en filas como en columnas.
     """
 
+    # Selección pública que consumen PCA, clustering, índices y robustez.
     matriz_seleccionada: pd.DataFrame | None
-    variables_seleccionadas: tuple[Variable, ...]
 
-    matriz_covarianza: pd.DataFrame | None
+    # Diagnósticos públicos para revisar relaciones y decidir exclusiones
     matriz_correlacion: pd.DataFrame | None
-    observaciones_correlacion: pd.DataFrame | None
-
     informacion_mutua: pd.DataFrame | None
-    informacion_normalizada: pd.DataFrame | None
-    observaciones_informacion: pd.DataFrame | None
-    maximo_informacion: float | None
+    pares_correlacion: pd.DataFrame
+    pares_informacion: pd.DataFrame
 
     def __init__(self, padre: ICC) -> None:
         """Inicializar el diagnóstico de redundancias del estudio."""
@@ -55,20 +55,24 @@ class Reduccion:
     def _restablecer_resultados(self) -> None:
         """Restablecer matrices, pares candidatos y selección de variables."""
         self.matriz_seleccionada = None
-        self.variables_seleccionadas = ()
-
-        # Análisis de correlación
-        self.matriz_covarianza = None
         self.matriz_correlacion = None
-        self.observaciones_correlacion = None
         self.pares_correlacion = pd.DataFrame()
-
-        # Análisis de información
         self.informacion_mutua = None
-        self.informacion_normalizada = None
-        self.observaciones_informacion = None
-        self.maximo_informacion = None
         self.pares_informacion = pd.DataFrame()
+
+    @property
+    def variables_seleccionadas(self) -> tuple[Variable, ...]:
+        """Identificadores de la matriz seleccionada actual."""
+        if self.matriz_seleccionada is None:
+            return ()
+        return tuple(cast(list[Variable], self.matriz_seleccionada.columns.to_list()))
+
+    @property
+    def informacion_normalizada(self) -> pd.DataFrame | None:
+        """Información relativa derivada de los nats de la información mutua."""
+        if self.informacion_mutua is None:
+            return None
+        return self._normalizar_informacion(self.informacion_mutua)[0]
 
     # =====================================================================================================
     # UTILIDADES
@@ -166,7 +170,7 @@ class Reduccion:
         tipo_tratamiento: TipoTratamientoReduccion = "incluir_incompletos",
     ) -> pd.DataFrame:
         """
-        Calcular covarianza muestral y correlación de Pearson.
+        Calcular correlación de Pearson y ordenar los pares candidatos.
 
         Parameters
         ----------
@@ -191,12 +195,10 @@ class Reduccion:
         datos = self._obtener_datos_reduccion(tipo_tratamiento)
         correlacion = datos.corr(min_periods=min_observaciones)
 
-        self.matriz_covarianza = datos.cov(min_periods=min_observaciones, ddof=1)
         self.matriz_correlacion = correlacion
-
-        self.observaciones_correlacion = self._contar_observaciones_pares(datos)
+        observaciones = self._contar_observaciones_pares(datos)
         self.pares_correlacion = self._ordenar_pares(
-            correlacion, self.observaciones_correlacion, umbral, absoluto=True
+            correlacion, observaciones, umbral, absoluto=True
         )
         self.padre.hiperparametros.correlacion = {
             "umbral": umbral,
@@ -251,8 +253,9 @@ class Reduccion:
         -----
         La escala relativa depende del conjunto de variables; un valor de uno
         no garantiza dependencia fuerte ni equivale a una correlación de uno.
-        Se conservan informacion_mutua en nats y maximo_informacion como divisor
-        (None si no hay pares estimables). Cada pareja se estima una sola vez.
+        informacion_mutua conserva los nats e informacion_normalizada se deriva
+        al consultarla. El divisor se registra a nivel DEBUG, con None si no hay
+        pares estimables. Cada pareja se estima una sola vez.
         """
         self._validar_parametros(umbral, min_observaciones, normalizado=normalizar)
         self._validar_estimador_informacion(n_neighbors, semilla)
@@ -264,13 +267,12 @@ class Reduccion:
         normalizada, maximo = self._normalizar_informacion(mutua)
 
         self.informacion_mutua = mutua
-        self.informacion_normalizada = normalizada
-        self.maximo_informacion = maximo
-        self.observaciones_informacion = self._contar_observaciones_pares(datos)
+        logger.debug("Máximo de información mutua entre pares estimables: %s", maximo)
+        observaciones = self._contar_observaciones_pares(datos)
 
         resultado = normalizada if normalizar else mutua
         self.pares_informacion = self._ordenar_pares(
-            resultado, self.observaciones_informacion, umbral, absoluto=False
+            resultado, observaciones, umbral, absoluto=False
         )
         self.padre.hiperparametros.informacion = {
             "n_neighbors": n_neighbors,
@@ -397,7 +399,6 @@ class Reduccion:
             raise ValueError("Debe conservar al menos una variable.")
 
         self.matriz_seleccionada = datos.loc[:, columnas].copy()
-        self.variables_seleccionadas = tuple(columnas)
         self.padre._restablecer_desde("seleccion")
         self.padre.hiperparametros.seleccion = deepcopy(
             ParametrosSeleccion(
