@@ -10,8 +10,8 @@ from typing import Literal
 type Ruta = str | Path
 
 
-"""Identificador formado por subsistema, fuente, nombre y sentido declarado"""
-type Variable = tuple[str, str, str, str | None]
+"""Identificador formado por subsistema, fuente, nombre, sentido y categoría"""
+type Variable = tuple[str, str, str, str | None, str | float | None]
 
 
 """Sentido de mejora del indicador: positivo o negativo"""
@@ -44,3 +44,9 @@ valores NaN (estudio de reducción)
 type TipoTratamientoReduccion = Literal[
     "incluir_incompletos", "exigir_completos", "excluir_incompletos"
 ]
+
+
+type TipoAgregacion = Literal["propagar", "error", "renormalizar"]
+
+
+type Categoria = tuple[str, str]

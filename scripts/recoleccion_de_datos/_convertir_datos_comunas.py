@@ -21,6 +21,7 @@ COLUMNAS = (
     "Subsistema",
     "Valor",
     "Sentido",
+    "Categoría",
     "Año",
     "Periodo",
     "ID Indicador",
@@ -83,7 +84,7 @@ def _fuente(valor: object) -> CeldaCSV:
 
 
 def _fila(nombre: str, año: int, registro: ObjetoJSON) -> dict[str, CeldaCSV]:
-    """Validar la observación comunal y seleccionar las once columnas del CSV."""
+    """Validar la observación comunal y seleccionar las columnas del CSV."""
     nivel = registro.get("NIVEL")
     if nivel is not None and nivel != "comuna":
         raise ValueError(f"El registro de {nombre} en {año} no es de nivel comunal.")
@@ -104,6 +105,7 @@ def _fila(nombre: str, año: int, registro: ObjetoJSON) -> dict[str, CeldaCSV]:
         "Subsistema": _celda(registro.get("TEMA"), "TEMA"),
         "Valor": _celda(valor, "VALOR"),
         "Sentido": "NaN",
+        "Categoría": "NaN",
         "Año": año,
         "Fuente": _fuente(registro.get("FUENTE")),
     }

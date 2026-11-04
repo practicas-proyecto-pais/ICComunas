@@ -34,7 +34,7 @@ class Reduccion:
     Notes
     -----
     Las matrices de asociación identifican un indicador en cada eje mediante
-    (Subsistema, Fuente, Variable, Sentido). Los nombres de estos niveles aparecen tanto
+    (Subsistema, Fuente, Variable, Sentido, Categoría). Los nombres de estos niveles aparecen tanto
     en filas como en columnas.
     """
 
@@ -429,7 +429,7 @@ class Reduccion:
         Returns
         -------
         list of tuple
-            Identificadores (subsistema, fuente, variable, sentido), sin repetidos
+            Identificadores (subsistema, fuente, variable, sentido, categoría), sin repetidos
             y en orden de aparición por fila. Una tabla vacía devuelve [].
 
         Notes
@@ -457,14 +457,20 @@ class Reduccion:
             for identificador in fila:
                 if (
                     not isinstance(identificador, tuple)
-                    or len(identificador) != 4
+                    or len(identificador) != 5
                     or not all(isinstance(campo, str) for campo in identificador[:3])
                     or not (
                         identificador[3] is None or isinstance(identificador[3], str)
                     )
+                    or not (
+                        identificador[4] is None
+                        or isinstance(identificador[4], str)
+                        or isinstance(identificador[4], float)
+                        and np.isnan(identificador[4])
+                    )
                 ):
                     raise ValueError(
-                        "Cada variable debe ser un identificador de cuatro atributos."
+                        "Cada variable debe ser un identificador de cinco atributos."
                     )
 
                 variable = cast(Variable, identificador)

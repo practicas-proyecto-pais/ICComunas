@@ -37,7 +37,7 @@ class MatrizDatos:
     ----------
     matriz_completa, matriz_completa_normalizada : pandas.DataFrame or None
         Unión de fuentes y puntajes orientados al intervalo [0, 100], con columnas
-        identificadas por (Subsistema, Fuente, Variable, Sentido).
+        identificadas por (Subsistema, Fuente, Variable, Sentido, Categoría).
     atributos : pandas.DataFrame
         Atributos disponibles para cada variable de la matriz construida.
     parametros_normalizacion : pandas.DataFrame
@@ -135,8 +135,8 @@ class MatrizDatos:
         """Unificar los atributos compartidos sin aceptar alias ambiguos."""
         equivalencias = {
             "sentido": "Sentido",
-            "categoría": "categoria",
-            "categoria": "categoria",
+            "categoría": "Categoría",
+            "categoria": "Categoría",
         }
 
         columnas = cast(list[str], atributos.columns.to_list())
@@ -149,6 +149,26 @@ class MatrizDatos:
         if resultado.columns.has_duplicates:
             raise ValueError("Hay atributos duplicados tras unificar sus nombres.")
 
+        return resultado
+
+    @staticmethod
+    def _preparar_categoria(datos: pd.DataFrame) -> pd.DataFrame:
+        """Conservar las categorías declaradas y las asignaciones pendientes."""
+        resultado = datos.copy()
+        if "Categoría" not in resultado:
+            resultado["Categoría"] = np.nan
+
+        categorias = resultado["Categoría"]
+        if not categorias.dropna().map(lambda valor: isinstance(valor, str)).all():
+            raise ValueError("Las categorías deben ser textos o valores nulos.")
+
+        resultado["Categoría"] = (
+            categorias.astype("string")
+            .str.strip()
+            .replace("", pd.NA)
+            .astype(object)
+            .where(lambda valores: valores.notna(), np.nan)
+        )
         return resultado
 
     def tratar_fuente_externa(self, *, invalidos: TipoDatoInvalido) -> pd.DataFrame:
@@ -179,6 +199,7 @@ class MatrizDatos:
             )
 
         datos_externos = self._preparar_sentido(datos_externos, invalidos)
+        datos_externos = self._preparar_categoria(datos_externos)
         atributos_externos = self._extraer_atributos(datos_externos, "Externa")
         matriz = self._pivotar(datos_externos, tipo_fuente="Externa")
 
@@ -254,6 +275,7 @@ class MatrizDatos:
 
         datos["Valor"] = valores.mask(fuera_rango)
         datos = self._preparar_sentido(datos, invalidos)
+        datos = self._preparar_categoria(datos)
         atributos_internos = self._extraer_atributos(datos, "Encuesta")
         matriz = self._pivotar(datos, tipo_fuente="Encuesta")
 
@@ -307,7 +329,7 @@ class MatrizDatos:
         -------
         pandas.DataFrame
             Matriz sobre las unidades presentes en las fuentes seleccionadas.
-            Columnas identificadas por (Subsistema, Fuente, Variable, Sentido).
+            Columnas identificadas por (Subsistema, Fuente, Variable, Sentido, Categoría).
             El registro JSON aporta metadatos sin agregar filas. Se alinean
             nombres exactos, sin desagregar ciudades o agrupaciones en comunas.
         """

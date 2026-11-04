@@ -59,7 +59,7 @@ def obtener_matriz(padre: ICC, matriz: pd.DataFrame | None = None) -> pd.DataFra
     padre : ICC
         Estudio que contiene las matrices.
     matriz : pandas.DataFrame, optional
-        Puntajes alternativos, con los mismos cuatro niveles de identificadores.
+        Puntajes alternativos, con los mismos cinco niveles de identificadores.
 
     Returns
     -------
@@ -78,9 +78,7 @@ def obtener_matriz(padre: ICC, matriz: pd.DataFrame | None = None) -> pd.DataFra
         not isinstance(matriz.columns, pd.MultiIndex)
         or list(matriz.columns.names) != NIVELES_VARIABLE
     ):
-        raise ValueError(
-            "Se requieren columnas (Subsistema, Fuente, Variable, Sentido)."
-        )
+        raise ValueError(f"Se requieren columnas {tuple(NIVELES_VARIABLE)}.")
 
     resultado = preparar_matriz(matriz, permitir_nan=True)
     observados = resultado.to_numpy(dtype=float)
