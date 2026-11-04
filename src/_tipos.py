@@ -3,7 +3,6 @@
 from pathlib import Path
 from typing import Literal
 
-
 # Data
 
 
@@ -34,6 +33,14 @@ type Metadatos = dict[str, dict[str, ValorMetadato]]
 type TipoDatoInvalido = Literal["error", "faltante"]
 
 
-NIVELES_VARIABLE = ["Subsistema", "Fuente", "Variable", "Sentido"]
-UNIDAD_TERRITORIAL = "Unidad Territorial"
-NIVELES_CATEGORIA = ["Subsistema", "Categoría"]
+"""Tipo de tratamiento para trabajar con matrices que incluyen valores NaN"""
+type TipoTratamientoFaltantes = Literal["exigir_completos", "excluir_incompletos"]
+
+
+"""
+Tipo de tratamiento para trabajar con matrices que incluyen
+valores NaN (estudio de reducción)
+"""
+type TipoTratamientoReduccion = Literal[
+    "incluir_incompletos", "exigir_completos", "excluir_incompletos"
+]

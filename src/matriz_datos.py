@@ -3,23 +3,23 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from copy import deepcopy
 from typing import TYPE_CHECKING, Literal, cast
 
 import numpy as np
 import pandas as pd
 
 from . import _io
+from ._constantes import NIVELES_VARIABLE, UNIDAD_TERRITORIAL
 from ._tipos import (
-    NIVELES_VARIABLE,
-    UNIDAD_TERRITORIAL,
     Sentido,
     TipoDatoInvalido,
     Variable,
 )
+from .hiperparametros import ParametrosNormalizacion
 
 if TYPE_CHECKING:
     from .icc import ICC
-
 
 CLAVES_EXTERNAS = [UNIDAD_TERRITORIAL, "Subsistema", "Variable"]
 
@@ -62,6 +62,14 @@ class MatrizDatos:
         self.parametros_normalizacion = pd.DataFrame()
         self._atributos_variables_externas = pd.DataFrame()
         self._atributos_variables_internas = pd.DataFrame()
+
+    def _restablecer_matrices(self) -> None:
+        """Restablecer las matrices derivadas y los resultados dependientes de los datos de entrada."""
+        self.matriz_completa = None
+        self.matriz_completa_normalizada = None
+        self.atributos = pd.DataFrame()
+        self.parametros_normalizacion = pd.DataFrame()
+        self.padre._restablecer_desde("matriz")
 
     # =====================================================================================================
     # TRATAMIENTO DE FUENTES EXTERNAS E INTERNAS
@@ -173,6 +181,7 @@ class MatrizDatos:
         self.matriz_externa = matriz
         self._atributos_variables_externas = atributos_externos.reindex(matriz.columns)
         self._restablecer_matrices()
+        self.padre.hiperparametros.fuente_externa = invalidos
 
         return matriz.copy()
 
@@ -248,6 +257,7 @@ class MatrizDatos:
         self.matriz_interna = matriz
         self._atributos_variables_internas = atributos_internos.reindex(matriz.columns)
         self._restablecer_matrices()
+        self.padre.hiperparametros.fuente_interna = invalidos
 
         return matriz.copy()
 
@@ -322,6 +332,11 @@ class MatrizDatos:
         self.matriz_completa_normalizada = None
         self.parametros_normalizacion = pd.DataFrame()
 
+        self.padre.hiperparametros.matriz = {
+            "incluir_externos": incluir_externos,
+            "incluir_encuesta": incluir_encuesta,
+            "invalidos": invalidos,
+        }
         return matriz.copy()
 
     def normalizar_matriz(
@@ -388,6 +403,9 @@ class MatrizDatos:
         self.matriz_completa_normalizada = matriz
         self.parametros_normalizacion = parametros
         self.padre._restablecer_desde("matriz")
+        self.padre.hiperparametros.normalizacion = deepcopy(
+            ParametrosNormalizacion(limites=limites, constantes=constantes)
+        )
 
         return matriz.copy()
 
@@ -514,11 +532,3 @@ class MatrizDatos:
         if self.matriz_completa is None:
             raise RuntimeError("Primero construya la matriz de datos.")
         return self.matriz_completa.notna().mean().rename("Cobertura")
-
-    def _restablecer_matrices(self) -> None:
-        """Restablecer las matrices derivadas y los resultados dependientes de los datos de entrada."""
-        self.matriz_completa = None
-        self.matriz_completa_normalizada = None
-        self.atributos = pd.DataFrame()
-        self.parametros_normalizacion = pd.DataFrame()
-        self.padre._restablecer_desde("matriz")
