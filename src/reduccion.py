@@ -38,7 +38,7 @@ class Reduccion:
     en filas como en columnas.
     """
 
-    # Selección pública que consumen PCA, clustering, índices y robustez.
+    # Selección pública que consumen PCA, índices y robustez.
     matriz_seleccionada: pd.DataFrame | None
 
     # Diagnósticos públicos para revisar relaciones y decidir exclusiones
@@ -378,7 +378,7 @@ class Reduccion:
         Returns
         -------
         pandas.DataFrame
-            Selección que utilizarán PCA, clustering e índices, conservando
+            Selección que utilizarán PCA e índices, conservando
             intacta la matriz normalizada y su información de cobertura.
         """
         datos = self._obtener_datos_reduccion("incluir_incompletos")

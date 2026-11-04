@@ -39,7 +39,8 @@ class MatrizDatos:
         Unión de fuentes y puntajes orientados al intervalo [0, 100], con columnas
         identificadas por (Subsistema, Fuente, Variable, Sentido, Categoría).
     atributos : pandas.DataFrame
-        Atributos disponibles para cada variable de la matriz construida.
+        Descripción y otros metadatos de referencia por variable, sin incorporarlos
+        a sus identificadores ni a los valores numéricos.
     parametros_normalizacion : pandas.DataFrame
         Límites, sentidos y motivos de exclusión de la última normalización.
     """
@@ -137,6 +138,8 @@ class MatrizDatos:
             "sentido": "Sentido",
             "categoría": "Categoría",
             "categoria": "Categoría",
+            "descripción": "Descripción",
+            "descripcion": "Descripción",
         }
 
         columnas = cast(list[str], atributos.columns.to_list())
@@ -148,6 +151,9 @@ class MatrizDatos:
         resultado = atributos.rename(columns=nombres)
         if resultado.columns.has_duplicates:
             raise ValueError("Hay atributos duplicados tras unificar sus nombres.")
+
+        if "Descripción" not in resultado:
+            resultado["Descripción"] = np.nan
 
         return resultado
 
@@ -231,7 +237,7 @@ class MatrizDatos:
             metadatos = metadatos.rename(
                 columns={columna: columna.lower() for columna in atributos}
             )
-        return metadatos.set_index(NIVELES_VARIABLE)
+        return MatrizDatos._normalizar_atributos(metadatos).set_index(NIVELES_VARIABLE)
 
     def tratar_fuente_interna(self, *, invalidos: TipoDatoInvalido) -> pd.DataFrame:
         """

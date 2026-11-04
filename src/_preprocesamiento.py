@@ -129,39 +129,3 @@ def tratar_faltantes(
         raise ValueError("Se requieren al menos dos observaciones completas.")
 
     return resultado
-
-
-def estandarizar_matriz(
-    matriz: pd.DataFrame, *, excluir_constantes: bool = False
-) -> tuple[pd.DataFrame, pd.Series, pd.Series]:
-    """
-    Centrar y escalar con la desviación estándar muestral.
-
-    Parameters
-    ----------
-    matriz : pandas.DataFrame
-        Matriz completa con al menos dos observaciones.
-    excluir_constantes : bool, default=False
-        Excluir columnas constantes; en caso contrario se rechazan.
-
-    Returns
-    -------
-    tuple
-        Matriz estandarizada, medias y desviaciones de las columnas conservadas.
-    """
-    medias = matriz.mean()
-    desviaciones = matriz.std(ddof=1)
-
-    constantes = desviaciones.eq(0) | ~np.isfinite(desviaciones)
-    if constantes.any() and not excluir_constantes:
-        raise ValueError(
-            f"Variables sin variación en el ajuste: {list(matriz.columns[constantes])}."
-        )
-
-    columnas = matriz.columns[~constantes]
-    if len(columnas) == 0:
-        raise ValueError("No quedan características con variación.")
-
-    medias, desviaciones = medias.loc[columnas], desviaciones.loc[columnas]
-
-    return matriz.loc[:, columnas].sub(medias).div(desviaciones), medias, desviaciones
