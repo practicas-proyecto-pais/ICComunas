@@ -14,6 +14,7 @@ from ._constantes import NIVELES_VARIABLE, UNIDAD_TERRITORIAL
 from ._tipos import (
     Sentido,
     TipoDatoInvalido,
+    TuplaVariable,
     Variable,
 )
 from .hiperparametros import ParametrosNormalizacion
@@ -190,7 +191,7 @@ class MatrizDatos:
         -------
         pandas.DataFrame
             Matriz externa. Se rechazan observaciones repetidas de una misma
-            variable y comuna; su agregación requiere una decisión previa.
+            variable y comuna. Su agregación requiere una decisión previa.
         """
         datos_externos = self._preparar_claves(
             self._normalizar_atributos(self.padre.datos_externos), CLAVES_EXTERNAS
@@ -405,29 +406,31 @@ class MatrizDatos:
             raise ValueError("constantes debe ser 'excluir' o 'error'.")
 
         referencias = dict(limites or {})
-        variables = cast(list[Variable], self.matriz_completa.columns.to_list())
+        variables = [
+            Variable.desde_tupla(clave) for clave in self.matriz_completa.columns
+        ]
 
         desconocidas = referencias.keys() - set(variables)
         if desconocidas:
-            raise ValueError(f"Variables desconocidas: {sorted(desconocidas)}.")
+            raise ValueError(f"Variables desconocidas: {list(desconocidas)}.")
 
-        columnas: dict[Variable, pd.Series] = {}  # Puntajes por variable
-        registros: dict[Variable, dict[str, str | float | None]] = {}
+        columnas: dict[TuplaVariable, pd.Series] = {}  # Puntajes por variable
+        registros: list[dict[str, str | float | None]] = []
 
         for variable in variables:
             puntajes, registro = self._normalizar_variable(
                 variable, referencias, constantes
             )
-            registros[variable] = registro
+            registros.append(registro)
             if puntajes is not None:
-                columnas[variable] = puntajes
+                columnas[variable.como_tupla()] = puntajes
 
         matriz = pd.DataFrame(columnas, index=self.matriz_completa.index)
         matriz.columns = pd.MultiIndex.from_tuples(
             list(columnas), names=NIVELES_VARIABLE
         )
 
-        parametros = pd.DataFrame.from_dict(registros, orient="index")
+        parametros = pd.DataFrame(registros)
         parametros.index = self.matriz_completa.columns
 
         self.matriz_completa_normalizada = matriz
@@ -449,7 +452,7 @@ class MatrizDatos:
         if self.matriz_completa is None:
             raise RuntimeError("Primero construya la matriz de datos.")
 
-        valores = self.matriz_completa[variable]
+        valores = self.matriz_completa[variable.como_tupla()]
 
         sentido = self._sentido_variable(variable)
 
@@ -483,7 +486,7 @@ class MatrizDatos:
 
     def _sentido_variable(self, variable: Variable) -> Sentido | None:
         """Leer y validar el sentido declarado en el identificador de la fuente."""
-        sentido = variable[3]
+        sentido = variable.sentido
         if pd.isna(sentido):
             return None
 

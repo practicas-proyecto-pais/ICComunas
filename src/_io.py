@@ -3,15 +3,16 @@
 import csv
 import json
 from collections.abc import Sequence
+from pathlib import Path
 from typing import cast
 
 import numpy as np
 import pandas as pd
 
-from ._tipos import Metadatos, Ruta, TipoDatoInvalido, ValorMetadato
+from ._tipos import Metadatos, TipoDatoInvalido, ValorMetadato
 
 
-def leer_csv(ruta: Ruta, columnas: Sequence[str] = ()) -> pd.DataFrame:
+def leer_csv(ruta: str | Path, columnas: Sequence[str] = ()) -> pd.DataFrame:
     """
     Leer una fuente en formato largo conservando los identificadores como texto.
 
@@ -49,7 +50,7 @@ def _rechazar_claves_duplicadas(pares: list[tuple[str, object]]) -> dict[str, ob
     return resultado
 
 
-def leer_metadatos(ruta: Ruta) -> Metadatos:
+def leer_metadatos(ruta: str | Path) -> Metadatos:
     """
     Leer metadatos organizados por identificador. Pueden ser comunas o índices de preguntas.
 

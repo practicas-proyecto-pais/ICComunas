@@ -99,16 +99,17 @@ CAMPOS_COMUNA = frozenset(
 
 @dataclass(frozen=True, kw_only=True)
 class ConfiguracionDescarga:
-    """Parámetros de consulta, selección temporal y escritura.
+    """
+    Parámetros de consulta, selección temporal y escritura.
 
     Parameters
     ----------
     archivo_salida : pathlib.Path
         JSON de destino, sustituido únicamente al finalizar correctamente.
     años : tuple of int, optional
-        Años seleccionados; None conserva todos los períodos disponibles.
+        Años seleccionados. None conserva todos los períodos disponibles.
     codigos_comunas : tuple of str, optional
-        Códigos CUT de cinco dígitos; None selecciona todas las comunas.
+        Códigos CUT de cinco dígitos. None selecciona todas las comunas.
     espera_media : float
         Media del tiempo entre consultas, en segundos.
     espera_varianza : float
@@ -118,14 +119,14 @@ class ConfiguracionDescarga:
     max_reintentos : int
         Reintentos por errores de red, HTTP 408, 429 o 5xx.
     espera_reintento : float
-        Base del retroceso exponencial; también se respeta Retry-After.
+        Base del retroceso exponencial. También se respeta Retry-After.
     semilla : int, optional
         Semilla para reproducir las esperas lognormales.
     directorio_cache : pathlib.Path, optional
-        Caché de indicadores por versión publicada; None la desactiva.
+        Caché de indicadores por versión publicada. None la desactiva.
     año_periodos_compuestos : {'inicio', 'fin'}
         Extremo que determina el año de temporadas y horizontes. No se reparten
-        ni se duplican valores entre años; se conserva el período original.
+        ni se duplican valores entre años. Se conserva el período original.
     url_api : str
         Dirección base de la API v1.
     """

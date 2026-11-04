@@ -220,8 +220,8 @@ def convertir_datos_comunas(
     aceptan listas por año o bloques con DATOS. Se mantienen los períodos
     originales sin agregar observaciones mensuales o de varios años. Los
     metadatos constantes y SIN_PERIODO no se exportan. Los valores null se
-    escriben como NaN. La ausencia parcial de comunas se informa en el registro;
-    si falta un año completo o hay registros inválidos, no se sustituye el CSV.
+    escriben como NaN. La ausencia parcial de comunas se informa en el registro.
+    Si falta un año completo o hay registros inválidos, no se sustituye el CSV.
     """
     if not años or any(type(año) is not int or not 1 <= año <= 9999 for año in años):
         raise ValueError("años debe contener enteros entre 1 y 9999.")

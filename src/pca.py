@@ -49,7 +49,7 @@ class PCA:
     unidades_excluidas: tuple[str, ...]
     modelo: PCAPrince | None
 
-    # Selección y signos propios del ICC; las estadísticas se derivan de Prince.
+    # Selección y signos propios del ICC; las estadísticas se derivan de Prince
     _posiciones_espectro: list[int]
     _signos_componentes: pd.Series
 
@@ -260,7 +260,7 @@ class PCA:
             / 100,
             1.0,
         )
-        acumulada[-1] = 1.0  # Permite alcanzar el objetivo 1 pese al redondeo.
+        acumulada[-1] = 1.0  # Permite alcanzar el objetivo 1 pese al redondeo
         cantidad_minima = min(
             int(np.searchsorted(acumulada, varianza_minima)) + 1, len(autovalores)
         )
@@ -276,7 +276,9 @@ class PCA:
 
         # Fijamos los signos de cada eje
         pivotes = np.argmax(np.abs(coeficientes), axis=0)
-        signos = np.where(coeficientes[pivotes, np.arange(cantidad_minima)] < 0, -1.0, 1.0)
+        signos = np.where(
+            coeficientes[pivotes, np.arange(cantidad_minima)] < 0, -1.0, 1.0
+        )
 
         # Guardamos el modelo PCA completo
         self.modelo = modelo
@@ -354,14 +356,16 @@ class PCA:
         if nivel == "subsistema":
             resultado = resultado.groupby(level="Subsistema", sort=False).sum()
         elif nivel == "categoria":
+            variables = [Variable.desde_tupla(clave) for clave in resultado.index]
             if categorias is None:
                 categorias = {
-                    variable: variable[4]
-                    for variable in resultado.index
-                    if isinstance(variable[4], str) and variable[4].strip()
+                    variable: variable.categoria
+                    for variable in variables
+                    if isinstance(variable.categoria, str)
+                    and variable.categoria.strip()
                 }
 
-            if set(categorias) != set(resultado.index):
+            if set(categorias) != set(variables):
                 raise ValueError("Complete Categoría para cada variable del PCA.")
 
             if any(
@@ -371,7 +375,7 @@ class PCA:
                 raise ValueError("Las categorías del PCA no pueden estar vacías.")
 
             resultado.index = pd.MultiIndex.from_tuples(
-                [(variable[0], categorias[variable]) for variable in resultado.index],
+                [(variable.subsistema, categorias[variable]) for variable in variables],
                 names=NIVELES_CATEGORIA,
             )
             resultado = resultado.groupby(level=NIVELES_CATEGORIA, sort=False).sum()

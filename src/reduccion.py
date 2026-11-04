@@ -38,7 +38,7 @@ class Reduccion:
     en filas como en columnas.
     """
 
-    # Selección pública que consumen PCA, índices y robustez.
+    # Selección pública que consumen PCA, índices y robustez
     matriz_seleccionada: pd.DataFrame | None
 
     # Diagnósticos públicos para revisar relaciones y decidir exclusiones
@@ -65,7 +65,9 @@ class Reduccion:
         """Identificadores de la matriz seleccionada actual."""
         if self.matriz_seleccionada is None:
             return ()
-        return tuple(cast(list[Variable], self.matriz_seleccionada.columns.to_list()))
+        return tuple(
+            Variable.desde_tupla(clave) for clave in self.matriz_seleccionada.columns
+        )
 
     @property
     def informacion_normalizada(self) -> pd.DataFrame | None:
@@ -81,7 +83,7 @@ class Reduccion:
     @staticmethod
     def _clave_variable(variable: Variable) -> tuple[str, ...]:
         """Ordenar identificadores sin depender de la disposición de las columnas."""
-        return tuple(str(campo) for campo in variable)
+        return tuple(str(campo) for campo in variable.como_tupla())
 
     def _obtener_datos_reduccion(
         self, tipo_tratamiento: TipoTratamientoReduccion
@@ -141,8 +143,10 @@ class Reduccion:
                 if np.isfinite(valor) and (umbral is None or magnitud >= umbral):
                     registros.append(
                         {
-                            "variable_a": variable_a,
-                            "variable_b": valores_pares.columns[posicion_b],
+                            "variable_a": Variable.desde_tupla(variable_a),
+                            "variable_b": Variable.desde_tupla(
+                                valores_pares.columns[posicion_b]
+                            ),
                             "valor": valor,
                             "magnitud": magnitud,
                             "observaciones": int(
@@ -187,8 +191,8 @@ class Reduccion:
         Returns
         -------
         pandas.DataFrame
-            Correlaciones. Los pares candidatos se guardan en pares_correlacion;
-            las variables no se eliminan automáticamente.
+            Correlaciones. Los pares candidatos se guardan en pares_correlacion.
+            Las variables no se eliminan automáticamente.
         """
         self._validar_parametros(umbral, min_observaciones)
 
@@ -222,22 +226,23 @@ class Reduccion:
         min_observaciones: int = 4,
         tipo_tratamiento: TipoTratamientoReduccion = "incluir_incompletos",
     ) -> pd.DataFrame:
-        """Estimar información mutua continua mediante vecinos cercanos.
+        """
+        Estimar información mutua continua mediante vecinos cercanos.
 
         Parameters
         ----------
         n_neighbors : int, default=3
-            Vecinos del estimador; entero positivo, menor que la muestra por par.
+            Vecinos del estimador (entero positivo, menor que la muestra por par).
         semilla : int, optional, default=0
             Semilla de las perturbaciones que resuelven empates. None no la fija.
         normalizar : bool, default=True
-            Con True, dividir por el máximo entre pares distintos estimables;
-            un máximo nulo conserva ceros. Con False, devolver nats.
+            Con True, dividir por el máximo entre pares distintos estimables.
+            Un máximo nulo conserva ceros. Con False, devolver nats.
         umbral : float, optional
             Corte de candidatos. Sin corte se listan todos los pares estimables.
             En nats no hay una cota máxima universal.
         min_observaciones : int, default=4
-            Mínimo de observaciones comunes; se exige además n_neighbors + 1.
+            Mínimo de observaciones comunes. Se exige además n_neighbors + 1.
         tipo_tratamiento : {'incluir_incompletos', 'excluir_incompletos', 'exigir_completos'}, default='incluir_incompletos'
             Con 'incluir_incompletos' se conservan las filas con NaN y cada
             asociación usa las observaciones disponibles en ambas variables.
@@ -251,7 +256,7 @@ class Reduccion:
 
         Notes
         -----
-        La escala relativa depende del conjunto de variables; un valor de uno
+        La escala relativa depende del conjunto de variables. Un valor de uno
         no garantiza dependencia fuerte ni equivale a una correlación de uno.
         informacion_mutua conserva los nats e informacion_normalizada se deriva
         al consultarla. El divisor se registra a nivel DEBUG, con None si no hay
@@ -306,7 +311,7 @@ class Reduccion:
     ) -> pd.DataFrame:
         """Estimar cada par continuo en un orden estable."""
         mutua = pd.DataFrame(np.nan, index=datos.columns, columns=datos.columns)
-        variables = cast(list[Variable], datos.columns.to_list())
+        variables = [Variable.desde_tupla(clave) for clave in datos.columns]
         posiciones = sorted(
             range(len(variables)),
             key=lambda posicion: cls._clave_variable(variables[posicion]),
@@ -371,9 +376,9 @@ class Reduccion:
 
         Parameters
         ----------
-        excluir : sequence of tuple or pandas.MultiIndex, optional
-            Identificadores (subsistema, fuente, variable, sentido) a excluir del
-            total normalizado. Sin exclusiones se seleccionan todas las variables.
+        excluir : sequence of Variable or pandas.MultiIndex, optional
+            Variables a excluir del total normalizado. Sin exclusiones se
+            seleccionan todas las variables.
 
         Returns
         -------
@@ -383,8 +388,11 @@ class Reduccion:
         """
         datos = self._obtener_datos_reduccion("incluir_incompletos")
 
-        variables = cast(list[Variable], datos.columns.to_list())
-        solicitadas: list[Variable] = [] if excluir is None else list(excluir)
+        variables = [Variable.desde_tupla(clave) for clave in datos.columns]
+        if isinstance(excluir, pd.MultiIndex):
+            solicitadas = [Variable.desde_tupla(clave) for clave in excluir]
+        else:
+            solicitadas = [] if excluir is None else list(excluir)
 
         if len(solicitadas) != len(set(solicitadas)) or set(solicitadas) - set(
             variables
@@ -394,7 +402,9 @@ class Reduccion:
             )
 
         excluidas = set(solicitadas)
-        columnas = [variable for variable in variables if variable not in excluidas]
+        columnas = [
+            variable.como_tupla() for variable in variables if variable not in excluidas
+        ]
         if not columnas:
             raise ValueError("Debe conservar al menos una variable.")
 
@@ -402,7 +412,7 @@ class Reduccion:
         self.padre._restablecer_desde("seleccion")
         self.padre.hiperparametros.seleccion = deepcopy(
             ParametrosSeleccion(
-                excluir=None if excluir is None else list(excluir),
+                excluir=None if excluir is None else solicitadas,
             )
         )
 
@@ -428,8 +438,8 @@ class Reduccion:
 
         Returns
         -------
-        list of tuple
-            Identificadores (subsistema, fuente, variable, sentido, categoría), sin repetidos
+        list of Variable
+            Identificadores con atributos explícitos, sin repetidos
             y en orden de aparición por fila. Una tabla vacía devuelve [].
 
         Notes
@@ -455,25 +465,11 @@ class Reduccion:
         vistas: set[Variable] = set()
         for fila in tabla.loc[:, list(columnas)].itertuples(index=False, name=None):
             for identificador in fila:
-                if (
-                    not isinstance(identificador, tuple)
-                    or len(identificador) != 5
-                    or not all(isinstance(campo, str) for campo in identificador[:3])
-                    or not (
-                        identificador[3] is None or isinstance(identificador[3], str)
-                    )
-                    or not (
-                        identificador[4] is None
-                        or isinstance(identificador[4], str)
-                        or isinstance(identificador[4], float)
-                        and np.isnan(identificador[4])
-                    )
-                ):
-                    raise ValueError(
-                        "Cada variable debe ser un identificador de cinco atributos."
-                    )
-
-                variable = cast(Variable, identificador)
+                variable = (
+                    identificador
+                    if isinstance(identificador, Variable)
+                    else Variable.desde_tupla(identificador)
+                )
                 if variable not in vistas:
                     vistas.add(variable)
                     variables.append(variable)
