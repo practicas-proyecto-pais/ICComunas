@@ -1,541 +1,541 @@
-Unidad Territorial,Variable,Subsistema,Valor,Sentido
-Arica,TASA PARTICIPACION,Economía,0.7581559735,positivo
-Arica,PROFESIONALES 2535,Economía,0.24477127,positivo
-Arica,INGRESOS,Economía,382357.0,positivo
-Arica,ESCOLARIDAD,Economía,11.75,positivo
-Arica,NACIMIENTO,Economía,19.88679294,positivo
-Arica,CRECIMIENTO,Economía,0.1208791209,positivo
-Arica,BANCOS,Economía,0.07771651605,positivo
-Arica,VENTAS,Economía,0.108161451703633,positivo
-Arica,EMPLEADORES,Economía,0.001076717654,positivo
-Arica,ELECIONES,Gobernanza,0.3343923447,positivo
-Arica,TRASPARENCIA,Gobernanza,0.9425,positivo
-Arica,EFICIENCIA,Gobernanza,58.6632206900475,positivo
-Arica,INTERNET,Sociedad,725.643428,positivo
-Arica,HOTELES,Sociedad,14.95179417,positivo
-Arica,GINI,Sociedad,0.4362,negativo
-Arica,CLASE MEDIA,Sociedad,61.86,positivo
-Arica,MIGRACION,Sociedad,0.03717440018,positivo
-Arica,PASAPORTE,Sociedad,30.60303699,positivo
-Arica,CALIDAD,Urbanismo,42.4,positivo
-Arica,EQUIPAMIENTO,Urbanismo,48.3292854445192,positivo
-Iquique,TASA PARTICIPACION,Economía,0.748309246,positivo
-Iquique,PROFESIONALES 2535,Economía,0.2389483839,positivo
-Iquique,INGRESOS,Economía,551792.6834,positivo
-Iquique,ESCOLARIDAD,Economía,12.0023299,positivo
-Iquique,NACIMIENTO,Economía,24.74588037,positivo
-Iquique,CRECIMIENTO,Economía,0.2224123753,positivo
-Iquique,BANCOS,Economía,0.1388360908,positivo
-Iquique,VENTAS,Economía,1.28129716666539,positivo
-Iquique,EMPLEADORES,Economía,0.004390883783,positivo
-Iquique,ELECIONES,Gobernanza,0.3836003146,positivo
-Iquique,TRASPARENCIA,Gobernanza,0.7788940747,positivo
-Iquique,EFICIENCIA,Gobernanza,57.6362584667403,positivo
-Iquique,INTERNET,Sociedad,939.9633076,positivo
-Iquique,HOTELES,Sociedad,13.97286085,positivo
-Iquique,GINI,Sociedad,0.4254205173,negativo
-Iquique,CLASE MEDIA,Sociedad,60.85964117,positivo
-Iquique,MIGRACION,Sociedad,0.09433736433,positivo
-Iquique,PASAPORTE,Sociedad,36.98990133,positivo
-Iquique,CALIDAD,Urbanismo,39.05581641,positivo
-Iquique,EQUIPAMIENTO,Urbanismo,36.6102878757464,positivo
-Calama,TASA PARTICIPACION,Economía,0.734888332,positivo
-Calama,PROFESIONALES 2535,Economía,0.2115997152,positivo
-Calama,INGRESOS,Economía,589985.0,positivo
-Calama,ESCOLARIDAD,Economía,11.19,positivo
-Calama,NACIMIENTO,Economía,16.69631702,positivo
-Calama,CRECIMIENTO,Economía,0.2258064516,positivo
-Calama,BANCOS,Economía,0.2878675349,positivo
-Calama,VENTAS,Economía,0.329656126802792,positivo
-Calama,EMPLEADORES,Economía,0.001432031392,positivo
-Calama,ELECIONES,Gobernanza,0.3176834035,positivo
-Calama,TRASPARENCIA,Gobernanza,0.525,positivo
-Calama,EFICIENCIA,Gobernanza,50.3259154178471,positivo
-Calama,INTERNET,Sociedad,818.9946514,positivo
-Calama,HOTELES,Sociedad,17.02448601,positivo
-Calama,GINI,Sociedad,0.4698,negativo
-Calama,CLASE MEDIA,Sociedad,63.65,positivo
-Calama,MIGRACION,Sociedad,0.1519825437,positivo
-Calama,PASAPORTE,Sociedad,34.15260434,positivo
-Calama,CALIDAD,Urbanismo,44.5,positivo
-Calama,EQUIPAMIENTO,Urbanismo,50.5376197784126,positivo
-Antofagasta,TASA PARTICIPACION,Economía,0.7587839242,positivo
-Antofagasta,PROFESIONALES 2535,Economía,0.3168206211,positivo
-Antofagasta,INGRESOS,Economía,655541.0,positivo
-Antofagasta,ESCOLARIDAD,Economía,12.58,positivo
-Antofagasta,NACIMIENTO,Economía,23.6997247,positivo
-Antofagasta,CRECIMIENTO,Economía,0.1239554318,positivo
-Antofagasta,BANCOS,Economía,0.08594641778,positivo
-Antofagasta,VENTAS,Economía,0.244154134537963,positivo
-Antofagasta,EMPLEADORES,Economía,0.0009451585533,positivo
-Antofagasta,ELECIONES,Gobernanza,0.3623256731,positivo
-Antofagasta,TRASPARENCIA,Gobernanza,0.9335,positivo
-Antofagasta,EFICIENCIA,Gobernanza,28.9526626963959,positivo
-Antofagasta,INTERNET,Sociedad,982.1204593,positivo
-Antofagasta,HOTELES,Sociedad,12.87316189,positivo
-Antofagasta,GINI,Sociedad,0.4625,negativo
-Antofagasta,CLASE MEDIA,Sociedad,57.45,positivo
-Antofagasta,MIGRACION,Sociedad,0.02332908078,positivo
-Antofagasta,PASAPORTE,Sociedad,46.87571342,positivo
-Antofagasta,CALIDAD,Urbanismo,53.7,positivo
-Antofagasta,EQUIPAMIENTO,Urbanismo,34.1175753827986,positivo
-Copiapó,TASA PARTICIPACION,Economía,0.7643405628,positivo
-Copiapó,PROFESIONALES 2535,Economía,0.2352061223,positivo
-Copiapó,INGRESOS,Economía,548814.0,positivo
-Copiapó,ESCOLARIDAD,Economía,11.57,positivo
-Copiapó,NACIMIENTO,Economía,20.46215951,positivo
-Copiapó,CRECIMIENTO,Economía,0.1269230769,positivo
-Copiapó,BANCOS,Economía,0.1479762764,positivo
-Copiapó,VENTAS,Economía,1.36673248392626,positivo
-Copiapó,EMPLEADORES,Economía,0.001573418636,positivo
-Copiapó,ELECIONES,Gobernanza,0.3776863491,positivo
-Copiapó,TRASPARENCIA,Gobernanza,0.9293,positivo
-Copiapó,EFICIENCIA,Gobernanza,21.5366760342446,positivo
-Copiapó,INTERNET,Sociedad,983.5805524,positivo
-Copiapó,HOTELES,Sociedad,16.80418595,positivo
-Copiapó,GINI,Sociedad,0.4217,negativo
-Copiapó,CLASE MEDIA,Sociedad,63.26,positivo
-Copiapó,MIGRACION,Sociedad,0.1493317391,positivo
-Copiapó,PASAPORTE,Sociedad,33.0283049,positivo
-Copiapó,CALIDAD,Urbanismo,53.4,positivo
-Copiapó,EQUIPAMIENTO,Urbanismo,44.6110372797022,positivo
-Coquimbo-La Serena,TASA PARTICIPACION,Economía,0.7756550756,positivo
-Coquimbo-La Serena,PROFESIONALES 2535,Economía,0.2626820329,positivo
-Coquimbo-La Serena,INGRESOS,Economía,447932.7931,positivo
-Coquimbo-La Serena,ESCOLARIDAD,Economía,11.80144885,positivo
-Coquimbo-La Serena,NACIMIENTO,Economía,20.41795501,positivo
-Coquimbo-La Serena,CRECIMIENTO,Economía,0.1238325037,positivo
-Coquimbo-La Serena,BANCOS,Economía,0.1155062729,positivo
-Coquimbo-La Serena,VENTAS,Economía,0.31397782104995,positivo
-Coquimbo-La Serena,EMPLEADORES,Economía,0.001360131863,positivo
-Coquimbo-La Serena,ELECIONES,Gobernanza,0.3731533428,positivo
-Coquimbo-La Serena,TRASPARENCIA,Gobernanza,0.9310118505,positivo
-Coquimbo-La Serena,EFICIENCIA,Gobernanza,35.8746966165547,positivo
-Coquimbo-La Serena,INTERNET,Sociedad,1010.071258,positivo
-Coquimbo-La Serena,HOTELES,Sociedad,14.84255606,positivo
-Coquimbo-La Serena,GINI,Sociedad,0.432990058,negativo
-Coquimbo-La Serena,CLASE MEDIA,Sociedad,62.52060299,positivo
-Coquimbo-La Serena,MIGRACION,Sociedad,0.3584195304,positivo
-Coquimbo-La Serena,PASAPORTE,Sociedad,32.69271777,positivo
-Coquimbo-La Serena,CALIDAD,Urbanismo,48.82695095,positivo
-Coquimbo-La Serena,EQUIPAMIENTO,Urbanismo,42.9120538756081,positivo
-Ovalle,TASA PARTICIPACION,Economía,0.7697905241,positivo
-Ovalle,PROFESIONALES 2535,Economía,0.2323393805,positivo
-Ovalle,INGRESOS,Economía,409943.0,positivo
-Ovalle,ESCOLARIDAD,Economía,11.23,positivo
-Ovalle,NACIMIENTO,Economía,13.12450636,positivo
-Ovalle,CRECIMIENTO,Economía,0.0,positivo
-Ovalle,BANCOS,Economía,0.100828474,positivo
-Ovalle,VENTAS,Economía,0.814346462925772,positivo
-Ovalle,EMPLEADORES,Economía,0.002186918956,positivo
-Ovalle,ELECIONES,Gobernanza,0.4304328596,positivo
-Ovalle,TRASPARENCIA,Gobernanza,0.1995,positivo
-Ovalle,EFICIENCIA,Gobernanza,51.5254784469149,positivo
-Ovalle,INTERNET,Sociedad,942.216882,positivo
-Ovalle,HOTELES,Sociedad,4.671719294,positivo
-Ovalle,GINI,Sociedad,0.4141,negativo
-Ovalle,CLASE MEDIA,Sociedad,68.37,positivo
-Ovalle,MIGRACION,Sociedad,0.01493101652,positivo
-Ovalle,PASAPORTE,Sociedad,15.59480397,positivo
-Ovalle,CALIDAD,Urbanismo,42.4,positivo
-Ovalle,EQUIPAMIENTO,Urbanismo,56.0222551955721,positivo
-Calera,TASA PARTICIPACION,Economía,0.7695363282,positivo
-Calera,PROFESIONALES 2535,Economía,0.2203894885,positivo
-Calera,INGRESOS,Economía,343689.0,positivo
-Calera,ESCOLARIDAD,Economía,11.28,positivo
-Calera,NACIMIENTO,Economía,15.8897919,positivo
-Calera,CRECIMIENTO,Economía,-0.05084745763,positivo
-Calera,BANCOS,Economía,0.2004446226,positivo
-Calera,VENTAS,Economía,0.0748354220696992,positivo
-Calera,EMPLEADORES,Economía,0.001076717654,positivo
-Calera,ELECIONES,Gobernanza,0.4309791896,positivo
-Calera,TRASPARENCIA,Gobernanza,0.0665,positivo
-Calera,EFICIENCIA,Gobernanza,47.5114557745017,positivo
-Calera,INTERNET,Sociedad,1009.220453,positivo
-Calera,HOTELES,Sociedad,3.753781114,positivo
-Calera,GINI,Sociedad,0.372,negativo
-Calera,CLASE MEDIA,Sociedad,63.5,positivo
-Calera,MIGRACION,Sociedad,0.09094719195,positivo
-Calera,PASAPORTE,Sociedad,5.448449288,positivo
-Calera,CALIDAD,Urbanismo,47.2,positivo
-Calera,EQUIPAMIENTO,Urbanismo,46.8734748205155,positivo
-Quillota,TASA PARTICIPACION,Economía,0.805262629,positivo
-Quillota,PROFESIONALES 2535,Economía,0.2814238492,positivo
-Quillota,INGRESOS,Economía,387233.8592,positivo
-Quillota,ESCOLARIDAD,Economía,12.01220402,positivo
-Quillota,NACIMIENTO,Economía,18.04209522,positivo
-Quillota,CRECIMIENTO,Economía,0.1359088254,positivo
-Quillota,BANCOS,Economía,0.1439768197,positivo
-Quillota,VENTAS,Economía,0.288350190421716,positivo
-Quillota,EMPLEADORES,Economía,0.006154414545,positivo
-Quillota,ELECIONES,Gobernanza,0.4613628997,positivo
-Quillota,TRASPARENCIA,Gobernanza,0.5385408399,positivo
-Quillota,EFICIENCIA,Gobernanza,47.366640780323,positivo
-Quillota,INTERNET,Sociedad,940.8435242,positivo
-Quillota,HOTELES,Sociedad,5.975038019,positivo
-Quillota,GINI,Sociedad,0.3943686337,negativo
-Quillota,CLASE MEDIA,Sociedad,65.16432794,positivo
-Quillota,MIGRACION,Sociedad,0.8660727292,positivo
-Quillota,PASAPORTE,Sociedad,54.75618425,positivo
-Quillota,CALIDAD,Urbanismo,43.8571516,positivo
-Quillota,EQUIPAMIENTO,Urbanismo,42.9767755470192,positivo
-Gran Valparaíso,TASA PARTICIPACION,Economía,0.7913881656,positivo
-Gran Valparaíso,PROFESIONALES 2535,Economía,0.349590561,positivo
-Gran Valparaíso,INGRESOS,Economía,488237.7575,positivo
-Gran Valparaíso,ESCOLARIDAD,Economía,12.54976905,positivo
-Gran Valparaíso,NACIMIENTO,Economía,18.71584131,positivo
-Gran Valparaíso,CRECIMIENTO,Economía,0.1075270538,positivo
-Gran Valparaíso,BANCOS,Economía,0.1396556745,positivo
-Gran Valparaíso,VENTAS,Economía,-0.0443906384619378,positivo
-Gran Valparaíso,EMPLEADORES,Economía,0.001188737898,positivo
-Gran Valparaíso,ELECIONES,Gobernanza,0.3452776135,positivo
-Gran Valparaíso,TRASPARENCIA,Gobernanza,0.6703153669,positivo
-Gran Valparaíso,EFICIENCIA,Gobernanza,38.7418434524266,positivo
-Gran Valparaíso,INTERNET,Sociedad,951.6573464,positivo
-Gran Valparaíso,HOTELES,Sociedad,16.90328894,positivo
-Gran Valparaíso,GINI,Sociedad,0.4773232573,negativo
-Gran Valparaíso,CLASE MEDIA,Sociedad,59.65107283,positivo
-Gran Valparaíso,MIGRACION,Sociedad,0.3996710915,positivo
-Gran Valparaíso,PASAPORTE,Sociedad,63.24421122,positivo
-Gran Valparaíso,CALIDAD,Urbanismo,47.09181905,positivo
-Gran Valparaíso,EQUIPAMIENTO,Urbanismo,43.9105700196262,positivo
-San Antonio,TASA PARTICIPACION,Economía,0.6958408413,positivo
-San Antonio,PROFESIONALES 2535,Economía,0.1959653785,positivo
-San Antonio,INGRESOS,Economía,361920.2193,positivo
-San Antonio,ESCOLARIDAD,Economía,11.52059942,positivo
-San Antonio,NACIMIENTO,Economía,19.10457745,positivo
-San Antonio,CRECIMIENTO,Economía,0.03857136804,positivo
-San Antonio,BANCOS,Economía,0.1513076163,positivo
-San Antonio,VENTAS,Economía,0.345695527076656,positivo
-San Antonio,EMPLEADORES,Economía,0.001265883617,positivo
-San Antonio,ELECIONES,Gobernanza,0.4579950988,positivo
-San Antonio,TRASPARENCIA,Gobernanza,0.7780015967,positivo
-San Antonio,EFICIENCIA,Gobernanza,59.6330240638259,positivo
-San Antonio,INTERNET,Sociedad,1078.464944,positivo
-San Antonio,HOTELES,Sociedad,12.27184404,positivo
-San Antonio,GINI,Sociedad,0.4236090482,negativo
-San Antonio,CLASE MEDIA,Sociedad,61.75410187,positivo
-San Antonio,MIGRACION,Sociedad,1.076070046,positivo
-San Antonio,PASAPORTE,Sociedad,37.46854394,positivo
-San Antonio,CALIDAD,Urbanismo,35.98958367,positivo
-San Antonio,EQUIPAMIENTO,Urbanismo,66.1425937197191,positivo
-Melipilla,TASA PARTICIPACION,Economía,0.803372675,positivo
-Melipilla,PROFESIONALES 2535,Economía,0.1730979335,positivo
-Melipilla,INGRESOS,Economía,320073.0,positivo
-Melipilla,ESCOLARIDAD,Economía,10.63,positivo
-Melipilla,NACIMIENTO,Economía,21.86688889,positivo
-Melipilla,CRECIMIENTO,Economía,0.07317073171,positivo
-Melipilla,BANCOS,Economía,0.1215309426,positivo
-Melipilla,VENTAS,Economía,0.24049553107498,positivo
-Melipilla,EMPLEADORES,Economía,0.003233148256,positivo
-Melipilla,ELECIONES,Gobernanza,0.4322466591,positivo
-Melipilla,TRASPARENCIA,Gobernanza,0.6158,positivo
-Melipilla,EFICIENCIA,Gobernanza,39.8163926343343,positivo
-Melipilla,INTERNET,Sociedad,929.6769881,positivo
-Melipilla,HOTELES,Sociedad,7.691172513,positivo
-Melipilla,GINI,Sociedad,0.3918,negativo
-Melipilla,CLASE MEDIA,Sociedad,56.43,positivo
-Melipilla,MIGRACION,Sociedad,0.1230153563,positivo
-Melipilla,PASAPORTE,Sociedad,0.0,positivo
-Melipilla,CALIDAD,Urbanismo,42.8,positivo
-Melipilla,EQUIPAMIENTO,Urbanismo,32.2281488102164,positivo
-Rancagua,TASA PARTICIPACION,Economía,0.7742483364,positivo
-Rancagua,PROFESIONALES 2535,Economía,0.2598458404,positivo
-Rancagua,INGRESOS,Economía,483682.6679,positivo
-Rancagua,ESCOLARIDAD,Economía,11.61904795,positivo
-Rancagua,NACIMIENTO,Economía,19.42118265,positivo
-Rancagua,CRECIMIENTO,Economía,0.1070190531,positivo
-Rancagua,BANCOS,Economía,0.1225221323,positivo
-Rancagua,VENTAS,Economía,0.456665372178646,positivo
-Rancagua,EMPLEADORES,Economía,0.002484912748,positivo
-Rancagua,ELECIONES,Gobernanza,0.4448812486,positivo
-Rancagua,TRASPARENCIA,Gobernanza,0.9244501096,positivo
-Rancagua,EFICIENCIA,Gobernanza,47.9910537179914,positivo
-Rancagua,INTERNET,Sociedad,1004.818254,positivo
-Rancagua,HOTELES,Sociedad,11.46864146,positivo
-Rancagua,GINI,Sociedad,0.4475124824,negativo
-Rancagua,CLASE MEDIA,Sociedad,63.03887362,positivo
-Rancagua,MIGRACION,Sociedad,0.4720998637,positivo
-Rancagua,PASAPORTE,Sociedad,5.023407426,positivo
-Rancagua,CALIDAD,Urbanismo,39.52757574,positivo
-Rancagua,EQUIPAMIENTO,Urbanismo,52.1924131489608,positivo
-San Fernando,TASA PARTICIPACION,Economía,0.8019609707,positivo
-San Fernando,PROFESIONALES 2535,Economía,0.1956006367,positivo
-San Fernando,INGRESOS,Economía,386158.0,positivo
-San Fernando,ESCOLARIDAD,Economía,11.25,positivo
-San Fernando,NACIMIENTO,Economía,22.65234936,positivo
-San Fernando,CRECIMIENTO,Economía,0.07692307692,positivo
-San Fernando,BANCOS,Economía,0.191505369,positivo
-San Fernando,VENTAS,Economía,0.515500287963044,positivo
-San Fernando,EMPLEADORES,Economía,0.001996927727,positivo
-San Fernando,ELECIONES,Gobernanza,0.4634954035,positivo
-San Fernando,TRASPARENCIA,Gobernanza,0.0,positivo
-San Fernando,EFICIENCIA,Gobernanza,21.3287999403386,positivo
-San Fernando,INTERNET,Sociedad,1007.277204,positivo
-San Fernando,HOTELES,Sociedad,6.620614185,positivo
-San Fernando,GINI,Sociedad,0.4623,negativo
-San Fernando,CLASE MEDIA,Sociedad,66.49,positivo
-San Fernando,MIGRACION,Sociedad,0.07950208604,positivo
-San Fernando,PASAPORTE,Sociedad,35.74310923,positivo
-San Fernando,CALIDAD,Urbanismo,49.6,positivo
-San Fernando,EQUIPAMIENTO,Urbanismo,50.6476716609087,positivo
-Curicó,TASA PARTICIPACION,Economía,0.8075925002,positivo
-Curicó,PROFESIONALES 2535,Economía,0.1931804173,positivo
-Curicó,INGRESOS,Economía,397086.1321,positivo
-Curicó,ESCOLARIDAD,Economía,10.54935898,positivo
-Curicó,NACIMIENTO,Economía,28.04130196,positivo
-Curicó,CRECIMIENTO,Economía,0.3169483106,positivo
-Curicó,BANCOS,Economía,0.1441375334,positivo
-Curicó,VENTAS,Economía,0.262949059609443,positivo
-Curicó,EMPLEADORES,Economía,0.001027718598,positivo
-Curicó,ELECIONES,Gobernanza,0.4827083583,positivo
-Curicó,TRASPARENCIA,Gobernanza,0.9842120329,positivo
-Curicó,EFICIENCIA,Gobernanza,22.2845987029388,positivo
-Curicó,INTERNET,Sociedad,1004.717228,positivo
-Curicó,HOTELES,Sociedad,11.24927931,positivo
-Curicó,GINI,Sociedad,0.4390156795,negativo
-Curicó,CLASE MEDIA,Sociedad,63.68562949,positivo
-Curicó,MIGRACION,Sociedad,1.20279032,positivo
-Curicó,PASAPORTE,Sociedad,28.71612768,positivo
-Curicó,CALIDAD,Urbanismo,43.27566041,positivo
-Curicó,EQUIPAMIENTO,Urbanismo,57.9922477086029,positivo
-Talca,TASA PARTICIPACION,Economía,0.8031996526,positivo
-Talca,PROFESIONALES 2535,Economía,0.2545463308,positivo
-Talca,INGRESOS,Economía,461796.8203,positivo
-Talca,ESCOLARIDAD,Economía,11.58564251,positivo
-Talca,NACIMIENTO,Economía,19.14706561,positivo
-Talca,CRECIMIENTO,Economía,0.1634918389,positivo
-Talca,BANCOS,Economía,0.1261097659,positivo
-Talca,VENTAS,Economía,0.204801781509365,positivo
-Talca,EMPLEADORES,Economía,0.001554294034,positivo
-Talca,ELECIONES,Gobernanza,0.478969651,positivo
-Talca,TRASPARENCIA,Gobernanza,0.9308863643,positivo
-Talca,EFICIENCIA,Gobernanza,49.4487781762308,positivo
-Talca,INTERNET,Sociedad,982.193301,positivo
-Talca,HOTELES,Sociedad,9.663611207,positivo
-Talca,GINI,Sociedad,0.4679565764,negativo
-Talca,CLASE MEDIA,Sociedad,62.27769644,positivo
-Talca,MIGRACION,Sociedad,0.1151149142,positivo
-Talca,PASAPORTE,Sociedad,29.28268765,positivo
-Talca,CALIDAD,Urbanismo,44.11034244,positivo
-Talca,EQUIPAMIENTO,Urbanismo,65.7230572478469,positivo
-Linares,TASA PARTICIPACION,Economía,0.8041295198,positivo
-Linares,PROFESIONALES 2535,Economía,0.2170382888,positivo
-Linares,INGRESOS,Economía,343022.0,positivo
-Linares,ESCOLARIDAD,Economía,10.57,positivo
-Linares,NACIMIENTO,Economía,21.32203203,positivo
-Linares,CRECIMIENTO,Economía,0.1531531532,positivo
-Linares,BANCOS,Economía,0.1431008861,positivo
-Linares,VENTAS,Economía,1.02761396294108,positivo
-Linares,EMPLEADORES,Economía,0.001914393125,positivo
-Linares,ELECIONES,Gobernanza,0.4755440496,positivo
-Linares,TRASPARENCIA,Gobernanza,0.943,positivo
-Linares,EFICIENCIA,Gobernanza,19.6157554176949,positivo
-Linares,INTERNET,Sociedad,996.4114701,positivo
-Linares,HOTELES,Sociedad,6.131322582,positivo
-Linares,GINI,Sociedad,0.4397,negativo
-Linares,CLASE MEDIA,Sociedad,62.34,positivo
-Linares,MIGRACION,Sociedad,0.1426165447,positivo
-Linares,PASAPORTE,Sociedad,22.73102537,positivo
-Linares,CALIDAD,Urbanismo,46.2,positivo
-Linares,EQUIPAMIENTO,Urbanismo,56.7380273269085,positivo
-Chillán,TASA PARTICIPACION,Economía,0.7920058531,positivo
-Chillán,PROFESIONALES 2535,Economía,0.2415345034,positivo
-Chillán,INGRESOS,Economía,365602.8994,positivo
-Chillán,ESCOLARIDAD,Economía,11.35560263,positivo
-Chillán,NACIMIENTO,Economía,19.32609,positivo
-Chillán,CRECIMIENTO,Economía,0.1748931024,positivo
-Chillán,BANCOS,Economía,0.09020345389,positivo
-Chillán,VENTAS,Economía,0.256849089054296,positivo
-Chillán,EMPLEADORES,Economía,0.007075523735,positivo
-Chillán,ELECIONES,Gobernanza,0.480646899,positivo
-Chillán,TRASPARENCIA,Gobernanza,0.8865434239,positivo
-Chillán,EFICIENCIA,Gobernanza,47.1469213133757,positivo
-Chillán,INTERNET,Sociedad,985.1615318,positivo
-Chillán,HOTELES,Sociedad,12.03314075,positivo
-Chillán,GINI,Sociedad,0.4315147068,negativo
-Chillán,CLASE MEDIA,Sociedad,59.32917937,positivo
-Chillán,MIGRACION,Sociedad,2.238538863,positivo
-Chillán,PASAPORTE,Sociedad,30.44817586,positivo
-Chillán,CALIDAD,Urbanismo,45.72488037,positivo
-Chillán,EQUIPAMIENTO,Urbanismo,54.0232688128183,positivo
-Gran Concepción,TASA PARTICIPACION,Economía,0.8035532792,positivo
-Gran Concepción,PROFESIONALES 2535,Economía,0.31175833,positivo
-Gran Concepción,INGRESOS,Economía,406017.1975,positivo
-Gran Concepción,ESCOLARIDAD,Economía,11.99777393,positivo
-Gran Concepción,NACIMIENTO,Economía,18.57687808,positivo
-Gran Concepción,CRECIMIENTO,Economía,0.006089781681,positivo
-Gran Concepción,BANCOS,Economía,0.1159656172,positivo
-Gran Concepción,VENTAS,Economía,0.226923462094014,positivo
-Gran Concepción,EMPLEADORES,Economía,0.002483835812,positivo
-Gran Concepción,ELECIONES,Gobernanza,0.4358626479,positivo
-Gran Concepción,TRASPARENCIA,Gobernanza,0.8466609873,positivo
-Gran Concepción,EFICIENCIA,Gobernanza,24.3418282620807,positivo
-Gran Concepción,INTERNET,Sociedad,919.5839479,positivo
-Gran Concepción,HOTELES,Sociedad,10.37587101,positivo
-Gran Concepción,GINI,Sociedad,0.4300678344,negativo
-Gran Concepción,CLASE MEDIA,Sociedad,60.0435581,positivo
-Gran Concepción,MIGRACION,Sociedad,0.6603448154,positivo
-Gran Concepción,PASAPORTE,Sociedad,32.76639032,positivo
-Gran Concepción,CALIDAD,Urbanismo,48.45622776,positivo
-Gran Concepción,EQUIPAMIENTO,Urbanismo,48.2492554535832,positivo
-Los Ángeles,TASA PARTICIPACION,Economía,0.7564872892,positivo
-Los Ángeles,PROFESIONALES 2535,Economía,0.1878224708,positivo
-Los Ángeles,INGRESOS,Economía,369995.0,positivo
-Los Ángeles,ESCOLARIDAD,Economía,10.89,positivo
-Los Ángeles,NACIMIENTO,Economía,1.805932151,positivo
-Los Ángeles,CRECIMIENTO,Economía,0.1462686567,positivo
-Los Ángeles,BANCOS,Economía,0.1086664045,positivo
-Los Ángeles,VENTAS,Economía,0.307599091485392,positivo
-Los Ángeles,EMPLEADORES,Economía,0.001657221855,positivo
-Los Ángeles,ELECIONES,Gobernanza,0.4276126226,positivo
-Los Ángeles,TRASPARENCIA,Gobernanza,0.304,positivo
-Los Ángeles,EFICIENCIA,Gobernanza,49.5253471098426,positivo
-Los Ángeles,INTERNET,Sociedad,1059.280111,positivo
-Los Ángeles,HOTELES,Sociedad,13.3400948,positivo
-Los Ángeles,GINI,Sociedad,0.454,negativo
-Los Ángeles,CLASE MEDIA,Sociedad,62.07,positivo
-Los Ángeles,MIGRACION,Sociedad,0.09975575932,positivo
-Los Ángeles,PASAPORTE,Sociedad,27.73063151,positivo
-Los Ángeles,CALIDAD,Urbanismo,45.2,positivo
-Los Ángeles,EQUIPAMIENTO,Urbanismo,46.5447606171703,positivo
-Temuco,TASA PARTICIPACION,Economía,0.788835284,positivo
-Temuco,PROFESIONALES 2535,Economía,0.2588743162,positivo
-Temuco,INGRESOS,Economía,398797.3266,positivo
-Temuco,ESCOLARIDAD,Economía,11.70184399,positivo
-Temuco,NACIMIENTO,Economía,21.52162297,positivo
-Temuco,CRECIMIENTO,Economía,0.1508535978,positivo
-Temuco,BANCOS,Economía,0.09904000295,positivo
-Temuco,VENTAS,Economía,0.236319685362963,positivo
-Temuco,EMPLEADORES,Economía,0.003779115085,positivo
-Temuco,ELECIONES,Gobernanza,0.4093712388,positivo
-Temuco,TRASPARENCIA,Gobernanza,0.4915994062,positivo
-Temuco,EFICIENCIA,Gobernanza,51.8923618476442,positivo
-Temuco,INTERNET,Sociedad,1041.516187,positivo
-Temuco,HOTELES,Sociedad,10.60879659,positivo
-Temuco,GINI,Sociedad,0.4806519937,negativo
-Temuco,CLASE MEDIA,Sociedad,58.14946127,positivo
-Temuco,MIGRACION,Sociedad,0.4554603888,positivo
-Temuco,PASAPORTE,Sociedad,31.43022977,positivo
-Temuco,CALIDAD,Urbanismo,41.31585861,positivo
-Temuco,EQUIPAMIENTO,Urbanismo,53.782288341808,positivo
-Valdivia,TASA PARTICIPACION,Economía,0.8019466488,positivo
-Valdivia,PROFESIONALES 2535,Economía,0.2708492791,positivo
-Valdivia,INGRESOS,Economía,419602.0,positivo
-Valdivia,ESCOLARIDAD,Economía,12.07,positivo
-Valdivia,NACIMIENTO,Economía,22.22851224,positivo
-Valdivia,CRECIMIENTO,Economía,0.1021505376,positivo
-Valdivia,BANCOS,Economía,0.1505588745,positivo
-Valdivia,VENTAS,Economía,0.241047532703178,positivo
-Valdivia,EMPLEADORES,Economía,0.002181325426,positivo
-Valdivia,ELECIONES,Gobernanza,0.376410517,positivo
-Valdivia,TRASPARENCIA,Gobernanza,0.171,positivo
-Valdivia,EFICIENCIA,Gobernanza,52.2889366393967,positivo
-Valdivia,INTERNET,Sociedad,961.4027269,positivo
-Valdivia,HOTELES,Sociedad,15.09202158,positivo
-Valdivia,GINI,Sociedad,0.4697,negativo
-Valdivia,CLASE MEDIA,Sociedad,62.39,positivo
-Valdivia,MIGRACION,Sociedad,0.07219599152,positivo
-Valdivia,PASAPORTE,Sociedad,42.65634034,positivo
-Valdivia,CALIDAD,Urbanismo,51.6,positivo
-Valdivia,EQUIPAMIENTO,Urbanismo,12.6733829491117,positivo
-Osorno,TASA PARTICIPACION,Economía,0.7772602134,positivo
-Osorno,PROFESIONALES 2535,Economía,0.2679037333,positivo
-Osorno,INGRESOS,Economía,454892.0,positivo
-Osorno,ESCOLARIDAD,Economía,11.56,positivo
-Osorno,NACIMIENTO,Economía,23.59758306,positivo
-Osorno,CRECIMIENTO,Economía,0.1206225681,positivo
-Osorno,BANCOS,Economía,0.1207199995,positivo
-Osorno,VENTAS,Economía,2.74976874393152,positivo
-Osorno,EMPLEADORES,Economía,0.001434240222,positivo
-Osorno,ELECIONES,Gobernanza,0.3704097106,positivo
-Osorno,TRASPARENCIA,Gobernanza,0.9972,positivo
-Osorno,EFICIENCIA,Gobernanza,25.0909433286591,positivo
-Osorno,INTERNET,Sociedad,1033.92232,positivo
-Osorno,HOTELES,Sociedad,10.03246733,positivo
-Osorno,GINI,Sociedad,0.5091,negativo
-Osorno,CLASE MEDIA,Sociedad,59.73,positivo
-Osorno,MIGRACION,Sociedad,0.1015001048,positivo
-Osorno,PASAPORTE,Sociedad,32.98832828,positivo
-Osorno,CALIDAD,Urbanismo,48.9,positivo
-Osorno,EQUIPAMIENTO,Urbanismo,53.8306616122134,positivo
-Puerto Montt,TASA PARTICIPACION,Economía,0.8078894511,positivo
-Puerto Montt,PROFESIONALES 2535,Economía,0.237622205,positivo
-Puerto Montt,INGRESOS,Economía,465014.0522,positivo
-Puerto Montt,ESCOLARIDAD,Economía,11.39533205,positivo
-Puerto Montt,NACIMIENTO,Economía,28.42247069,positivo
-Puerto Montt,CRECIMIENTO,Economía,0.1369646456,positivo
-Puerto Montt,BANCOS,Economía,0.1429342252,positivo
-Puerto Montt,VENTAS,Economía,0.602296104155091,positivo
-Puerto Montt,EMPLEADORES,Economía,0.004478002626,positivo
-Puerto Montt,ELECIONES,Gobernanza,0.3551814809,positivo
-Puerto Montt,TRASPARENCIA,Gobernanza,0.959342842,positivo
-Puerto Montt,EFICIENCIA,Gobernanza,29.4643918747637,positivo
-Puerto Montt,INTERNET,Sociedad,1038.120558,positivo
-Puerto Montt,HOTELES,Sociedad,14.64718473,positivo
-Puerto Montt,GINI,Sociedad,0.4918811027,negativo
-Puerto Montt,CLASE MEDIA,Sociedad,54.39960725,positivo
-Puerto Montt,MIGRACION,Sociedad,0.1652015993,positivo
-Puerto Montt,PASAPORTE,Sociedad,23.00526355,positivo
-Puerto Montt,CALIDAD,Urbanismo,51.83723079,positivo
-Puerto Montt,EQUIPAMIENTO,Urbanismo,82.2551528429623,positivo
-Coihaique,TASA PARTICIPACION,Economía,0.7607127183,positivo
-Coihaique,PROFESIONALES 2535,Economía,0.2299810772,positivo
-Coihaique,INGRESOS,Economía,597190.0,positivo
-Coihaique,ESCOLARIDAD,Economía,11.14,positivo
-Coihaique,NACIMIENTO,Economía,26.02652768,positivo
-Coihaique,CRECIMIENTO,Economía,0.06976744186,positivo
-Coihaique,BANCOS,Economía,0.1837559721,positivo
-Coihaique,VENTAS,Economía,1.59337685941836,positivo
-Coihaique,EMPLEADORES,Economía,0.004247056365,positivo
-Coihaique,ELECIONES,Gobernanza,0.3513636364,positivo
-Coihaique,TRASPARENCIA,Gobernanza,0.9012,positivo
-Coihaique,EFICIENCIA,Gobernanza,44.4782420729594,positivo
-Coihaique,INTERNET,Sociedad,951.605359,positivo
-Coihaique,HOTELES,Sociedad,9.22120878,positivo
-Coihaique,GINI,Sociedad,0.5108,negativo
-Coihaique,CLASE MEDIA,Sociedad,56.19,positivo
-Coihaique,MIGRACION,Sociedad,1.599428686,positivo
-Coihaique,PASAPORTE,Sociedad,36.43379773,positivo
-Coihaique,CALIDAD,Urbanismo,51.3,positivo
-Coihaique,EQUIPAMIENTO,Urbanismo,32.0148839539399,positivo
-Punta Arenas,TASA PARTICIPACION,Economía,0.7988480576,positivo
-Punta Arenas,PROFESIONALES 2535,Economía,0.2864975018,positivo
-Punta Arenas,INGRESOS,Economía,517345.0,positivo
-Punta Arenas,ESCOLARIDAD,Economía,12.02,positivo
-Punta Arenas,NACIMIENTO,Economía,23.71965574,positivo
-Punta Arenas,CRECIMIENTO,Economía,0.1325301205,positivo
-Punta Arenas,BANCOS,Economía,0.2084056964,positivo
-Punta Arenas,VENTAS,Economía,1.51665081143959,positivo
-Punta Arenas,EMPLEADORES,Economía,0.002714637916,positivo
-Punta Arenas,ELECIONES,Gobernanza,0.2737301419,positivo
-Punta Arenas,TRASPARENCIA,Gobernanza,0.943,positivo
-Punta Arenas,EFICIENCIA,Gobernanza,23.3676711707826,positivo
-Punta Arenas,INTERNET,Sociedad,934.0666126,positivo
-Punta Arenas,HOTELES,Sociedad,25.58758828,positivo
-Punta Arenas,GINI,Sociedad,0.4184,negativo
-Punta Arenas,CLASE MEDIA,Sociedad,60.41,positivo
-Punta Arenas,MIGRACION,Sociedad,0.2774265756,positivo
-Punta Arenas,PASAPORTE,Sociedad,49.51564972,positivo
-Punta Arenas,CALIDAD,Urbanismo,56.6,positivo
-Punta Arenas,EQUIPAMIENTO,Urbanismo,36.2032037227332,positivo
-Santiago,TASA PARTICIPACION,Economía,0.7964498883,positivo
-Santiago,PROFESIONALES 2535,Economía,0.3070689648,positivo
-Santiago,INGRESOS,Economía,539066.6826,positivo
-Santiago,ESCOLARIDAD,Economía,12.1342138,positivo
-Santiago,NACIMIENTO,Economía,23.80941265,positivo
-Santiago,CRECIMIENTO,Economía,0.1171643765,positivo
-Santiago,BANCOS,Economía,0.1535059703,positivo
-Santiago,VENTAS,Economía,0.206783627084934,positivo
-Santiago,EMPLEADORES,Economía,0.001752006177,positivo
-Santiago,ELECIONES,Gobernanza,0.3864850922,positivo
-Santiago,TRASPARENCIA,Gobernanza,0.6579750984,positivo
-Santiago,EFICIENCIA,Gobernanza,39.8762427279505,positivo
-Santiago,INTERNET,Sociedad,971.804844,positivo
-Santiago,HOTELES,Sociedad,27.86423394,positivo
-Santiago,GINI,Sociedad,0.4010909241,negativo
-Santiago,CLASE MEDIA,Sociedad,59.54193867,positivo
-Santiago,MIGRACION,Sociedad,3.457198962,positivo
-Santiago,PASAPORTE,Sociedad,68.93309389,positivo
-Santiago,CALIDAD,Urbanismo,45.67464009,positivo
-Santiago,EQUIPAMIENTO,Urbanismo,45.9351579053385,positivo
+Unidad Territorial,Variable,Subsistema,Valor,Sentido,Categoría,Descripción
+Arica,TASA PARTICIPACION,Economía,0.7581559735,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Arica,PROFESIONALES 2535,Economía,0.24477127,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Arica,INGRESOS,Economía,382357.0,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Arica,ESCOLARIDAD,Economía,11.75,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Arica,NACIMIENTO,Economía,19.88679294,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Arica,CRECIMIENTO,Economía,0.1208791209,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Arica,BANCOS,Economía,0.07771651605,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Arica,VENTAS,Economía,0.108161451703633,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Arica,EMPLEADORES,Economía,0.001076717654,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Arica,ELECCIONES,Gobernanza,0.3343923447,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Arica,TRASPARENCIA,Gobernanza,0.9425,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Arica,EFICIENCIA,Gobernanza,58.6632206900475,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Arica,INTERNET,Sociedad,725.643428,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Arica,HOTELES,Sociedad,14.95179417,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Arica,GINI,Sociedad,0.4362,negativo,Movilidad Social,COEFICIENTE DE GINI
+Arica,CLASE MEDIA,Sociedad,61.86,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Arica,MIGRACION,Sociedad,0.03717440018,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Arica,PASAPORTE,Sociedad,30.60303699,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Arica,CALIDAD,Urbanismo,42.4,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Arica,EQUIPAMIENTO,Urbanismo,48.3292854445192,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Iquique,TASA PARTICIPACION,Economía,0.748309246,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Iquique,PROFESIONALES 2535,Economía,0.2389483839,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Iquique,INGRESOS,Economía,551792.6834,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Iquique,ESCOLARIDAD,Economía,12.0023299,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Iquique,NACIMIENTO,Economía,24.74588037,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Iquique,CRECIMIENTO,Economía,0.2224123753,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Iquique,BANCOS,Economía,0.1388360908,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Iquique,VENTAS,Economía,1.28129716666539,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Iquique,EMPLEADORES,Economía,0.004390883783,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Iquique,ELECCIONES,Gobernanza,0.3836003146,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Iquique,TRASPARENCIA,Gobernanza,0.7788940747,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Iquique,EFICIENCIA,Gobernanza,57.6362584667403,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Iquique,INTERNET,Sociedad,939.9633076,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Iquique,HOTELES,Sociedad,13.97286085,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Iquique,GINI,Sociedad,0.4254205173,negativo,Movilidad Social,COEFICIENTE DE GINI
+Iquique,CLASE MEDIA,Sociedad,60.85964117,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Iquique,MIGRACION,Sociedad,0.09433736433,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Iquique,PASAPORTE,Sociedad,36.98990133,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Iquique,CALIDAD,Urbanismo,39.05581641,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Iquique,EQUIPAMIENTO,Urbanismo,36.6102878757464,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Calama,TASA PARTICIPACION,Economía,0.734888332,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Calama,PROFESIONALES 2535,Economía,0.2115997152,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Calama,INGRESOS,Economía,589985.0,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Calama,ESCOLARIDAD,Economía,11.19,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Calama,NACIMIENTO,Economía,16.69631702,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Calama,CRECIMIENTO,Economía,0.2258064516,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Calama,BANCOS,Economía,0.2878675349,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Calama,VENTAS,Economía,0.329656126802792,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Calama,EMPLEADORES,Economía,0.001432031392,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Calama,ELECCIONES,Gobernanza,0.3176834035,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Calama,TRASPARENCIA,Gobernanza,0.525,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Calama,EFICIENCIA,Gobernanza,50.3259154178471,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Calama,INTERNET,Sociedad,818.9946514,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Calama,HOTELES,Sociedad,17.02448601,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Calama,GINI,Sociedad,0.4698,negativo,Movilidad Social,COEFICIENTE DE GINI
+Calama,CLASE MEDIA,Sociedad,63.65,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Calama,MIGRACION,Sociedad,0.1519825437,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Calama,PASAPORTE,Sociedad,34.15260434,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Calama,CALIDAD,Urbanismo,44.5,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Calama,EQUIPAMIENTO,Urbanismo,50.5376197784126,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Antofagasta,TASA PARTICIPACION,Economía,0.7587839242,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Antofagasta,PROFESIONALES 2535,Economía,0.3168206211,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Antofagasta,INGRESOS,Economía,655541.0,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Antofagasta,ESCOLARIDAD,Economía,12.58,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Antofagasta,NACIMIENTO,Economía,23.6997247,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Antofagasta,CRECIMIENTO,Economía,0.1239554318,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Antofagasta,BANCOS,Economía,0.08594641778,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Antofagasta,VENTAS,Economía,0.244154134537963,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Antofagasta,EMPLEADORES,Economía,0.0009451585533,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Antofagasta,ELECCIONES,Gobernanza,0.3623256731,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Antofagasta,TRASPARENCIA,Gobernanza,0.9335,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Antofagasta,EFICIENCIA,Gobernanza,28.9526626963959,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Antofagasta,INTERNET,Sociedad,982.1204593,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Antofagasta,HOTELES,Sociedad,12.87316189,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Antofagasta,GINI,Sociedad,0.4625,negativo,Movilidad Social,COEFICIENTE DE GINI
+Antofagasta,CLASE MEDIA,Sociedad,57.45,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Antofagasta,MIGRACION,Sociedad,0.02332908078,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Antofagasta,PASAPORTE,Sociedad,46.87571342,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Antofagasta,CALIDAD,Urbanismo,53.7,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Antofagasta,EQUIPAMIENTO,Urbanismo,34.1175753827986,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Copiapó,TASA PARTICIPACION,Economía,0.7643405628,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Copiapó,PROFESIONALES 2535,Economía,0.2352061223,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Copiapó,INGRESOS,Economía,548814.0,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Copiapó,ESCOLARIDAD,Economía,11.57,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Copiapó,NACIMIENTO,Economía,20.46215951,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Copiapó,CRECIMIENTO,Economía,0.1269230769,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Copiapó,BANCOS,Economía,0.1479762764,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Copiapó,VENTAS,Economía,1.36673248392626,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Copiapó,EMPLEADORES,Economía,0.001573418636,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Copiapó,ELECCIONES,Gobernanza,0.3776863491,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Copiapó,TRASPARENCIA,Gobernanza,0.9293,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Copiapó,EFICIENCIA,Gobernanza,21.5366760342446,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Copiapó,INTERNET,Sociedad,983.5805524,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Copiapó,HOTELES,Sociedad,16.80418595,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Copiapó,GINI,Sociedad,0.4217,negativo,Movilidad Social,COEFICIENTE DE GINI
+Copiapó,CLASE MEDIA,Sociedad,63.26,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Copiapó,MIGRACION,Sociedad,0.1493317391,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Copiapó,PASAPORTE,Sociedad,33.0283049,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Copiapó,CALIDAD,Urbanismo,53.4,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Copiapó,EQUIPAMIENTO,Urbanismo,44.6110372797022,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Coquimbo-La Serena,TASA PARTICIPACION,Economía,0.7756550756,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Coquimbo-La Serena,PROFESIONALES 2535,Economía,0.2626820329,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Coquimbo-La Serena,INGRESOS,Economía,447932.7931,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Coquimbo-La Serena,ESCOLARIDAD,Economía,11.80144885,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Coquimbo-La Serena,NACIMIENTO,Economía,20.41795501,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Coquimbo-La Serena,CRECIMIENTO,Economía,0.1238325037,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Coquimbo-La Serena,BANCOS,Economía,0.1155062729,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Coquimbo-La Serena,VENTAS,Economía,0.31397782104995,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Coquimbo-La Serena,EMPLEADORES,Economía,0.001360131863,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Coquimbo-La Serena,ELECCIONES,Gobernanza,0.3731533428,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Coquimbo-La Serena,TRASPARENCIA,Gobernanza,0.9310118505,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Coquimbo-La Serena,EFICIENCIA,Gobernanza,35.8746966165547,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Coquimbo-La Serena,INTERNET,Sociedad,1010.071258,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Coquimbo-La Serena,HOTELES,Sociedad,14.84255606,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Coquimbo-La Serena,GINI,Sociedad,0.432990058,negativo,Movilidad Social,COEFICIENTE DE GINI
+Coquimbo-La Serena,CLASE MEDIA,Sociedad,62.52060299,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Coquimbo-La Serena,MIGRACION,Sociedad,0.3584195304,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Coquimbo-La Serena,PASAPORTE,Sociedad,32.69271777,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Coquimbo-La Serena,CALIDAD,Urbanismo,48.82695095,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Coquimbo-La Serena,EQUIPAMIENTO,Urbanismo,42.9120538756081,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Ovalle,TASA PARTICIPACION,Economía,0.7697905241,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Ovalle,PROFESIONALES 2535,Economía,0.2323393805,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Ovalle,INGRESOS,Economía,409943.0,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Ovalle,ESCOLARIDAD,Economía,11.23,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Ovalle,NACIMIENTO,Economía,13.12450636,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Ovalle,CRECIMIENTO,Economía,0.0,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Ovalle,BANCOS,Economía,0.100828474,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Ovalle,VENTAS,Economía,0.814346462925772,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Ovalle,EMPLEADORES,Economía,0.002186918956,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Ovalle,ELECCIONES,Gobernanza,0.4304328596,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Ovalle,TRASPARENCIA,Gobernanza,0.1995,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Ovalle,EFICIENCIA,Gobernanza,51.5254784469149,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Ovalle,INTERNET,Sociedad,942.216882,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Ovalle,HOTELES,Sociedad,4.671719294,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Ovalle,GINI,Sociedad,0.4141,negativo,Movilidad Social,COEFICIENTE DE GINI
+Ovalle,CLASE MEDIA,Sociedad,68.37,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Ovalle,MIGRACION,Sociedad,0.01493101652,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Ovalle,PASAPORTE,Sociedad,15.59480397,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Ovalle,CALIDAD,Urbanismo,42.4,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Ovalle,EQUIPAMIENTO,Urbanismo,56.0222551955721,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Calera,TASA PARTICIPACION,Economía,0.7695363282,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Calera,PROFESIONALES 2535,Economía,0.2203894885,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Calera,INGRESOS,Economía,343689.0,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Calera,ESCOLARIDAD,Economía,11.28,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Calera,NACIMIENTO,Economía,15.8897919,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Calera,CRECIMIENTO,Economía,-0.05084745763,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Calera,BANCOS,Economía,0.2004446226,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Calera,VENTAS,Economía,0.0748354220696992,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Calera,EMPLEADORES,Economía,0.001076717654,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Calera,ELECCIONES,Gobernanza,0.4309791896,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Calera,TRASPARENCIA,Gobernanza,0.0665,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Calera,EFICIENCIA,Gobernanza,47.5114557745017,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Calera,INTERNET,Sociedad,1009.220453,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Calera,HOTELES,Sociedad,3.753781114,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Calera,GINI,Sociedad,0.372,negativo,Movilidad Social,COEFICIENTE DE GINI
+Calera,CLASE MEDIA,Sociedad,63.5,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Calera,MIGRACION,Sociedad,0.09094719195,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Calera,PASAPORTE,Sociedad,5.448449288,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Calera,CALIDAD,Urbanismo,47.2,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Calera,EQUIPAMIENTO,Urbanismo,46.8734748205155,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Quillota,TASA PARTICIPACION,Economía,0.805262629,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Quillota,PROFESIONALES 2535,Economía,0.2814238492,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Quillota,INGRESOS,Economía,387233.8592,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Quillota,ESCOLARIDAD,Economía,12.01220402,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Quillota,NACIMIENTO,Economía,18.04209522,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Quillota,CRECIMIENTO,Economía,0.1359088254,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Quillota,BANCOS,Economía,0.1439768197,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Quillota,VENTAS,Economía,0.288350190421716,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Quillota,EMPLEADORES,Economía,0.006154414545,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Quillota,ELECCIONES,Gobernanza,0.4613628997,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Quillota,TRASPARENCIA,Gobernanza,0.5385408399,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Quillota,EFICIENCIA,Gobernanza,47.366640780323,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Quillota,INTERNET,Sociedad,940.8435242,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Quillota,HOTELES,Sociedad,5.975038019,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Quillota,GINI,Sociedad,0.3943686337,negativo,Movilidad Social,COEFICIENTE DE GINI
+Quillota,CLASE MEDIA,Sociedad,65.16432794,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Quillota,MIGRACION,Sociedad,0.8660727292,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Quillota,PASAPORTE,Sociedad,54.75618425,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Quillota,CALIDAD,Urbanismo,43.8571516,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Quillota,EQUIPAMIENTO,Urbanismo,42.9767755470192,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Gran Valparaíso,TASA PARTICIPACION,Economía,0.7913881656,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Gran Valparaíso,PROFESIONALES 2535,Economía,0.349590561,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Gran Valparaíso,INGRESOS,Economía,488237.7575,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Gran Valparaíso,ESCOLARIDAD,Economía,12.54976905,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Gran Valparaíso,NACIMIENTO,Economía,18.71584131,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Gran Valparaíso,CRECIMIENTO,Economía,0.1075270538,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Gran Valparaíso,BANCOS,Economía,0.1396556745,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Gran Valparaíso,VENTAS,Economía,-0.0443906384619378,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Gran Valparaíso,EMPLEADORES,Economía,0.001188737898,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Gran Valparaíso,ELECCIONES,Gobernanza,0.3452776135,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Gran Valparaíso,TRASPARENCIA,Gobernanza,0.6703153669,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Gran Valparaíso,EFICIENCIA,Gobernanza,38.7418434524266,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Gran Valparaíso,INTERNET,Sociedad,951.6573464,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Gran Valparaíso,HOTELES,Sociedad,16.90328894,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Gran Valparaíso,GINI,Sociedad,0.4773232573,negativo,Movilidad Social,COEFICIENTE DE GINI
+Gran Valparaíso,CLASE MEDIA,Sociedad,59.65107283,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Gran Valparaíso,MIGRACION,Sociedad,0.3996710915,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Gran Valparaíso,PASAPORTE,Sociedad,63.24421122,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Gran Valparaíso,CALIDAD,Urbanismo,47.09181905,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Gran Valparaíso,EQUIPAMIENTO,Urbanismo,43.9105700196262,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+San Antonio,TASA PARTICIPACION,Economía,0.6958408413,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+San Antonio,PROFESIONALES 2535,Economía,0.1959653785,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+San Antonio,INGRESOS,Economía,361920.2193,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+San Antonio,ESCOLARIDAD,Economía,11.52059942,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+San Antonio,NACIMIENTO,Economía,19.10457745,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+San Antonio,CRECIMIENTO,Economía,0.03857136804,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+San Antonio,BANCOS,Economía,0.1513076163,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+San Antonio,VENTAS,Economía,0.345695527076656,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+San Antonio,EMPLEADORES,Economía,0.001265883617,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+San Antonio,ELECCIONES,Gobernanza,0.4579950988,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+San Antonio,TRASPARENCIA,Gobernanza,0.7780015967,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+San Antonio,EFICIENCIA,Gobernanza,59.6330240638259,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+San Antonio,INTERNET,Sociedad,1078.464944,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+San Antonio,HOTELES,Sociedad,12.27184404,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+San Antonio,GINI,Sociedad,0.4236090482,negativo,Movilidad Social,COEFICIENTE DE GINI
+San Antonio,CLASE MEDIA,Sociedad,61.75410187,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+San Antonio,MIGRACION,Sociedad,1.076070046,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+San Antonio,PASAPORTE,Sociedad,37.46854394,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+San Antonio,CALIDAD,Urbanismo,35.98958367,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+San Antonio,EQUIPAMIENTO,Urbanismo,66.1425937197191,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Melipilla,TASA PARTICIPACION,Economía,0.803372675,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Melipilla,PROFESIONALES 2535,Economía,0.1730979335,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Melipilla,INGRESOS,Economía,320073.0,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Melipilla,ESCOLARIDAD,Economía,10.63,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Melipilla,NACIMIENTO,Economía,21.86688889,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Melipilla,CRECIMIENTO,Economía,0.07317073171,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Melipilla,BANCOS,Economía,0.1215309426,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Melipilla,VENTAS,Economía,0.24049553107498,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Melipilla,EMPLEADORES,Economía,0.003233148256,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Melipilla,ELECCIONES,Gobernanza,0.4322466591,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Melipilla,TRASPARENCIA,Gobernanza,0.6158,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Melipilla,EFICIENCIA,Gobernanza,39.8163926343343,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Melipilla,INTERNET,Sociedad,929.6769881,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Melipilla,HOTELES,Sociedad,7.691172513,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Melipilla,GINI,Sociedad,0.3918,negativo,Movilidad Social,COEFICIENTE DE GINI
+Melipilla,CLASE MEDIA,Sociedad,56.43,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Melipilla,MIGRACION,Sociedad,0.1230153563,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Melipilla,PASAPORTE,Sociedad,0.0,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Melipilla,CALIDAD,Urbanismo,42.8,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Melipilla,EQUIPAMIENTO,Urbanismo,32.2281488102164,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Rancagua,TASA PARTICIPACION,Economía,0.7742483364,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Rancagua,PROFESIONALES 2535,Economía,0.2598458404,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Rancagua,INGRESOS,Economía,483682.6679,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Rancagua,ESCOLARIDAD,Economía,11.61904795,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Rancagua,NACIMIENTO,Economía,19.42118265,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Rancagua,CRECIMIENTO,Economía,0.1070190531,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Rancagua,BANCOS,Economía,0.1225221323,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Rancagua,VENTAS,Economía,0.456665372178646,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Rancagua,EMPLEADORES,Economía,0.002484912748,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Rancagua,ELECCIONES,Gobernanza,0.4448812486,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Rancagua,TRASPARENCIA,Gobernanza,0.9244501096,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Rancagua,EFICIENCIA,Gobernanza,47.9910537179914,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Rancagua,INTERNET,Sociedad,1004.818254,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Rancagua,HOTELES,Sociedad,11.46864146,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Rancagua,GINI,Sociedad,0.4475124824,negativo,Movilidad Social,COEFICIENTE DE GINI
+Rancagua,CLASE MEDIA,Sociedad,63.03887362,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Rancagua,MIGRACION,Sociedad,0.4720998637,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Rancagua,PASAPORTE,Sociedad,5.023407426,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Rancagua,CALIDAD,Urbanismo,39.52757574,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Rancagua,EQUIPAMIENTO,Urbanismo,52.1924131489608,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+San Fernando,TASA PARTICIPACION,Economía,0.8019609707,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+San Fernando,PROFESIONALES 2535,Economía,0.1956006367,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+San Fernando,INGRESOS,Economía,386158.0,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+San Fernando,ESCOLARIDAD,Economía,11.25,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+San Fernando,NACIMIENTO,Economía,22.65234936,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+San Fernando,CRECIMIENTO,Economía,0.07692307692,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+San Fernando,BANCOS,Economía,0.191505369,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+San Fernando,VENTAS,Economía,0.515500287963044,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+San Fernando,EMPLEADORES,Economía,0.001996927727,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+San Fernando,ELECCIONES,Gobernanza,0.4634954035,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+San Fernando,TRASPARENCIA,Gobernanza,0.0,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+San Fernando,EFICIENCIA,Gobernanza,21.3287999403386,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+San Fernando,INTERNET,Sociedad,1007.277204,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+San Fernando,HOTELES,Sociedad,6.620614185,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+San Fernando,GINI,Sociedad,0.4623,negativo,Movilidad Social,COEFICIENTE DE GINI
+San Fernando,CLASE MEDIA,Sociedad,66.49,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+San Fernando,MIGRACION,Sociedad,0.07950208604,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+San Fernando,PASAPORTE,Sociedad,35.74310923,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+San Fernando,CALIDAD,Urbanismo,49.6,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+San Fernando,EQUIPAMIENTO,Urbanismo,50.6476716609087,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Curicó,TASA PARTICIPACION,Economía,0.8075925002,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Curicó,PROFESIONALES 2535,Economía,0.1931804173,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Curicó,INGRESOS,Economía,397086.1321,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Curicó,ESCOLARIDAD,Economía,10.54935898,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Curicó,NACIMIENTO,Economía,28.04130196,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Curicó,CRECIMIENTO,Economía,0.3169483106,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Curicó,BANCOS,Economía,0.1441375334,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Curicó,VENTAS,Economía,0.262949059609443,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Curicó,EMPLEADORES,Economía,0.001027718598,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Curicó,ELECCIONES,Gobernanza,0.4827083583,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Curicó,TRASPARENCIA,Gobernanza,0.9842120329,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Curicó,EFICIENCIA,Gobernanza,22.2845987029388,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Curicó,INTERNET,Sociedad,1004.717228,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Curicó,HOTELES,Sociedad,11.24927931,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Curicó,GINI,Sociedad,0.4390156795,negativo,Movilidad Social,COEFICIENTE DE GINI
+Curicó,CLASE MEDIA,Sociedad,63.68562949,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Curicó,MIGRACION,Sociedad,1.20279032,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Curicó,PASAPORTE,Sociedad,28.71612768,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Curicó,CALIDAD,Urbanismo,43.27566041,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Curicó,EQUIPAMIENTO,Urbanismo,57.9922477086029,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Talca,TASA PARTICIPACION,Economía,0.8031996526,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Talca,PROFESIONALES 2535,Economía,0.2545463308,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Talca,INGRESOS,Economía,461796.8203,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Talca,ESCOLARIDAD,Economía,11.58564251,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Talca,NACIMIENTO,Economía,19.14706561,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Talca,CRECIMIENTO,Economía,0.1634918389,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Talca,BANCOS,Economía,0.1261097659,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Talca,VENTAS,Economía,0.204801781509365,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Talca,EMPLEADORES,Economía,0.001554294034,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Talca,ELECCIONES,Gobernanza,0.478969651,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Talca,TRASPARENCIA,Gobernanza,0.9308863643,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Talca,EFICIENCIA,Gobernanza,49.4487781762308,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Talca,INTERNET,Sociedad,982.193301,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Talca,HOTELES,Sociedad,9.663611207,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Talca,GINI,Sociedad,0.4679565764,negativo,Movilidad Social,COEFICIENTE DE GINI
+Talca,CLASE MEDIA,Sociedad,62.27769644,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Talca,MIGRACION,Sociedad,0.1151149142,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Talca,PASAPORTE,Sociedad,29.28268765,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Talca,CALIDAD,Urbanismo,44.11034244,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Talca,EQUIPAMIENTO,Urbanismo,65.7230572478469,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Linares,TASA PARTICIPACION,Economía,0.8041295198,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Linares,PROFESIONALES 2535,Economía,0.2170382888,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Linares,INGRESOS,Economía,343022.0,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Linares,ESCOLARIDAD,Economía,10.57,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Linares,NACIMIENTO,Economía,21.32203203,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Linares,CRECIMIENTO,Economía,0.1531531532,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Linares,BANCOS,Economía,0.1431008861,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Linares,VENTAS,Economía,1.02761396294108,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Linares,EMPLEADORES,Economía,0.001914393125,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Linares,ELECCIONES,Gobernanza,0.4755440496,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Linares,TRASPARENCIA,Gobernanza,0.943,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Linares,EFICIENCIA,Gobernanza,19.6157554176949,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Linares,INTERNET,Sociedad,996.4114701,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Linares,HOTELES,Sociedad,6.131322582,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Linares,GINI,Sociedad,0.4397,negativo,Movilidad Social,COEFICIENTE DE GINI
+Linares,CLASE MEDIA,Sociedad,62.34,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Linares,MIGRACION,Sociedad,0.1426165447,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Linares,PASAPORTE,Sociedad,22.73102537,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Linares,CALIDAD,Urbanismo,46.2,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Linares,EQUIPAMIENTO,Urbanismo,56.7380273269085,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Chillán,TASA PARTICIPACION,Economía,0.7920058531,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Chillán,PROFESIONALES 2535,Economía,0.2415345034,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Chillán,INGRESOS,Economía,365602.8994,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Chillán,ESCOLARIDAD,Economía,11.35560263,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Chillán,NACIMIENTO,Economía,19.32609,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Chillán,CRECIMIENTO,Economía,0.1748931024,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Chillán,BANCOS,Economía,0.09020345389,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Chillán,VENTAS,Economía,0.256849089054296,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Chillán,EMPLEADORES,Economía,0.007075523735,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Chillán,ELECCIONES,Gobernanza,0.480646899,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Chillán,TRASPARENCIA,Gobernanza,0.8865434239,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Chillán,EFICIENCIA,Gobernanza,47.1469213133757,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Chillán,INTERNET,Sociedad,985.1615318,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Chillán,HOTELES,Sociedad,12.03314075,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Chillán,GINI,Sociedad,0.4315147068,negativo,Movilidad Social,COEFICIENTE DE GINI
+Chillán,CLASE MEDIA,Sociedad,59.32917937,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Chillán,MIGRACION,Sociedad,2.238538863,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Chillán,PASAPORTE,Sociedad,30.44817586,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Chillán,CALIDAD,Urbanismo,45.72488037,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Chillán,EQUIPAMIENTO,Urbanismo,54.0232688128183,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Gran Concepción,TASA PARTICIPACION,Economía,0.8035532792,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Gran Concepción,PROFESIONALES 2535,Economía,0.31175833,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Gran Concepción,INGRESOS,Economía,406017.1975,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Gran Concepción,ESCOLARIDAD,Economía,11.99777393,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Gran Concepción,NACIMIENTO,Economía,18.57687808,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Gran Concepción,CRECIMIENTO,Economía,0.006089781681,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Gran Concepción,BANCOS,Economía,0.1159656172,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Gran Concepción,VENTAS,Economía,0.226923462094014,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Gran Concepción,EMPLEADORES,Economía,0.002483835812,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Gran Concepción,ELECCIONES,Gobernanza,0.4358626479,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Gran Concepción,TRASPARENCIA,Gobernanza,0.8466609873,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Gran Concepción,EFICIENCIA,Gobernanza,24.3418282620807,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Gran Concepción,INTERNET,Sociedad,919.5839479,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Gran Concepción,HOTELES,Sociedad,10.37587101,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Gran Concepción,GINI,Sociedad,0.4300678344,negativo,Movilidad Social,COEFICIENTE DE GINI
+Gran Concepción,CLASE MEDIA,Sociedad,60.0435581,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Gran Concepción,MIGRACION,Sociedad,0.6603448154,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Gran Concepción,PASAPORTE,Sociedad,32.76639032,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Gran Concepción,CALIDAD,Urbanismo,48.45622776,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Gran Concepción,EQUIPAMIENTO,Urbanismo,48.2492554535832,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Los Ángeles,TASA PARTICIPACION,Economía,0.7564872892,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Los Ángeles,PROFESIONALES 2535,Economía,0.1878224708,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Los Ángeles,INGRESOS,Economía,369995.0,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Los Ángeles,ESCOLARIDAD,Economía,10.89,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Los Ángeles,NACIMIENTO,Economía,1.805932151,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Los Ángeles,CRECIMIENTO,Economía,0.1462686567,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Los Ángeles,BANCOS,Economía,0.1086664045,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Los Ángeles,VENTAS,Economía,0.307599091485392,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Los Ángeles,EMPLEADORES,Economía,0.001657221855,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Los Ángeles,ELECCIONES,Gobernanza,0.4276126226,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Los Ángeles,TRASPARENCIA,Gobernanza,0.304,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Los Ángeles,EFICIENCIA,Gobernanza,49.5253471098426,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Los Ángeles,INTERNET,Sociedad,1059.280111,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Los Ángeles,HOTELES,Sociedad,13.3400948,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Los Ángeles,GINI,Sociedad,0.454,negativo,Movilidad Social,COEFICIENTE DE GINI
+Los Ángeles,CLASE MEDIA,Sociedad,62.07,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Los Ángeles,MIGRACION,Sociedad,0.09975575932,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Los Ángeles,PASAPORTE,Sociedad,27.73063151,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Los Ángeles,CALIDAD,Urbanismo,45.2,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Los Ángeles,EQUIPAMIENTO,Urbanismo,46.5447606171703,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Temuco,TASA PARTICIPACION,Economía,0.788835284,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Temuco,PROFESIONALES 2535,Economía,0.2588743162,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Temuco,INGRESOS,Economía,398797.3266,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Temuco,ESCOLARIDAD,Economía,11.70184399,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Temuco,NACIMIENTO,Economía,21.52162297,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Temuco,CRECIMIENTO,Economía,0.1508535978,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Temuco,BANCOS,Economía,0.09904000295,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Temuco,VENTAS,Economía,0.236319685362963,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Temuco,EMPLEADORES,Economía,0.003779115085,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Temuco,ELECCIONES,Gobernanza,0.4093712388,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Temuco,TRASPARENCIA,Gobernanza,0.4915994062,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Temuco,EFICIENCIA,Gobernanza,51.8923618476442,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Temuco,INTERNET,Sociedad,1041.516187,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Temuco,HOTELES,Sociedad,10.60879659,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Temuco,GINI,Sociedad,0.4806519937,negativo,Movilidad Social,COEFICIENTE DE GINI
+Temuco,CLASE MEDIA,Sociedad,58.14946127,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Temuco,MIGRACION,Sociedad,0.4554603888,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Temuco,PASAPORTE,Sociedad,31.43022977,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Temuco,CALIDAD,Urbanismo,41.31585861,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Temuco,EQUIPAMIENTO,Urbanismo,53.782288341808,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Valdivia,TASA PARTICIPACION,Economía,0.8019466488,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Valdivia,PROFESIONALES 2535,Economía,0.2708492791,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Valdivia,INGRESOS,Economía,419602.0,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Valdivia,ESCOLARIDAD,Economía,12.07,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Valdivia,NACIMIENTO,Economía,22.22851224,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Valdivia,CRECIMIENTO,Economía,0.1021505376,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Valdivia,BANCOS,Economía,0.1505588745,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Valdivia,VENTAS,Economía,0.241047532703178,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Valdivia,EMPLEADORES,Economía,0.002181325426,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Valdivia,ELECCIONES,Gobernanza,0.376410517,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Valdivia,TRASPARENCIA,Gobernanza,0.171,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Valdivia,EFICIENCIA,Gobernanza,52.2889366393967,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Valdivia,INTERNET,Sociedad,961.4027269,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Valdivia,HOTELES,Sociedad,15.09202158,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Valdivia,GINI,Sociedad,0.4697,negativo,Movilidad Social,COEFICIENTE DE GINI
+Valdivia,CLASE MEDIA,Sociedad,62.39,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Valdivia,MIGRACION,Sociedad,0.07219599152,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Valdivia,PASAPORTE,Sociedad,42.65634034,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Valdivia,CALIDAD,Urbanismo,51.6,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Valdivia,EQUIPAMIENTO,Urbanismo,12.6733829491117,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Osorno,TASA PARTICIPACION,Economía,0.7772602134,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Osorno,PROFESIONALES 2535,Economía,0.2679037333,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Osorno,INGRESOS,Economía,454892.0,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Osorno,ESCOLARIDAD,Economía,11.56,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Osorno,NACIMIENTO,Economía,23.59758306,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Osorno,CRECIMIENTO,Economía,0.1206225681,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Osorno,BANCOS,Economía,0.1207199995,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Osorno,VENTAS,Economía,2.74976874393152,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Osorno,EMPLEADORES,Economía,0.001434240222,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Osorno,ELECCIONES,Gobernanza,0.3704097106,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Osorno,TRASPARENCIA,Gobernanza,0.9972,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Osorno,EFICIENCIA,Gobernanza,25.0909433286591,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Osorno,INTERNET,Sociedad,1033.92232,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Osorno,HOTELES,Sociedad,10.03246733,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Osorno,GINI,Sociedad,0.5091,negativo,Movilidad Social,COEFICIENTE DE GINI
+Osorno,CLASE MEDIA,Sociedad,59.73,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Osorno,MIGRACION,Sociedad,0.1015001048,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Osorno,PASAPORTE,Sociedad,32.98832828,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Osorno,CALIDAD,Urbanismo,48.9,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Osorno,EQUIPAMIENTO,Urbanismo,53.8306616122134,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Puerto Montt,TASA PARTICIPACION,Economía,0.8078894511,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Puerto Montt,PROFESIONALES 2535,Economía,0.237622205,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Puerto Montt,INGRESOS,Economía,465014.0522,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Puerto Montt,ESCOLARIDAD,Economía,11.39533205,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Puerto Montt,NACIMIENTO,Economía,28.42247069,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Puerto Montt,CRECIMIENTO,Economía,0.1369646456,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Puerto Montt,BANCOS,Economía,0.1429342252,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Puerto Montt,VENTAS,Economía,0.602296104155091,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Puerto Montt,EMPLEADORES,Economía,0.004478002626,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Puerto Montt,ELECCIONES,Gobernanza,0.3551814809,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Puerto Montt,TRASPARENCIA,Gobernanza,0.959342842,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Puerto Montt,EFICIENCIA,Gobernanza,29.4643918747637,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Puerto Montt,INTERNET,Sociedad,1038.120558,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Puerto Montt,HOTELES,Sociedad,14.64718473,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Puerto Montt,GINI,Sociedad,0.4918811027,negativo,Movilidad Social,COEFICIENTE DE GINI
+Puerto Montt,CLASE MEDIA,Sociedad,54.39960725,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Puerto Montt,MIGRACION,Sociedad,0.1652015993,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Puerto Montt,PASAPORTE,Sociedad,23.00526355,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Puerto Montt,CALIDAD,Urbanismo,51.83723079,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Puerto Montt,EQUIPAMIENTO,Urbanismo,82.2551528429623,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Coihaique,TASA PARTICIPACION,Economía,0.7607127183,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Coihaique,PROFESIONALES 2535,Economía,0.2299810772,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Coihaique,INGRESOS,Economía,597190.0,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Coihaique,ESCOLARIDAD,Economía,11.14,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Coihaique,NACIMIENTO,Economía,26.02652768,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Coihaique,CRECIMIENTO,Economía,0.06976744186,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Coihaique,BANCOS,Economía,0.1837559721,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Coihaique,VENTAS,Economía,1.59337685941836,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Coihaique,EMPLEADORES,Economía,0.004247056365,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Coihaique,ELECCIONES,Gobernanza,0.3513636364,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Coihaique,TRASPARENCIA,Gobernanza,0.9012,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Coihaique,EFICIENCIA,Gobernanza,44.4782420729594,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Coihaique,INTERNET,Sociedad,951.605359,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Coihaique,HOTELES,Sociedad,9.22120878,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Coihaique,GINI,Sociedad,0.5108,negativo,Movilidad Social,COEFICIENTE DE GINI
+Coihaique,CLASE MEDIA,Sociedad,56.19,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Coihaique,MIGRACION,Sociedad,1.599428686,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Coihaique,PASAPORTE,Sociedad,36.43379773,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Coihaique,CALIDAD,Urbanismo,51.3,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Coihaique,EQUIPAMIENTO,Urbanismo,32.0148839539399,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Punta Arenas,TASA PARTICIPACION,Economía,0.7988480576,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Punta Arenas,PROFESIONALES 2535,Economía,0.2864975018,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Punta Arenas,INGRESOS,Economía,517345.0,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Punta Arenas,ESCOLARIDAD,Economía,12.02,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Punta Arenas,NACIMIENTO,Economía,23.71965574,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Punta Arenas,CRECIMIENTO,Economía,0.1325301205,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Punta Arenas,BANCOS,Economía,0.2084056964,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Punta Arenas,VENTAS,Economía,1.51665081143959,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Punta Arenas,EMPLEADORES,Economía,0.002714637916,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Punta Arenas,ELECCIONES,Gobernanza,0.2737301419,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Punta Arenas,TRASPARENCIA,Gobernanza,0.943,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Punta Arenas,EFICIENCIA,Gobernanza,23.3676711707826,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Punta Arenas,INTERNET,Sociedad,934.0666126,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Punta Arenas,HOTELES,Sociedad,25.58758828,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Punta Arenas,GINI,Sociedad,0.4184,negativo,Movilidad Social,COEFICIENTE DE GINI
+Punta Arenas,CLASE MEDIA,Sociedad,60.41,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Punta Arenas,MIGRACION,Sociedad,0.2774265756,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Punta Arenas,PASAPORTE,Sociedad,49.51564972,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Punta Arenas,CALIDAD,Urbanismo,56.6,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Punta Arenas,EQUIPAMIENTO,Urbanismo,36.2032037227332,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO
+Santiago,TASA PARTICIPACION,Economía,0.7964498883,positivo,Mercado de Trabajo,FUERZA DE TRABAJO / POBLACION ECONOMICAMENTE ACTIVA
+Santiago,PROFESIONALES 2535,Economía,0.3070689648,positivo,Mercado de Trabajo,PROFESIONALES 25 A 35 AÑOS EN LA FUERZA / FUERZA DE TRABAJO
+Santiago,INGRESOS,Economía,539066.6826,positivo,Productividad,INGRESOS PROVENIENTES DEL TRABAJO
+Santiago,ESCOLARIDAD,Economía,12.1342138,positivo,Mercado de Trabajo,ESCOLARIDAD FUERZA DE TRABAJO
+Santiago,NACIMIENTO,Economía,23.80941265,positivo,Dinámica Empresarial,NACIMIENTO EMPRESAS ENTRE 2012 Y 2014 / 1000 HAB
+Santiago,CRECIMIENTO,Economía,0.1171643765,positivo,Dinámica Empresarial,CRECIMIENTO EMPRESAS MEDIANAS Y GRANDES ENTRE 2011 Y 2013
+Santiago,BANCOS,Economía,0.1535059703,positivo,Dinámica Empresarial,SUCURSALES BANCARIAS / 1000 HAB
+Santiago,VENTAS,Economía,0.206783627084934,positivo,Dinámica Empresarial,CRECIMIENTO VENTAS ENTRE 2010 A 2013
+Santiago,EMPLEADORES,Economía,0.001752006177,positivo,Dinámica Empresarial,"Proporción de empleadores menores de 40 años respecto al total de empleadores, ponderada por comuna y multiplicada por 1.000 / población."
+Santiago,ELECCIONES,Gobernanza,0.3864850922,positivo,Proyecto de Desarrollo,PARTICIPACIÓN ELECCIONES MUNICIPALES 2012
+Santiago,TRASPARENCIA,Gobernanza,0.6579750984,positivo,Transparencia,CUMPLIMIENTO LEY DE TRASPARENCIA
+Santiago,EFICIENCIA,Gobernanza,39.8762427279505,positivo,Eficiencia Pública,INDICE DE EFICIENCIA
+Santiago,INTERNET,Sociedad,971.804844,positivo,Apertura a Redes Externas,CONEXIONES A INTERNET CADA 1000/HAB
+Santiago,HOTELES,Sociedad,27.86423394,positivo,Apertura a Redes Externas,TRABAJADORES INDUSTRIA HOTELERA Y OCIO / 1000 HAB
+Santiago,GINI,Sociedad,0.4010909241,negativo,Movilidad Social,COEFICIENTE DE GINI
+Santiago,CLASE MEDIA,Sociedad,59.54193867,positivo,Movilidad Social,"INGRESOS SEGUNDO, TERCER Y CUARTO QUINTIL"
+Santiago,MIGRACION,Sociedad,3.457198962,positivo,Movilidad Social,MIGRACION DESDE 2008 COMO % DE LA POBLACIÓN
+Santiago,PASAPORTE,Sociedad,68.93309389,positivo,Apertura a Redes Externas,PASAPORTES SOLICITADOS / 1000 HAB
+Santiago,CALIDAD,Urbanismo,45.67464009,positivo,Calidad de Vida,INDICE CALIDAD DE VIDA
+Santiago,EQUIPAMIENTO,Urbanismo,45.9351579053385,positivo,Bienes Públicos,INDICE DE EQUIPAMIENTO

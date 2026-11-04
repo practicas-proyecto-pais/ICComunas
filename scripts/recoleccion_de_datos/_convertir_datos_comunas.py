@@ -22,6 +22,7 @@ COLUMNAS = (
     "Valor",
     "Sentido",
     "Categoría",
+    "Descripción",
     "Año",
     "Periodo",
     "ID Indicador",
@@ -99,6 +100,9 @@ def _fila(nombre: str, año: int, registro: ObjetoJSON) -> dict[str, CeldaCSV]:
     ):
         raise TypeError(f"VALOR debe ser numérico o null: {nombre}, {variable}, {año}.")
 
+    metadatos = registro.get("METADATOS_INDICADOR")
+    atributos = _objeto({} if metadatos is None else metadatos, "METADATOS_INDICADOR")
+
     fila: dict[str, CeldaCSV] = {
         "Unidad Territorial": nombre,
         "Variable": variable,
@@ -106,6 +110,7 @@ def _fila(nombre: str, año: int, registro: ObjetoJSON) -> dict[str, CeldaCSV]:
         "Valor": _celda(valor, "VALOR"),
         "Sentido": "NaN",
         "Categoría": "NaN",
+        "Descripción": _celda(atributos.get("descripcion"), "descripcion"),
         "Año": año,
         "Fuente": _fuente(registro.get("FUENTE")),
     }
