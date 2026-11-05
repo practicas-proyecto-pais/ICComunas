@@ -225,6 +225,7 @@ class PCA:
 
         if self is self.padre.pca:
             self.padre._restablecer_desde("pca")
+            self.padre._sincronizar_seleccion(matriz)
             self.padre.hiperparametros.pca = deepcopy(
                 ParametrosPCA(
                     varianza_minima=varianza_minima,

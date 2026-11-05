@@ -213,7 +213,7 @@ class Indices:
             Se normalizan dentro de cada categoría y fuente.
         alpha : float or mapping, default=0.5
             Peso externo por (subsistema, categoría), entre cero y uno.
-            I = alpha * I_externa + (1 - alpha) * I_encuesta. Con una sola 
+            I = alpha * I_externa + (1 - alpha) * I_encuesta. Con una sola
             fuente se utiliza su índice con peso uno.
         faltantes : {'propagar', 'error', 'renormalizar'}, default='propagar'
             Política aplicada a los valores con peso positivo en cada nivel.
@@ -256,6 +256,7 @@ class Indices:
         self._invalidar_resultados_robustez()
 
         if self is self.padre.indices:
+            self.padre._sincronizar_seleccion(matriz)
             self.padre.hiperparametros.indices = deepcopy(
                 ConfiguracionIndices(
                     categorias=categorias,
@@ -651,6 +652,7 @@ class Indices:
 
         if self is self.padre.indices:
             self._invalidar_resultados_robustez()
+            self.padre._sincronizar_seleccion(matriz)
             self.padre.hiperparametros.indices = deepcopy(decisiones)
             self.padre.hiperparametros.matriz_indices = deepcopy(matriz)
             self.padre.hiperparametros.metodo_pesos_indices = metodo_pesos

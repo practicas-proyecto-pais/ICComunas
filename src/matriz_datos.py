@@ -41,7 +41,8 @@ class MatrizDatos:
         identificadas por (Subsistema, Fuente, Variable, Sentido, Categoría).
     atributos : pandas.DataFrame
         Descripción y otros metadatos de referencia por variable, sin incorporarlos
-        a sus identificadores ni a los valores numéricos.
+        a sus identificadores ni a los valores numéricos. La columna Fuente de
+        los datos se conserva como fuente_original, distinta del tipo de fuente.
     parametros_normalizacion : pandas.DataFrame
         Límites, sentidos y motivos de exclusión de la última normalización.
     """
@@ -166,7 +167,7 @@ class MatrizDatos:
             resultado["Categoría"] = np.nan
 
         categorias = resultado["Categoría"]
-        if not categorias.dropna().map(lambda valor: isinstance(valor, str)).all():
+        if not all(isinstance(valor, str) for valor in categorias.dropna()):
             raise ValueError("Las categorías deben ser textos o valores nulos.")
 
         resultado["Categoría"] = (
@@ -193,6 +194,17 @@ class MatrizDatos:
             Matriz externa. Se rechazan observaciones repetidas de una misma
             variable y comuna. Su agregación requiere una decisión previa.
         """
+        matriz, atributos = self._procesar_fuente_externa(invalidos)
+        self._atributos_variables_externas = atributos
+        self._restablecer_matrices()
+        self.padre.hiperparametros.fuente_externa = invalidos
+
+        return matriz.copy()
+
+    def _procesar_fuente_externa(
+        self, invalidos: TipoDatoInvalido
+    ) -> tuple[pd.DataFrame, pd.DataFrame]:
+        """Preparar la fuente externa sin modificar el análisis vigente."""
         datos_externos = self._preparar_claves(
             self._normalizar_atributos(self.padre.datos_externos), CLAVES_EXTERNAS
         )
@@ -210,17 +222,20 @@ class MatrizDatos:
         atributos_externos = self._extraer_atributos(datos_externos, "Externa")
         matriz = self._pivotar(datos_externos, tipo_fuente="Externa")
 
-        self._atributos_variables_externas = atributos_externos.reindex(matriz.columns)
-        self._restablecer_matrices()
-        self.padre.hiperparametros.fuente_externa = invalidos
-
-        return matriz.copy()
+        return matriz, atributos_externos.reindex(matriz.columns)
 
     @staticmethod
     def _extraer_atributos(
         datos: pd.DataFrame, tipo_fuente: Literal["Externa", "Encuesta"]
     ) -> pd.DataFrame:
         """Indexar los atributos de una fuente y comprobar su consistencia."""
+        if "Fuente" in datos:
+            if "fuente_original" in datos:
+                raise ValueError(
+                    "Fuente y fuente_original identifican el mismo atributo."
+                )
+            datos = datos.rename(columns={"Fuente": "fuente_original"})
+
         datos = datos.assign(Fuente=tipo_fuente)
         atributos = cast(
             list[str],
@@ -261,6 +276,17 @@ class MatrizDatos:
         ValueError
             Si hay observaciones repetidas para una unidad y pregunta.
         """
+        matriz, atributos = self._procesar_fuente_interna(invalidos)
+        self._atributos_variables_internas = atributos
+        self._restablecer_matrices()
+        self.padre.hiperparametros.fuente_interna = invalidos
+
+        return matriz.copy()
+
+    def _procesar_fuente_interna(
+        self, invalidos: TipoDatoInvalido
+    ) -> tuple[pd.DataFrame, pd.DataFrame]:
+        """Preparar la encuesta sin modificar el análisis vigente."""
         datos = self._preparar_claves(
             self.padre.datos_encuesta, [UNIDAD_TERRITORIAL, "Pregunta"]
         )
@@ -286,14 +312,16 @@ class MatrizDatos:
         atributos_internos = self._extraer_atributos(datos, "Encuesta")
         matriz = self._pivotar(datos, tipo_fuente="Encuesta")
 
-        self._atributos_variables_internas = atributos_internos.reindex(matriz.columns)
-        self._restablecer_matrices()
-        self.padre.hiperparametros.fuente_interna = invalidos
-
-        return matriz.copy()
+        return matriz, atributos_internos.reindex(matriz.columns)
 
     def _extraer_atributos_internos(self, datos: pd.DataFrame) -> pd.DataFrame:
         """Obtener los metadatos de las preguntas incluidas en la encuesta."""
+        if datos.empty:
+            return pd.DataFrame(
+                columns=["Subsistema", "Sentido", "Categoría", "Descripción"],
+                index=pd.Index([], dtype="string", name="Variable"),
+            )
+
         registros: dict[str, dict[str, object]] = {}
         for pregunta in datos["Pregunta"].unique():
             atributos = self.padre.preguntas_indices.get(pregunta)
@@ -345,24 +373,38 @@ class MatrizDatos:
 
         matrices: list[pd.DataFrame] = []
         atributos: list[pd.DataFrame] = []
+        atributos_externos, atributos_internos = pd.DataFrame(), pd.DataFrame()
 
         if incluir_externos:
-            matrices.append(self.tratar_fuente_externa(invalidos=invalidos))
-            atributos.append(self._atributos_variables_externas)
+            matriz_externa, atributos_externos = self._procesar_fuente_externa(
+                invalidos
+            )
+            matrices.append(matriz_externa)
+            atributos.append(atributos_externos)
 
         if incluir_encuesta:
-            matrices.append(self.tratar_fuente_interna(invalidos=invalidos))
-            atributos.append(self._atributos_variables_internas)
+            matriz_interna, atributos_internos = self._procesar_fuente_interna(
+                invalidos
+            )
+            matrices.append(matriz_interna)
+            atributos.append(atributos_internos)
 
         matriz = pd.concat(matrices, axis=1)
+        if matriz.empty:
+            raise ValueError("Las fuentes seleccionadas no contienen observaciones.")
+        metadatos = pd.concat(atributos).reindex(matriz.columns)
 
-        self.atributos = pd.concat(atributos).reindex(matriz.columns)
+        # Reemplazamos el estado solo después de validar todas las fuentes
+        self._restablecer_matrices()
+        self._atributos_variables_externas = atributos_externos
+        self._atributos_variables_internas = atributos_internos
+        self.atributos = metadatos
         self.matriz_completa = matriz
 
-        # Resetea la normalización en caso de reconstrucción de la matriz
-        self.matriz_completa_normalizada = None
-        self.parametros_normalizacion = pd.DataFrame()
-
+        if incluir_externos:
+            self.padre.hiperparametros.fuente_externa = invalidos
+        if incluir_encuesta:
+            self.padre.hiperparametros.fuente_interna = invalidos
         self.padre.hiperparametros.matriz = {
             "incluir_externos": incluir_externos,
             "incluir_encuesta": incluir_encuesta,
