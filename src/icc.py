@@ -13,12 +13,13 @@ from . import _io
 from ._configuracion_indices import ConfiguracionIndices
 from ._constantes import UNIDAD_TERRITORIAL
 from ._tipos import Metadatos
-from .analisis_robustez import AnalisisRobustez
+from .ejecucion import EjecucionICC
 from .hiperparametros import HiperparametrosICC
 from .indices import Indices
 from .matriz_datos import MatrizDatos
 from .pca import PCA
 from .reduccion import Reduccion
+from .robustez import AnalisisRobustez
 
 COLUMNAS_EXTERNAS = ["Unidad Territorial", "Variable", "Subsistema", "Valor"]
 COLUMNAS_ENCUESTA = ["Unidad Territorial", "Pregunta", "Valor"]
@@ -46,11 +47,15 @@ class ICC:
         Si se omite, usa hiperparametros.filtrar_nan o False.
     hiperparametros : HiperparametrosICC, optional
         Decisiones para recalcular el análisis. Se conservan en una copia propia.
+    ejecucion : EjecucionICC, optional
+        Entradas alternativas y alcance del recálculo, en una copia independiente.
 
     Attributes
     ----------
     hiperparametros : HiperparametrosICC
-        Argumentos registrados por todas las etapas del análisis.
+        Decisiones metodológicas registradas por las etapas del análisis.
+    ejecucion : EjecucionICC
+        Entradas alternativas y antecedentes de las últimas ejecuciones exitosas.
     datos_comunas : dict
         Metadatos de las unidades presentes en cualquiera de las dos fuentes,
         conservando los nombres completos de las agrupaciones.
@@ -68,6 +73,7 @@ class ICC:
 
     # API pública de análisis y registro compartido de decisiones
     hiperparametros: HiperparametrosICC
+    ejecucion: EjecucionICC
     matriz: MatrizDatos
     reduccion: Reduccion
     pca: PCA
@@ -89,6 +95,7 @@ class ICC:
         datos_comunas: str | Path,
         filtrar_nan: bool | None = None,
         hiperparametros: HiperparametrosICC | None = None,
+        ejecucion: EjecucionICC | None = None,
     ) -> None:
         """Cargar las fuentes y crear las etapas del análisis del ICC."""
         self.hiperparametros = (
@@ -96,6 +103,7 @@ class ICC:
             if hiperparametros is None
             else hiperparametros.copiar()
         )
+        self.ejecucion = EjecucionICC() if ejecucion is None else ejecucion.copiar()
 
         if filtrar_nan is not None:
             self.hiperparametros.filtrar_nan = filtrar_nan
@@ -180,7 +188,12 @@ class ICC:
     # RECÁLCULO DEL ICC
     # =====================================================================================================
 
-    def calcular(self, hiperparametros: HiperparametrosICC | None = None) -> pd.Series:
+    def calcular(
+        self,
+        hiperparametros: HiperparametrosICC | None = None,
+        *,
+        ejecucion: EjecucionICC | None = None,
+    ) -> pd.Series:
         """
         Completar la configuración y calcular el ICC desde las fuentes cargadas.
 
@@ -190,6 +203,8 @@ class ICC:
             Decisiones del análisis. Por defecto usa el registro principal.
             Completa las etapas necesarias que todavía no estén configuradas
             y calcula siempre hasta el índice global, mediante recalcular.
+        ejecucion : EjecucionICC, optional
+            Entradas alternativas. Por defecto conserva las del estudio principal.
 
         Returns
         -------
@@ -231,11 +246,12 @@ class ICC:
             decisiones.pca = {
                 "varianza_minima": 0.9,
                 "tipo_tratamiento": "exigir_completos",
-                "matriz": None,
             }
-        decisiones.nivel_indices = "global"
 
-        self.recalcular(decisiones)
+        entradas = replace(
+            self.ejecucion if ejecucion is None else ejecucion, nivel_indices="global"
+        )
+        self.recalcular(decisiones, ejecucion=entradas)
         resultado = self.indices.global_competitividad
         if resultado is None:
             raise RuntimeError("El cálculo no produjo un índice global.")
@@ -246,7 +262,12 @@ class ICC:
         if matriz is None and self.reduccion.matriz_seleccionada is None:
             self.hiperparametros.seleccion = None
 
-    def recalcular(self, hiperparametros: HiperparametrosICC | None = None) -> None:
+    def recalcular(
+        self,
+        hiperparametros: HiperparametrosICC | None = None,
+        *,
+        ejecucion: EjecucionICC | None = None,
+    ) -> None:
         """
         Repetir las etapas registradas y reemplazar resultados si todas terminan.
 
@@ -255,33 +276,43 @@ class ICC:
         hiperparametros : HiperparametrosICC, optional
             Decisiones alternativas. Por defecto usa la instancia principal,
             incluyendo sus modificaciones. No ejecuta sensibilidad ni bootstrap.
+        ejecucion : EjecucionICC, optional
+            Entradas alternativas y nivel de índices. Por defecto usa el registro
+            del estudio principal.
 
         Notes
         -----
         Trabaja sobre un estado temporal. Un error conserva los resultados previos.
         Usa los datos cargados en memoria y no vuelve a leer los archivos.
         """
-        estudio = self._recalcular_en_temporal(hiperparametros)
+        estudio = self._recalcular_en_temporal(hiperparametros, ejecucion=ejecucion)
         self._adoptar_estado(estudio)
 
     def _recalcular_en_temporal(
-        self, hiperparametros: HiperparametrosICC | None = None
+        self,
+        hiperparametros: HiperparametrosICC | None = None,
+        *,
+        ejecucion: EjecucionICC | None = None,
     ) -> ICC:
         """Ejecutar las decisiones en otro estudio sin modificar el principal."""
         decisiones = (
             self.hiperparametros if hiperparametros is None else hiperparametros
         ).copiar()
 
-        estudio = self._crear_estudio_temporal(decisiones)
+        estudio = self._crear_estudio_temporal(decisiones, ejecucion)
         estudio._recalcular_etapas(decisiones)
         return estudio
 
-    def _crear_estudio_temporal(self, decisiones: HiperparametrosICC) -> ICC:
+    def _crear_estudio_temporal(
+        self, decisiones: HiperparametrosICC, ejecucion: EjecucionICC | None = None
+    ) -> ICC:
         """Aislar las entradas y crear etapas nuevas sin copiar resultados previos."""
         estudio = copy(self)
 
         # Separamos el registro del plan porque las etapas reemplazan sus secciones
         estudio.hiperparametros = replace(decisiones)
+        entradas = self.ejecucion if ejecucion is None else ejecucion
+        estudio.ejecucion = entradas.copiar()
 
         estudio.datos_externos = self.datos_externos.copy(deep=False)
         estudio.datos_encuesta = self.datos_encuesta.copy(deep=False)
@@ -302,6 +333,10 @@ class ICC:
             setattr(registro, campo.name, getattr(estudio.hiperparametros, campo.name))
 
         estudio.hiperparametros = registro
+        ejecucion = self.ejecucion
+        for campo in fields(EjecucionICC):
+            setattr(ejecucion, campo.name, getattr(estudio.ejecucion, campo.name))
+        estudio.ejecucion = ejecucion
         self.__dict__.update(estudio.__dict__)
 
         for etapa in (
@@ -348,7 +383,7 @@ class ICC:
         if decisiones.seleccion is not None:
             self.reduccion.seleccion_variables(**decisiones.seleccion)
         if decisiones.pca is not None:
-            self.pca.construir_pca(**decisiones.pca)
+            self.pca.construir_pca(**decisiones.pca, matriz=self.ejecucion.matriz_pca)
         if decisiones.contribuciones is not None:
             self.pca.obtener_contribuciones(**decisiones.contribuciones)
         if decisiones.indices is not None:
@@ -359,21 +394,32 @@ class ICC:
         configuracion = decisiones.indices
         if configuracion is None:
             return
-        if decisiones.nivel_indices == "global":
+        nivel = self.ejecucion.nivel_indices or "global"
+        if nivel not in ("categoria", "subsistema", "global"):
+            raise ValueError(
+                "nivel_indices debe ser 'categoria', 'subsistema' o 'global'."
+            )
+        if nivel == "global":
             self.indices.calcular(
                 configuracion,
-                matriz=decisiones.matriz_indices,
+                matriz=self.ejecucion.matriz_indices,
                 metodo_pesos=decisiones.metodo_pesos_indices,
             )
             return
 
+        configuracion = self.indices._resolver_configuracion_pesos(
+            configuracion, decisiones.metodo_pesos_indices
+        )
         self.indices.indice_categoria(
             configuracion.categorias,
             pesos_variables=configuracion.pesos_variables,
             alpha=configuracion.alpha,
             faltantes=configuracion.faltantes,
-            matriz=decisiones.matriz_indices,
+            matriz=self.ejecucion.matriz_indices,
         )
 
-        if decisiones.nivel_indices == "subsistema":
+        if nivel == "subsistema":
             self.indices.indice_subsistema(configuracion.pesos_categorias)
+
+        self.hiperparametros.indices = deepcopy(decisiones.indices)
+        self.hiperparametros.metodo_pesos_indices = decisiones.metodo_pesos_indices

@@ -230,9 +230,9 @@ class PCA:
                 ParametrosPCA(
                     varianza_minima=varianza_minima,
                     tipo_tratamiento=tipo_tratamiento,
-                    matriz=matriz,
                 )
             )
+            self.padre.ejecucion.matriz_pca = deepcopy(matriz)
 
         return componentes
 

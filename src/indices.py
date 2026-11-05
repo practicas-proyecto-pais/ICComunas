@@ -265,9 +265,9 @@ class Indices:
                     faltantes=faltantes,
                 )
             )
-            self.padre.hiperparametros.matriz_indices = deepcopy(matriz)
+            self.padre.ejecucion.matriz_indices = deepcopy(matriz)
             self.padre.hiperparametros.metodo_pesos_indices = "fijos"
-            self.padre.hiperparametros.nivel_indices = "categoria"
+            self.padre.ejecucion.nivel_indices = "categoria"
 
         return indices_por_categoria.copy()
 
@@ -528,7 +528,7 @@ class Indices:
                 pesos_categorias=deepcopy(pesos_categorias),
                 pesos_subsistemas=None,
             )
-            self.padre.hiperparametros.nivel_indices = "subsistema"
+            self.padre.ejecucion.nivel_indices = "subsistema"
 
         return self.por_subsistema.copy()
 
@@ -583,9 +583,29 @@ class Indices:
                 self.padre.hiperparametros.indices or ConfiguracionIndices(),
                 pesos_subsistemas=deepcopy(pesos_subsistemas),
             )
-            self.padre.hiperparametros.nivel_indices = "global"
+            self.padre.ejecucion.nivel_indices = "global"
 
         return self.global_competitividad.copy()
+
+    def _resolver_configuracion_pesos(
+        self,
+        configuracion: ConfiguracionIndices | None,
+        metodo_pesos: Literal["fijos", "pca"],
+    ) -> ConfiguracionIndices:
+        """Obtener los pesos efectivos sin modificar las decisiones solicitadas."""
+        if metodo_pesos not in ("fijos", "pca"):
+            raise ValueError("metodo_pesos debe ser 'fijos' o 'pca'.")
+
+        decisiones = configuracion or ConfiguracionIndices()
+        if metodo_pesos == "pca":
+            decisiones = replace(
+                decisiones,
+                pesos_variables={
+                    Variable.desde_tupla(clave): float(peso)
+                    for clave, peso in self.padre.pca.obtener_pesos().items()
+                },
+            )
+        return decisiones
 
     def calcular(
         self,
@@ -612,19 +632,7 @@ class Indices:
         pandas.Series
             Índice global. Los resultados intermedios permanecen accesibles.
         """
-        decisiones = configuracion or ConfiguracionIndices()
-
-        if metodo_pesos not in ("fijos", "pca"):
-            raise ValueError("metodo_pesos debe ser 'fijos' o 'pca'.")
-
-        if metodo_pesos == "pca":
-            decisiones = replace(
-                decisiones,
-                pesos_variables={
-                    Variable.desde_tupla(clave): float(peso)
-                    for clave, peso in self.padre.pca.obtener_pesos().items()
-                },
-            )
+        decisiones = self._resolver_configuracion_pesos(configuracion, metodo_pesos)
 
         # Validar ausencias al conocer los pesos efectivos de toda la jerarquía
         tratamiento = (
@@ -653,9 +661,11 @@ class Indices:
         if self is self.padre.indices:
             self._invalidar_resultados_robustez()
             self.padre._sincronizar_seleccion(matriz)
-            self.padre.hiperparametros.indices = deepcopy(decisiones)
-            self.padre.hiperparametros.matriz_indices = deepcopy(matriz)
+            self.padre.hiperparametros.indices = deepcopy(
+                configuracion or ConfiguracionIndices()
+            )
+            self.padre.ejecucion.matriz_indices = deepcopy(matriz)
             self.padre.hiperparametros.metodo_pesos_indices = metodo_pesos
-            self.padre.hiperparametros.nivel_indices = "global"
+            self.padre.ejecucion.nivel_indices = "global"
 
         return resultado

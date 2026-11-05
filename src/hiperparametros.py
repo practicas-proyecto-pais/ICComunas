@@ -57,7 +57,6 @@ class ParametrosSeleccion(TypedDict):
 class ParametrosPCA(TypedDict):
     varianza_minima: float
     tipo_tratamiento: TipoTratamientoFaltantes
-    matriz: pd.DataFrame | None
 
 
 class ParametrosContribuciones(TypedDict):
@@ -73,19 +72,16 @@ class ParametrosBootstrap(TypedDict):
     varianza_minima: float
     tipo_tratamiento: TipoTratamientoFaltantes
     muestras_invalidas: Literal["error", "omitir"]
-    configuracion: ConfiguracionIndices | None
-    estimador: EstimadorBootstrap | None
 
 
 class ParametrosSensibilidad(TypedDict):
-    configuraciones: Mapping[str, Escenario]
     referencia: str
 
 
 @dataclass
 class HiperparametrosICC:
     """
-    Guardar los argumentos de la última ejecución exitosa de cada etapa.
+    Guardar las decisiones metodológicas de cada etapa del ICC.
 
     Parameters
     ----------
@@ -94,27 +90,23 @@ class HiperparametrosICC:
     fuente_externa, fuente_interna : {'error', 'faltante'}, optional
         Política de la última preparación individual de cada fuente.
     matriz, normalizacion, correlacion, informacion, seleccion, pca : dict, optional
-        Argumentos tipados de cada método. None indica una etapa no invocada.
+        Opciones tipadas de cada método. None indica una etapa no configurada.
     contribuciones : dict, optional
         Decisiones de contraste de las componentes principales.
     indices : ConfiguracionIndices, optional
         Categorías, ponderaciones y política de ausencias solicitadas.
-    matriz_indices : pandas.DataFrame, optional
-        Puntajes alternativos fijados para el cálculo de índices.
     metodo_pesos_indices : {'fijos', 'pca'}, default='fijos'
         Mantener pesos declarados o obtenerlos del PCA al recalcular índices.
-    nivel_indices : {'categoria', 'subsistema', 'global'}, default='global'
-        Último nivel de agregación solicitado, sin anticipar etapas posteriores.
     bootstrap, sensibilidad : dict, optional
-        Argumentos del último análisis de robustez. Recalcular no los ejecuta.
-    escenario_bootstrap : HiperparametrosICC, optional
-        Decisiones alternativas del último bootstrap. None indica el principal.
+        Opciones del último análisis de robustez. Recalcular no los ejecuta.
 
     Notes
     -----
     Cada sección es un diccionario con claves y valores tipados. Los parámetros
     sobreviven a la invalidación de resultados. Una llamada fallida no los registra.
-    Las matrices alternativas se conservan para poder repetirlas.
+    Las entradas alternativas y los escenarios se conservan en ICC.ejecucion.
+    Los pesos calculados por PCA permanecen en ICC.indices, sin reemplazar
+    las ponderaciones solicitadas en indices.
     """
 
     # Configuración de carga y preparación de las fuentes
@@ -131,14 +123,11 @@ class HiperparametrosICC:
     pca: ParametrosPCA | None = None
     contribuciones: ParametrosContribuciones | None = None
     indices: ConfiguracionIndices | None = None
-    matriz_indices: pd.DataFrame | None = None
     metodo_pesos_indices: Literal["fijos", "pca"] = "fijos"
-    nivel_indices: Literal["categoria", "subsistema", "global"] = "global"
 
     # Atributos de robustez
     # Recalcular no ejecuta estos análisis
     bootstrap: ParametrosBootstrap | None = None
-    escenario_bootstrap: HiperparametrosICC | None = None
     sensibilidad: ParametrosSensibilidad | None = None
 
     def copiar(self) -> HiperparametrosICC:
@@ -148,6 +137,6 @@ class HiperparametrosICC:
         Returns
         -------
         HiperparametrosICC
-            Copia profunda de las secciones, mapeos y entradas alternativas.
+            Copia profunda de las decisiones y sus mapeos.
         """
         return deepcopy(self)
