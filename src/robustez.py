@@ -36,15 +36,23 @@ class AnalisisRobustez:
     ----------
     padre : ICC
         Instancia del estudio.
+
+    Attributes
+    ----------
+    posiciones_remuestreo : pandas.DataFrame
+        Posiciones de fila sorteadas, numeradas desde cero. Cada columna
+        corresponde a una remuestra, con posibles repeticiones.
+    unidades_ajuste : tuple of str
+        Unidades originales en el orden al que se refieren las posiciones.
     """
 
     # Resultados de los análisis de sensibilidad y bootstrap
     resultados_sensibilidad: pd.DataFrame
     resumen_bootstrap: pd.DataFrame
 
-    # Índices y posiciones necesarios para calcular y reproducir las remuestras
+    # Índices calculados y filas sorteadas para reproducir las remuestras
     indices_bootstrap: pd.DataFrame
-    posiciones_bootstrap: pd.DataFrame
+    posiciones_remuestreo: pd.DataFrame
     unidades_ajuste: tuple[str, ...]
 
     # Resultados para interpretar los ajustes y sus remuestras fallidas
@@ -62,7 +70,7 @@ class AnalisisRobustez:
         """Restablecer resultados y parámetros del análisis bootstrap."""
         self.indices_bootstrap = pd.DataFrame()
         self.pesos_bootstrap = pd.DataFrame()
-        self.posiciones_bootstrap = pd.DataFrame()
+        self.posiciones_remuestreo = pd.DataFrame()
         self.componentes_bootstrap = pd.Series(dtype=int)
         self.fallos_bootstrap = pd.DataFrame()
         self.resumen_bootstrap = pd.DataFrame()
@@ -307,7 +315,7 @@ class AnalisisRobustez:
         for nombre in (
             "indices_bootstrap",
             "pesos_bootstrap",
-            "posiciones_bootstrap",
+            "posiciones_remuestreo",
             "componentes_bootstrap",
             "fallos_bootstrap",
             "resumen_bootstrap",
@@ -377,13 +385,13 @@ class AnalisisRobustez:
     def _preparar_remuestreo(
         self, ajuste: pd.DataFrame, cantidad: int, semilla: int | None
     ) -> None:
-        """Generar posiciones bootstrap y registrar las unidades de ajuste."""
+        """Generar posiciones de remuestreo y registrar las unidades de ajuste."""
         self._limpiar_bootstrap()
 
         generador = np.random.default_rng(semilla)
         posiciones = generador.integers(0, len(ajuste), size=(cantidad, len(ajuste)))
 
-        self.posiciones_bootstrap = pd.DataFrame(
+        self.posiciones_remuestreo = pd.DataFrame(
             posiciones.T, columns=range(1, cantidad + 1)
         )
         self.unidades_ajuste = tuple(ajuste.index)
@@ -417,7 +425,7 @@ class AnalisisRobustez:
         cantidades: dict[int, int] = {}
         fallos: list[dict[str, object]] = []
 
-        for etiqueta, posiciones in self.posiciones_bootstrap.items():
+        for etiqueta, posiciones in self.posiciones_remuestreo.items():
             iteracion = cast(int, etiqueta)
             muestra = ajuste.iloc[posiciones.to_numpy(dtype=int)].reset_index(drop=True)
             try:
@@ -453,7 +461,7 @@ class AnalisisRobustez:
         if len(resultados) < 2:
             raise ValueError(
                 "Se requieren al menos dos remuestras estimables. "
-                f"Se obtuvieron {len(resultados)} de {len(self.posiciones_bootstrap.columns)}."
+                f"Se obtuvieron {len(resultados)} de {len(self.posiciones_remuestreo.columns)}."
             )
 
     def _ajustar_indices(

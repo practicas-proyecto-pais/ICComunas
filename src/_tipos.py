@@ -117,8 +117,8 @@ type TipoTratamientoReduccion = Literal[
 ]
 
 
-"""Método de agregación de columnas en el cálculo de índices."""
-type TipoAgregacion = Literal["propagar", "error", "renormalizar"]
+"""Tratamiento de valores ausentes al agregar indicadores e índices."""
+type TipoTratamientoFaltantesIndices = Literal["propagar", "error", "renormalizar"]
 
 
 """Categoría agrupada como (Subsistema, Categoría)."""

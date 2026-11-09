@@ -286,8 +286,8 @@ class ICC:
 
         Notes
         -----
-        Trabaja sobre un estado temporal. Un error conserva los resultados previos.
-        Usa los datos cargados en memoria y no vuelve a leer los archivos.
+        Solo reemplaza los resultados si todas las etapas terminan correctamente.
+        Un error conserva el análisis previo.
         """
         estudio = self._recalcular_en_temporal(hiperparametros, ejecucion=ejecucion)
         self._adoptar_estado(estudio)
@@ -376,8 +376,8 @@ class ICC:
         else:
             if decisiones.fuente_externa is not None:
                 self.matriz.tratar_fuente_externa(invalidos=decisiones.fuente_externa)
-            if decisiones.fuente_interna is not None:
-                self.matriz.tratar_fuente_interna(invalidos=decisiones.fuente_interna)
+            if decisiones.fuente_encuesta is not None:
+                self.matriz.tratar_fuente_encuesta(invalidos=decisiones.fuente_encuesta)
 
         if decisiones.normalizacion is not None:
             self.matriz.normalizar_matriz(**decisiones.normalizacion)

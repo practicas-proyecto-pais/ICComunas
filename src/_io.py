@@ -43,10 +43,12 @@ def leer_csv(ruta: str | Path, columnas: Sequence[str] = ()) -> pd.DataFrame:
 def _rechazar_claves_duplicadas(pares: list[tuple[str, object]]) -> dict[str, object]:
     """Evitar que el lector JSON sobrescriba identificadores o atributos repetidos."""
     resultado: dict[str, object] = {}
+
     for clave, valor in pares:
         if clave in resultado:
             raise ValueError(f"Clave JSON duplicada: {clave!r}.")
         resultado[clave] = valor
+
     return resultado
 
 

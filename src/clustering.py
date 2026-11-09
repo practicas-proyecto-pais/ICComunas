@@ -51,14 +51,14 @@ class Clustering:
 
     MAXIMO_CANDIDATOS = 10
     INICIALES_A_EXCLUIR = ("codigo", "cut", "id_", "id ")
-    METADATO_A_EXCLUIR = {
+    METADATO_A_EXCLUIR = (
         "id",
         "region",
         "región",
         "provincia",
         "comuna",
         "nombre",
-    }
+    )
 
     # Resultados públicos para interpretar la partición y su jerarquía
     grupos: pd.Series | None
@@ -85,7 +85,7 @@ class Clustering:
         self.unidades_excluidas = ()
 
     # =====================================================================================================
-    # CLÚSTERIING JERÁRQUICO
+    # CLUSTERING JERÁRQUICO
     # =====================================================================================================
 
     def clustering_jerarquico(
@@ -98,7 +98,7 @@ class Clustering:
         tipo_tratamiento: TipoTratamientoFaltantes = "exigir_completos",
     ) -> pd.Series:
         """
-        Agrupar los indicadores seleccionados o normalizados, estandarizando sus escalas.
+        Agrupar unidades territoriales según sus características estandarizadas.
 
         Parameters
         ----------
@@ -379,8 +379,7 @@ class Clustering:
         )
 
         if not solicitados or any(
-            not isinstance(corte, int)
-            or not 2 <= corte < n_unidades
+            not isinstance(corte, int) or not 2 <= corte < n_unidades
             for corte in solicitados
         ):
             raise ValueError(

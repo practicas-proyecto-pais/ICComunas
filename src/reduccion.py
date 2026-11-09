@@ -33,9 +33,9 @@ class Reduccion:
 
     Notes
     -----
-    Las matrices de asociación identifican un indicador en cada eje mediante
-    (Subsistema, Fuente, Variable, Sentido, Categoría). Los nombres de estos niveles aparecen tanto
-    en filas como en columnas.
+    - Las matrices de asociación identifican un indicador en cada eje mediante
+    (Subsistema, Fuente, Variable, Sentido, Categoría).
+    - Los diagnósticos no eliminan variables automáticamente.
     """
 
     # Selección pública que consumen PCA, índices y robustez
@@ -65,6 +65,7 @@ class Reduccion:
         """Identificadores de la matriz seleccionada actual."""
         if self.matriz_seleccionada is None:
             return ()
+
         return tuple(
             Variable.desde_tupla(clave) for clave in self.matriz_seleccionada.columns
         )
@@ -74,6 +75,7 @@ class Reduccion:
         """Información relativa derivada de los nats de la información mutua."""
         if self.informacion_mutua is None:
             return None
+
         return self._normalizar_informacion(self.informacion_mutua)[0]
 
     # =====================================================================================================
@@ -256,11 +258,12 @@ class Reduccion:
 
         Notes
         -----
-        La escala relativa depende del conjunto de variables. Un valor de uno
+        - La escala relativa depende del conjunto de variables. Un valor de uno
         no garantiza dependencia fuerte ni equivale a una correlación de uno.
-        informacion_mutua conserva los nats e informacion_normalizada se deriva
-        al consultarla. El divisor se registra a nivel DEBUG, con None si no hay
-        pares estimables. Cada pareja se estima una sola vez.
+        - Consultar `informacion_mutua` para los valores en nats e
+        `informacion_normalizada` para la escala relativa.
+        - El umbral debe interpretarse en la escala elegida mediante normalizar y solo
+        filtra la tabla de pares, sin excluir variables de la selección.
         """
         self._validar_parametros(umbral, min_observaciones, normalizado=normalizar)
         self._validar_estimador_informacion(n_neighbors, semilla)
@@ -317,7 +320,7 @@ class Reduccion:
             key=lambda posicion: cls._clave_variable(variables[posicion]),
         )
 
-        # La diagonal queda como NaN
+        # Estimamos cada par una sola vez y lo reflejamos para conservar la simetría, la diagonal queda como NaN
         for indice, posicion_a in enumerate(posiciones):
             for posicion_b in posiciones[indice + 1 :]:
                 pares = datos.iloc[:, [posicion_a, posicion_b]].dropna()

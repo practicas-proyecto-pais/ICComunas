@@ -3,7 +3,7 @@
 from collections.abc import Mapping
 from dataclasses import dataclass
 
-from ._tipos import Categoria, TipoAgregacion, Variable
+from ._tipos import Categoria, TipoTratamientoFaltantesIndices, Variable
 
 
 @dataclass(frozen=True)
@@ -41,4 +41,4 @@ class ConfiguracionIndices:
     alpha: float | Mapping[Categoria, float] = 0.5
     pesos_categorias: Mapping[Categoria, float] | None = None
     pesos_subsistemas: Mapping[str, float] | None = None
-    faltantes: TipoAgregacion = "propagar"
+    faltantes: TipoTratamientoFaltantesIndices = "propagar"

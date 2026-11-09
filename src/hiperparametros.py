@@ -95,7 +95,7 @@ class HiperparametrosICC:
     ----------
     filtrar_nan : bool, default=False
         Filtrado aplicado durante la carga de los CSV.
-    fuente_externa, fuente_interna : {'error', 'faltante'}, optional
+    fuente_externa, fuente_encuesta : {'error', 'faltante'}, optional
         Política de la última preparación individual de cada fuente.
     matriz, normalizacion, correlacion, informacion, seleccion, pca : dict, optional
         Opciones tipadas de cada método. None indica una etapa no configurada.
@@ -112,17 +112,19 @@ class HiperparametrosICC:
 
     Notes
     -----
-    Cada sección es un diccionario con claves y valores tipados. Los parámetros
-    sobreviven a la invalidación de resultados. Una llamada fallida no los registra.
-    Las entradas alternativas y los escenarios se conservan en ICC.ejecucion.
-    Los pesos calculados por PCA permanecen en ICC.indices, sin reemplazar
-    las ponderaciones solicitadas en indices.
+    - Usar `copiar()` para preparar un escenario independiente.
+    - Modificar las decisiones no actualiza los resultados, hay que llamar a
+    `ICC.calcular` o `ICC.recalcular` para aplicarlas.
+    - Los índices se configuran mediante `ConfiguracionIndices` y las demás etapas de
+    análisis mediante sus diccionarios de opciones.
+    - Las entradas alternativas y los escenarios se indican en `ICC.ejecucion`.
+    - Los pesos derivados de PCA se consultan en `ICC.indices.pesos_variables`.
     """
 
     # Configuración de carga y preparación de las fuentes
     filtrar_nan: bool = False
     fuente_externa: TipoDatoInvalido | None = None
-    fuente_interna: TipoDatoInvalido | None = None
+    fuente_encuesta: TipoDatoInvalido | None = None
 
     # Decisiones compartidas que ICC consume al recalcular las etapas
     matriz: ParametrosMatriz | None = None

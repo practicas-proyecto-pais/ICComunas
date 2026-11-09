@@ -75,7 +75,7 @@ decisiones = icc.hiperparametros.copiar()
 
 El clustering jerárquico es opcional y no es necesario para calcular índices. Utiliza los indicadores seleccionados o normalizados y añade por defecto los atributos cuantitativos comunales, excluyendo etiquetas y códigos identificadores. Usa `usar_datos_comunas=False` para trabajar solo con los indicadores. 
 
-Sensibilidad y bootstrap se ejecutan por separado de `calcular` y `recalcular`, los cuales evalúan cambios en los índices sin reajustar clustering. Los resultados quedan disponibles en las etapas de `icc`.
+Los análisis de sensibilidad y bootstrap se ejecutan por separado de `calcular` y `recalcular`. Ambos análisis de robustez evalúan cambios en los índices sin reajustar clustering, mientras que `calcular` y `recalcular` repiten clustering cuando está configurado. Los resultados quedan disponibles en las etapas de `icc`.
 
 ## Datos
 

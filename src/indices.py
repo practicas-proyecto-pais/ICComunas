@@ -13,7 +13,12 @@ import pandas as pd
 from . import _preprocesamiento
 from ._configuracion_indices import ConfiguracionIndices
 from ._constantes import NIVELES_CATEGORIA
-from ._tipos import Categoria, CategoriaPorFuente, TipoAgregacion, Variable
+from ._tipos import (
+    Categoria,
+    CategoriaPorFuente,
+    TipoTratamientoFaltantesIndices,
+    Variable,
+)
 
 if TYPE_CHECKING:
     from .icc import ICC
@@ -60,7 +65,7 @@ def normalizar_pesos[Clave: Hashable](
 
 
 def promedio_ponderado(
-    datos: pd.DataFrame, pesos: pd.Series, faltantes: TipoAgregacion
+    datos: pd.DataFrame, pesos: pd.Series, faltantes: TipoTratamientoFaltantesIndices
 ) -> tuple[pd.Series, pd.Series]:
     """
     Agregar columnas y registrar la fracción de peso observada por fila.
@@ -140,7 +145,7 @@ class Indices:
     alpha: pd.Series
     pesos_categorias: pd.Series
     pesos_subsistemas: pd.Series
-    faltantes: TipoAgregacion
+    faltantes: TipoTratamientoFaltantesIndices
 
     def __init__(self, padre: ICC) -> None:
         """Inicializar el agregador de índices vinculado al estudio."""
@@ -165,12 +170,14 @@ class Indices:
         self.por_categoria = None
         self.por_subsistema = None
         self._restablecer_global()
+
         self.categorias_variables = {}
         self.faltantes = "propagar"
         self.pesos_variables = pd.Series(dtype=float)
         self.alpha = pd.Series(dtype=float)
         self.pesos_categorias = pd.Series(dtype=float)
         self.pesos_subsistemas = pd.Series(dtype=float)
+
         self.cobertura_por_fuente = pd.DataFrame()
         self.cobertura_por_categoria = pd.DataFrame()
         self.cobertura_por_subsistema = pd.DataFrame()
@@ -196,7 +203,7 @@ class Indices:
         *,
         pesos_variables: Mapping[Variable, float] | None = None,
         alpha: float | Mapping[Categoria, float] = 0.5,
-        faltantes: TipoAgregacion = "propagar",
+        faltantes: TipoTratamientoFaltantesIndices = "propagar",
         matriz: pd.DataFrame | None = None,
     ) -> pd.DataFrame:
         """
@@ -337,7 +344,7 @@ class Indices:
         datos: pd.DataFrame,
         categorias: Mapping[Variable, str],
         relativos: Mapping[Variable, float] | None,
-        faltantes: TipoAgregacion,
+        faltantes: TipoTratamientoFaltantesIndices,
     ) -> tuple[pd.DataFrame, pd.DataFrame, pd.Series]:
         """Agregar variables por fuente y calcular sus coberturas y pesos."""
         variables_por_clave: dict[CategoriaPorFuente, list[Variable]] = {}
@@ -402,7 +409,7 @@ class Indices:
     def _combinar_fuentes(
         fuentes: pd.DataFrame,
         alpha: float | Mapping[Categoria, float],
-        faltantes: TipoAgregacion,
+        faltantes: TipoTratamientoFaltantesIndices,
     ) -> tuple[pd.DataFrame, pd.DataFrame, pd.Series]:
         """Combinar fuentes por categoría aplicando sus valores de alpha."""
         categorias = list(

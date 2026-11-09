@@ -88,6 +88,7 @@ class PCA:
         """Espectro positivo del modelo ajustado."""
         if self.modelo is None:
             return None
+
         return self._formatear_espectro(self.modelo.eigenvalues_, "Autovalor")
 
     @property
@@ -95,6 +96,7 @@ class PCA:
         """Fracciones de varianza del espectro positivo."""
         if self.modelo is None:
             return None
+
         return self._formatear_espectro(
             self.modelo.percentage_of_variance_ / 100, "Varianza explicada"
         )
@@ -116,6 +118,7 @@ class PCA:
         """Recuperar los identificadores del ajuste."""
         if self.modelo is None:
             raise RuntimeError("Primero construya el PCA.")
+
         return pd.MultiIndex.from_tuples(
             self.modelo.feature_names_in_, names=NIVELES_VARIABLE
         )
@@ -158,6 +161,7 @@ class PCA:
         """Medias utilizadas por el escalador de Prince."""
         if self.modelo is None:
             return None
+
         return pd.Series(
             self.modelo.scaler_.mean_, index=self._variables_modelo(), copy=True
         )
@@ -167,6 +171,7 @@ class PCA:
         """Escalas utilizadas por el escalador de Prince."""
         if self.modelo is None:
             return None
+
         return pd.Series(
             self.modelo.scaler_.scale_, index=self._variables_modelo(), copy=True
         )

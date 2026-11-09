@@ -57,7 +57,7 @@ class MatrizDatos:
 
     # Metadatos necesarios para ensamblar las fuentes y notificar cambios al ICC
     _atributos_variables_externas: pd.DataFrame
-    _atributos_variables_internas: pd.DataFrame
+    _atributos_variables_encuesta: pd.DataFrame
 
     def __init__(self, padre: ICC) -> None:
         """Inicializar las matrices y metadatos del estudio."""
@@ -68,7 +68,7 @@ class MatrizDatos:
         self.atributos = pd.DataFrame()
         self.parametros_normalizacion = pd.DataFrame()
         self._atributos_variables_externas = pd.DataFrame()
-        self._atributos_variables_internas = pd.DataFrame()
+        self._atributos_variables_encuesta = pd.DataFrame()
 
     def _restablecer_matrices(self) -> None:
         """Restablecer las matrices derivadas y los resultados dependientes de los datos de entrada."""
@@ -105,6 +105,7 @@ class MatrizDatos:
         formato_matriz = formato_largo.pivot(
             index=UNIDAD_TERRITORIAL, columns=NIVELES_VARIABLE, values="Valor"
         )
+
         return formato_matriz.astype(float)
 
     @staticmethod
@@ -255,7 +256,7 @@ class MatrizDatos:
             )
         return MatrizDatos._normalizar_atributos(metadatos).set_index(NIVELES_VARIABLE)
 
-    def tratar_fuente_interna(self, *, invalidos: TipoDatoInvalido) -> pd.DataFrame:
+    def tratar_fuente_encuesta(self, *, invalidos: TipoDatoInvalido) -> pd.DataFrame:
         """
         Pivotar los valores de encuesta ya agregados y ponderados.
 
@@ -276,14 +277,14 @@ class MatrizDatos:
         ValueError
             Si hay observaciones repetidas para una unidad y pregunta.
         """
-        matriz, atributos = self._procesar_fuente_interna(invalidos)
-        self._atributos_variables_internas = atributos
+        matriz, atributos = self._procesar_fuente_encuesta(invalidos)
+        self._atributos_variables_encuesta = atributos
         self._restablecer_matrices()
-        self.padre.hiperparametros.fuente_interna = invalidos
+        self.padre.hiperparametros.fuente_encuesta = invalidos
 
         return matriz.copy()
 
-    def _procesar_fuente_interna(
+    def _procesar_fuente_encuesta(
         self, invalidos: TipoDatoInvalido
     ) -> tuple[pd.DataFrame, pd.DataFrame]:
         """Preparar la encuesta sin modificar el análisis vigente."""
@@ -295,10 +296,10 @@ class MatrizDatos:
                 "Hay valores de encuesta repetidos por unidad territorial y pregunta."
             )
 
-        atributos_internos = self._extraer_atributos_internos(datos)
+        atributos_encuesta = self._extraer_atributos_encuesta(datos)
         datos["Variable"] = datos["Pregunta"]
         datos = datos.drop(columns="Pregunta").join(
-            atributos_internos, on="Variable", validate="many_to_one"
+            atributos_encuesta, on="Variable", validate="many_to_one"
         )
         valores = _io.tratar_datos_no_validos(datos["Valor"], invalidos)
 
@@ -309,12 +310,12 @@ class MatrizDatos:
         datos["Valor"] = valores.mask(fuera_rango)
         datos = self._preparar_sentido(datos, invalidos)
         datos = self._preparar_categoria(datos)
-        atributos_internos = self._extraer_atributos(datos, "Encuesta")
+        atributos_encuesta = self._extraer_atributos(datos, "Encuesta")
         matriz = self._pivotar(datos, tipo_fuente="Encuesta")
 
-        return matriz, atributos_internos.reindex(matriz.columns)
+        return matriz, atributos_encuesta.reindex(matriz.columns)
 
-    def _extraer_atributos_internos(self, datos: pd.DataFrame) -> pd.DataFrame:
+    def _extraer_atributos_encuesta(self, datos: pd.DataFrame) -> pd.DataFrame:
         """Obtener los metadatos de las preguntas incluidas en la encuesta."""
         if datos.empty:
             return pd.DataFrame(
@@ -334,10 +335,10 @@ class MatrizDatos:
 
             registros[pregunta] = {**atributos, "Subsistema": subsistema.strip()}
 
-        atributos_internos = self._normalizar_atributos(
+        atributos_encuesta = self._normalizar_atributos(
             pd.DataFrame.from_dict(registros, orient="index")
         )
-        return atributos_internos
+        return atributos_encuesta
 
     # =====================================================================================================
     # MATRICES COMPLETAS
@@ -356,7 +357,7 @@ class MatrizDatos:
         Parameters
         ----------
         incluir_externos, incluir_encuesta : bool
-            Fuentes a procesar. Permite un estudio preliminar solo externo o interno.
+            Fuentes a procesar. Permite usar solo datos externos o de encuesta.
         invalidos : {'error', 'faltante'}
             Política de conversión aplicada a las fuentes incluidas.
 
@@ -373,7 +374,7 @@ class MatrizDatos:
 
         matrices: list[pd.DataFrame] = []
         atributos: list[pd.DataFrame] = []
-        atributos_externos, atributos_internos = pd.DataFrame(), pd.DataFrame()
+        atributos_externos, atributos_encuesta = pd.DataFrame(), pd.DataFrame()
 
         if incluir_externos:
             matriz_externa, atributos_externos = self._procesar_fuente_externa(
@@ -383,11 +384,11 @@ class MatrizDatos:
             atributos.append(atributos_externos)
 
         if incluir_encuesta:
-            matriz_interna, atributos_internos = self._procesar_fuente_interna(
+            matriz_encuesta, atributos_encuesta = self._procesar_fuente_encuesta(
                 invalidos
             )
-            matrices.append(matriz_interna)
-            atributos.append(atributos_internos)
+            matrices.append(matriz_encuesta)
+            atributos.append(atributos_encuesta)
 
         matriz = pd.concat(matrices, axis=1)
         if matriz.empty:
@@ -397,14 +398,14 @@ class MatrizDatos:
         # Reemplazamos el estado solo después de validar todas las fuentes
         self._restablecer_matrices()
         self._atributos_variables_externas = atributos_externos
-        self._atributos_variables_internas = atributos_internos
+        self._atributos_variables_encuesta = atributos_encuesta
         self.atributos = metadatos
         self.matriz_completa = matriz
 
         if incluir_externos:
             self.padre.hiperparametros.fuente_externa = invalidos
         if incluir_encuesta:
-            self.padre.hiperparametros.fuente_interna = invalidos
+            self.padre.hiperparametros.fuente_encuesta = invalidos
         self.padre.hiperparametros.matriz = {
             "incluir_externos": incluir_externos,
             "incluir_encuesta": incluir_encuesta,
@@ -437,9 +438,9 @@ class MatrizDatos:
 
         Notes
         -----
-        El nivel ``Sentido`` procede del CSV externo o del JSON de preguntas:
+        - El nivel `Sentido` procede del CSV externo o del JSON de preguntas:
         'positivo' si un valor alto es mejor y 'negativo' en caso contrario.
-        Las variables sin sentido admitidas con ``invalidos='faltante'`` se
+        - Las variables sin sentido admitidas con `invalidos='faltante'` se
         excluyen con el motivo 'sin_sentido'. No se supone una orientación.
         """
         if self.matriz_completa is None:
@@ -606,4 +607,5 @@ class MatrizDatos:
         """
         if self.matriz_completa is None:
             raise RuntimeError("Primero construya la matriz de datos.")
+
         return self.matriz_completa.notna().mean().rename("Cobertura")
