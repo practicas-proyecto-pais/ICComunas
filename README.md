@@ -67,10 +67,15 @@ decisiones = icc.hiperparametros.copiar()
 | `icc.reduccion.analisis_correlacion(...)` y `analisis_informacion(...)` | Revisar asociaciones antes de decidir exclusiones. |
 | `icc.reduccion.seleccion_variables(excluir=...)` | Aplicar las exclusiones elegidas. |
 | `icc.pca.construir_pca(...)` | Explorar componentes y obtener ponderaciones alternativas. |
+| `icc.clustering.clustering_jerarquico(n_grupos=...)` | Agrupar comunas por semejanza de sus características. |
+| `icc.clustering.obtener_numero_grupos(...)` | Comparar cortes por silhouette y obtener una sugerencia y sus puntuaciones. |
+| `icc.clustering.graficar_dendrograma()` | Representar la jerarquía ya calculada. |
 | `icc.indices.calcular(...)` | Calcular los índices por unidad territorial a nivel de categorías, subsistemas e índice global. |
 | `icc.robustez.sensibilidad(...)` y `bootstrapping(...)` | Comparar decisiones y evaluar la estabilidad de los índices. |
 
-Sensibilidad y bootstrap se ejecutan por separado de `calcular` y `recalcular`. Los resultados quedan disponibles en las etapas de `icc`.
+El clustering jerárquico es opcional y no es necesario para calcular índices. Utiliza los indicadores seleccionados o normalizados y añade por defecto los atributos cuantitativos comunales, excluyendo etiquetas y códigos identificadores. Usa `usar_datos_comunas=False` para trabajar solo con los indicadores. 
+
+Sensibilidad y bootstrap se ejecutan por separado de `calcular` y `recalcular`, los cuales evalúan cambios en los índices sin reajustar clustering. Los resultados quedan disponibles en las etapas de `icc`.
 
 ## Datos
 
@@ -91,4 +96,4 @@ Las ausencias se conservan como `NaN`. Revisa la cobertura antes de interpretar 
 
 ## Ejemplo paso a paso
 
-Para ver un ejemplo de uso del pipeline completo, ver el notebook del [análisis del ICC 2016](analisis_icc_2016.ipynb). El ejemplo recorre la carga, normalización, diagnóstico de redundancias, selección, PCA, construcción de índices y robustez. Explica qué parámetros puedes cambiar, qué resultados revisar y cómo repetir el análisis con `calcular` o `recalcular`.
+Para ver un ejemplo de uso del pipeline completo, ver el notebook del [análisis del ICC 2016](analisis_icc_2016.ipynb). El ejemplo recorre la carga, normalización, diagnóstico de redundancias, selección, PCA, clustering jerárquico, construcción de índices y robustez. Explica qué parámetros puedes cambiar, qué resultados revisar y cómo repetir el análisis con `calcular` o `recalcular`.

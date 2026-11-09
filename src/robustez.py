@@ -124,7 +124,7 @@ class AnalisisRobustez:
         configuraciones : mapping
             Nombre y HiperparametrosICC, ConfiguracionIndices o función que recibe
             una copia aislada de ICC. Los hiperparámetros repiten las etapas
-            registradas y devuelven su índice global.
+            registradas, excepto clustering, y devuelven su índice global.
         referencia : str
             Nombre de la configuración de referencia, incluida en el mapeo.
 
@@ -148,7 +148,9 @@ class AnalisisRobustez:
                 raise ValueError("Cada configuración necesita un nombre no vacío.")
 
             if isinstance(configuracion, HiperparametrosICC):
-                estudio = self.padre._recalcular_en_temporal(configuracion)
+                estudio = self.padre._recalcular_en_temporal(
+                    replace(configuracion, clustering=None)
+                )
                 valores = estudio.indices.global_competitividad
                 if valores is None:
                     raise ValueError(
@@ -246,7 +248,7 @@ class AnalisisRobustez:
             devuelve un índice por unidad original. Permite rehacer también
             correlación, selección u otros pasos. Reemplaza el ajuste incorporado.
         hiperparametros : HiperparametrosICC, optional
-            Recalcular esas decisiones sobre una copia antes de remuestrear.
+            Recalcular esas decisiones, excepto clustering, antes de remuestrear.
             El estudio principal conserva sus matrices, ajustes e índices.
 
         Returns
@@ -263,6 +265,7 @@ class AnalisisRobustez:
             tipo_tratamiento = (
                 "exigir_completos" if pca is None else pca["tipo_tratamiento"]
             )
+
         return self._evaluar_bootstrap(
             {
                 "n_muestras": n_muestras,
@@ -289,7 +292,9 @@ class AnalisisRobustez:
         if hiperparametros is None:
             temporal = AnalisisRobustez(self.padre)
         else:
-            temporal = self.padre._recalcular_en_temporal(hiperparametros).robustez
+            temporal = self.padre._recalcular_en_temporal(
+                replace(hiperparametros, clustering=None)
+            ).robustez
         resultado = temporal._ejecutar_bootstrap(
             **opciones, configuracion=configuracion, estimador=estimador
         )
@@ -374,8 +379,10 @@ class AnalisisRobustez:
     ) -> None:
         """Generar posiciones bootstrap y registrar las unidades de ajuste."""
         self._limpiar_bootstrap()
+
         generador = np.random.default_rng(semilla)
         posiciones = generador.integers(0, len(ajuste), size=(cantidad, len(ajuste)))
+
         self.posiciones_bootstrap = pd.DataFrame(
             posiciones.T, columns=range(1, cantidad + 1)
         )

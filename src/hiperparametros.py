@@ -64,6 +64,14 @@ class ParametrosContribuciones(TypedDict):
     categorias: Mapping[Variable, str] | None
 
 
+class ParametrosClustering(TypedDict):
+    n_grupos: int
+    enlace: Literal["ward", "complete", "average", "single"]
+    distancia: Literal["euclidean", "manhattan", "cosine"]
+    usar_datos_comunas: bool
+    tipo_tratamiento: TipoTratamientoFaltantes
+
+
 class ParametrosBootstrap(TypedDict):
     n_muestras: int
     nivel_confianza: float
@@ -93,6 +101,8 @@ class HiperparametrosICC:
         Opciones tipadas de cada método. None indica una etapa no configurada.
     contribuciones : dict, optional
         Decisiones de contraste de las componentes principales.
+    clustering : dict, optional
+        Número de grupos, enlace, distancia, uso de datos comunales y ausencias.
     indices : ConfiguracionIndices, optional
         Categorías, ponderaciones y política de ausencias solicitadas.
     metodo_pesos_indices : {'fijos', 'pca'}, default='fijos'
@@ -122,6 +132,7 @@ class HiperparametrosICC:
     seleccion: ParametrosSeleccion | None = None
     pca: ParametrosPCA | None = None
     contribuciones: ParametrosContribuciones | None = None
+    clustering: ParametrosClustering | None = None
     indices: ConfiguracionIndices | None = None
     metodo_pesos_indices: Literal["fijos", "pca"] = "fijos"
 

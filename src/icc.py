@@ -13,6 +13,7 @@ from . import _io
 from ._configuracion_indices import ConfiguracionIndices
 from ._constantes import UNIDAD_TERRITORIAL
 from ._tipos import Metadatos
+from .clustering import Clustering
 from .ejecucion import EjecucionICC
 from .hiperparametros import HiperparametrosICC
 from .indices import Indices
@@ -61,8 +62,8 @@ class ICC:
         conservando los nombres completos de las agrupaciones.
     matriz : MatrizDatos
         Preparación, alineación y normalización de las fuentes.
-    reduccion, pca, indices, robustez
-        Diagnóstico, componentes principales, agregación y robustez.
+    reduccion, pca, clustering, indices, robustez
+        Diagnóstico, componentes principales, tipologías, agregación y robustez.
     """
 
     # Fuentes y metadatos públicos utilizados para construir las matrices
@@ -77,6 +78,7 @@ class ICC:
     matriz: MatrizDatos
     reduccion: Reduccion
     pca: PCA
+    clustering: Clustering
     indices: Indices
     robustez: AnalisisRobustez
 
@@ -133,6 +135,7 @@ class ICC:
         self.matriz = MatrizDatos(self)
         self.reduccion = Reduccion(self)
         self.pca = PCA(self)
+        self.clustering = Clustering(self)
         self.indices = Indices(self)
         self.robustez = AnalisisRobustez(self)
 
@@ -175,6 +178,7 @@ class ICC:
 
         if etapa in ("matriz", "seleccion"):
             self.pca._restablecer_resultados()
+            self.clustering._restablecer_resultados()
 
         depende_de_pca = (
             etapa == "pca" and self.hiperparametros.metodo_pesos_indices == "pca"
@@ -343,6 +347,7 @@ class ICC:
             self.matriz,
             self.reduccion,
             self.pca,
+            self.clustering,
             self.indices,
             self.robustez,
         ):
@@ -386,6 +391,8 @@ class ICC:
             self.pca.construir_pca(**decisiones.pca, matriz=self.ejecucion.matriz_pca)
         if decisiones.contribuciones is not None:
             self.pca.obtener_contribuciones(**decisiones.contribuciones)
+        if decisiones.clustering is not None:
+            self.clustering.clustering_jerarquico(**decisiones.clustering)
         if decisiones.indices is not None:
             self._recalcular_indices(decisiones)
 
