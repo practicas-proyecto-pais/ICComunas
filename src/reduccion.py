@@ -38,6 +38,9 @@ class Reduccion:
     - Los diagnósticos no eliminan variables automáticamente.
     """
 
+    # Estudio compartido con las demás etapas
+    padre: ICC
+
     # Selección pública que consumen PCA, índices y robustez
     matriz_seleccionada: pd.DataFrame | None
 
@@ -62,7 +65,14 @@ class Reduccion:
 
     @property
     def variables_seleccionadas(self) -> tuple[Variable, ...]:
-        """Identificadores de la matriz seleccionada actual."""
+        """
+        Obtener los identificadores de la matriz seleccionada actual.
+
+        Returns
+        -------
+        tuple of Variable
+            Indicadores en el orden de la selección. Tupla vacía sin selección.
+        """
         if self.matriz_seleccionada is None:
             return ()
 
@@ -72,7 +82,15 @@ class Reduccion:
 
     @property
     def informacion_normalizada(self) -> pd.DataFrame | None:
-        """Información relativa derivada de los nats de la información mutua."""
+        """
+        Obtener la información relativa a partir de la información mutua en nats.
+
+        Returns
+        -------
+        pandas.DataFrame or None
+            Información dividida por el máximo estimable entre pares distintos,
+            conservando ceros si ese máximo es cero. None sin diagnóstico.
+        """
         if self.informacion_mutua is None:
             return None
 
@@ -301,6 +319,7 @@ class Reduccion:
             or n_neighbors < 1
         ):
             raise ValueError("n_neighbors debe ser un entero positivo.")
+
         if semilla is not None and (
             isinstance(semilla, bool)
             or not isinstance(semilla, int)

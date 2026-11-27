@@ -76,16 +76,17 @@ def promedio_ponderado(
         Valores a agregar.
     pesos : pandas.Series
         Pesos normalizados con identificadores iguales a las columnas.
-    faltantes : {'propagar', 'error', 'renormalizar'}
-        Política de valores ausentes para elementos con peso positivo.
+    faltantes : {'propagar', 'error'}
+        Mantener el índice ausente o rechazar el cálculo si faltan datos con
+        peso positivo.
 
     Returns
     -------
     tuple
         Puntaje agregado y proporción del peso con observaciones.
     """
-    if faltantes not in ("propagar", "error", "renormalizar"):
-        raise ValueError("faltantes debe ser 'propagar', 'error' o 'renormalizar'.")
+    if faltantes not in ("propagar", "error"):
+        raise ValueError("faltantes debe ser 'propagar' o 'error'.")
 
     activos = pesos.loc[pesos > 0]
     valores = datos.loc[:, activos.index]
@@ -95,13 +96,7 @@ def promedio_ponderado(
         raise ValueError("Hay datos no observados con ponderación positiva.")
 
     contribuciones = valores.mul(activos, axis=1)
-
-    if faltantes == "renormalizar":
-        resultado = contribuciones.sum(axis=1, min_count=1).div(
-            cobertura.where(cobertura > 0)
-        )
-    else:
-        resultado = contribuciones.sum(axis=1, skipna=False)
+    resultado = contribuciones.sum(axis=1, skipna=False)
 
     return resultado.clip(0, 100), cobertura.clip(0, 1)
 
@@ -125,6 +120,9 @@ class Indices:
         Categorías y pesos efectivos del último índice global calculado.
     """
 
+    # Estudio compartido con las demás etapas
+    padre: ICC
+
     por_fuente: pd.DataFrame | None
     por_categoria: pd.DataFrame | None
     por_subsistema: pd.DataFrame | None
@@ -134,7 +132,7 @@ class Indices:
     configuracion: ConfiguracionIndices | None
     pesos_variables: pd.Series
 
-    # Coberturas públicas para interpretar índices ausentes o renormalizados
+    # Coberturas públicas para interpretar la información disponible en cada nivel
     cobertura_por_fuente: pd.DataFrame
     cobertura_por_categoria: pd.DataFrame
     cobertura_por_subsistema: pd.DataFrame
@@ -185,7 +183,15 @@ class Indices:
 
     @property
     def ranking(self) -> pd.Series | None:
-        """Posición descendente del índice global vigente."""
+        """
+        Obtener la posición descendente del índice global vigente.
+
+        Returns
+        -------
+        pandas.Series or None
+            Posiciones desde uno, con promedio para empates. None si aún no
+            se calcula el índice global.
+        """
         if self.global_competitividad is None:
             return None
 
@@ -222,8 +228,9 @@ class Indices:
             Peso externo por (subsistema, categoría), entre cero y uno.
             I = alpha * I_externa + (1 - alpha) * I_encuesta. Con una sola
             fuente se utiliza su índice con peso uno.
-        faltantes : {'propagar', 'error', 'renormalizar'}, default='propagar'
-            Política aplicada a los valores con peso positivo en cada nivel.
+        faltantes : {'propagar', 'error'}, default='propagar'
+            Mantener el índice ausente o rechazar el cálculo si faltan datos con
+            peso positivo en el nivel solicitado.
         matriz : pandas.DataFrame, optional
             Puntajes de evaluación, por defecto, selección o matriz normalizada.
 
@@ -330,6 +337,7 @@ class Indices:
         # Una matriz alternativa con otras variables define su propio universo
         if completa is None or normalizada is None or base is None:
             return ()
+
         if set(datos.columns) != set(base.columns):
             return ()
 
@@ -612,6 +620,7 @@ class Indices:
                     for clave, peso in self.padre.pca.obtener_pesos().items()
                 },
             )
+
         return decisiones
 
     def calcular(

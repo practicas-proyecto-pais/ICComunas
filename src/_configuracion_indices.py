@@ -30,9 +30,14 @@ class ConfiguracionIndices:
         Pesos relativos de las categorías, normalizados dentro del subsistema.
     pesos_subsistemas : mapping, optional
         Pesos relativos de los subsistemas, normalizados para el índice global.
-    faltantes : {'propagar', 'error', 'renormalizar'}, default='propagar'
-        Mantener el índice ausente, rechazar ausencias o redistribuir los pesos
-        sobre los valores observados. Los pesos cero no requieren observaciones.
+    faltantes : {'propagar', 'error'}, default='propagar'
+        Mantener el índice ausente o rechazar el cálculo si faltan datos con
+        peso positivo. Los pesos cero no requieren observaciones.
+
+    Raises
+    ------
+    ValueError
+        Si faltantes no es 'propagar' o 'error'.
     """
 
     # Configuración compartida por índices, recálculo y robustez
@@ -42,3 +47,8 @@ class ConfiguracionIndices:
     pesos_categorias: Mapping[Categoria, float] | None = None
     pesos_subsistemas: Mapping[str, float] | None = None
     faltantes: TipoTratamientoFaltantesIndices = "propagar"
+
+    def __post_init__(self) -> None:
+        """Validar la política de ausencias antes de utilizar la configuración."""
+        if self.faltantes not in ("propagar", "error"):
+            raise ValueError("faltantes debe ser 'propagar' o 'error'.")

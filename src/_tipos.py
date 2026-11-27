@@ -118,7 +118,7 @@ type TipoTratamientoReduccion = Literal[
 
 
 """Tratamiento de valores ausentes al agregar indicadores e índices."""
-type TipoTratamientoFaltantesIndices = Literal["propagar", "error", "renormalizar"]
+type TipoTratamientoFaltantesIndices = Literal["propagar", "error"]
 
 
 """Categoría agrupada como (Subsistema, Categoría)."""

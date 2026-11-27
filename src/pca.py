@@ -44,12 +44,16 @@ class PCA:
         Modelo del espectro completo, incluida la estandarización.
     """
 
+    # Estudio compartido con las demás etapas
+    padre: ICC
+
     # Resultados públicos del PCA
     componentes: pd.DataFrame | None
     unidades_excluidas: tuple[str, ...]
     modelo: PCAPrince | None
 
-    # Selección y signos propios del ICC; las estadísticas se derivan de Prince
+    # Selección y signos propios del ICC
+    # Las estadísticas se derivan de Prince
     _posiciones_espectro: list[int]
     _signos_componentes: pd.Series
 
@@ -85,7 +89,14 @@ class PCA:
 
     @property
     def autovalores(self) -> pd.Series | None:
-        """Espectro positivo del modelo ajustado."""
+        """
+        Obtener el espectro positivo del modelo ajustado.
+
+        Returns
+        -------
+        pandas.Series or None
+            Autovalores con divisor n, indexados por componente. None sin ajuste.
+        """
         if self.modelo is None:
             return None
 
@@ -93,7 +104,14 @@ class PCA:
 
     @property
     def varianza_explicada(self) -> pd.Series | None:
-        """Fracciones de varianza del espectro positivo."""
+        """
+        Obtener las fracciones de varianza del espectro positivo.
+
+        Returns
+        -------
+        pandas.Series or None
+            Proporción entre cero y uno por componente. None sin ajuste.
+        """
         if self.modelo is None:
             return None
 
@@ -103,7 +121,15 @@ class PCA:
 
     @property
     def varianza_acumulada(self) -> pd.Series | None:
-        """Fracciones acumuladas para auditar el corte."""
+        """
+        Obtener las fracciones acumuladas para auditar el corte.
+
+        Returns
+        -------
+        pandas.Series or None
+            Varianza acumulada del espectro positivo, con valor final uno.
+            None sin ajuste.
+        """
         if self.modelo is None:
             return None
 
@@ -134,7 +160,14 @@ class PCA:
 
     @property
     def coeficientes(self) -> pd.DataFrame | None:
-        """Vectores propios retenidos y orientados."""
+        """
+        Obtener los vectores propios retenidos y orientados.
+
+        Returns
+        -------
+        pandas.DataFrame or None
+            Coeficientes por variable y componente retenida. None sin ajuste.
+        """
         if self.modelo is None:
             return None
 
@@ -148,7 +181,15 @@ class PCA:
 
     @property
     def cargas(self) -> pd.DataFrame | None:
-        """Correlaciones por variable y componente principal."""
+        """
+        Obtener las correlaciones por variable y componente principal.
+
+        Returns
+        -------
+        pandas.DataFrame or None
+            Correlaciones de Prince con la orientación de las componentes
+            retenidas. None sin ajuste.
+        """
         if self.modelo is None:
             return None
 
@@ -158,7 +199,14 @@ class PCA:
 
     @property
     def medias(self) -> pd.Series | None:
-        """Medias utilizadas por el escalador de Prince."""
+        """
+        Obtener las medias utilizadas por el escalador de Prince.
+
+        Returns
+        -------
+        pandas.Series or None
+            Media de ajuste por variable. None sin ajuste.
+        """
         if self.modelo is None:
             return None
 
@@ -168,7 +216,14 @@ class PCA:
 
     @property
     def desviaciones(self) -> pd.Series | None:
-        """Escalas utilizadas por el escalador de Prince."""
+        """
+        Obtener las escalas utilizadas por el escalador de Prince.
+
+        Returns
+        -------
+        pandas.Series or None
+            Desviaciones con divisor n por variable. None sin ajuste.
+        """
         if self.modelo is None:
             return None
 
@@ -316,7 +371,7 @@ class PCA:
         pandas.Series
             Pesos globales no negativos que suman uno: promedio de las
             contribuciones a cada componente retenida, ponderado por su varianza.
-            Los índices renormalizan estos pesos dentro de categoría y fuente.
+            Los índices normalizan estos pesos dentro de categoría y fuente.
         """
         varianza_explicada = self.varianza_explicada
         if self.modelo is None or varianza_explicada is None:

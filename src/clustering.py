@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Hashable, Sequence
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING, ClassVar, Literal
 
 import numpy as np
 import pandas as pd
@@ -49,9 +49,9 @@ class Clustering:
         Características sin variación y unidades omitidas por sus ausencias.
     """
 
-    MAXIMO_CANDIDATOS = 10
-    INICIALES_A_EXCLUIR = ("codigo", "cut", "id_", "id ")
-    METADATO_A_EXCLUIR = (
+    MAXIMO_CANDIDATOS: ClassVar[int] = 10
+    INICIALES_A_EXCLUIR: ClassVar[tuple[str, ...]] = ("codigo", "cut", "id_", "id ")
+    METADATO_A_EXCLUIR: ClassVar[tuple[str, ...]] = (
         "id",
         "region",
         "región",
@@ -59,6 +59,9 @@ class Clustering:
         "comuna",
         "nombre",
     )
+
+    # Estudio compartido con las demás etapas
+    padre: ICC
 
     # Resultados públicos para interpretar la partición y su jerarquía
     grupos: pd.Series | None
@@ -239,8 +242,10 @@ class Clustering:
             raise ValueError(
                 "n_grupos debe estar entre uno y el número de unidades completas."
             )
+
         if enlace not in ("ward", "complete", "average", "single"):
             raise ValueError("Criterio de enlace desconocido.")
+
         if distancia not in ("euclidean", "manhattan", "cosine") or (
             enlace == "ward" and distancia != "euclidean"
         ):
@@ -412,8 +417,10 @@ class Clustering:
         """
         if self.grupos is None or self.enlaces.empty:
             raise RuntimeError("Primero ajuste el clustering jerárquico.")
+
         if orientacion not in ("top", "bottom", "left", "right"):
             raise ValueError("Orientación del dendrograma desconocida.")
+
         if ax is None:
             _, ax = plt.subplots(figsize=(12, 6))
 

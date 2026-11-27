@@ -46,6 +46,9 @@ class AnalisisRobustez:
         Unidades originales en el orden al que se refieren las posiciones.
     """
 
+    # Estudio compartido con las demás etapas
+    padre: ICC
+
     # Resultados de los análisis de sensibilidad y bootstrap
     resultados_sensibilidad: pd.DataFrame
     resumen_bootstrap: pd.DataFrame
@@ -84,7 +87,15 @@ class AnalisisRobustez:
 
     @property
     def rankings_bootstrap(self) -> pd.DataFrame:
-        """Rankings derivados de los índices de cada remuestra."""
+        """
+        Obtener los rankings derivados de los índices de cada remuestra.
+
+        Returns
+        -------
+        pandas.DataFrame
+            Posiciones descendentes por remuestra, con promedio para empates.
+            Conserva las ausencias de los índices.
+        """
         return self.indices_bootstrap.rank(ascending=False, method="average")
 
     # =====================================================================================================
@@ -102,6 +113,7 @@ class AnalisisRobustez:
         """Validar el índice devuelto y alinearlo con las unidades requeridas."""
         if not isinstance(valores, pd.Series):
             raise TypeError("El evaluador debe devolver una serie de índices.")
+
         if valores.index.has_duplicates or set(valores.index) != set(unidades):
             raise ValueError(
                 "Cada evaluación debe conservar las mismas unidades originales."
@@ -115,6 +127,7 @@ class AnalisisRobustez:
             raise ValueError(
                 "El evaluador produjo índices fuera de [0, 100] o infinitos."
             )
+
         return resultado
 
     # =====================================================================================================
@@ -236,8 +249,8 @@ class AnalisisRobustez:
             Número de intentos de remuestreo con reemplazo, al menos dos.
         nivel_confianza : float, default=0.95
             Cobertura nominal del intervalo percentil.
-        semilla : int, optional
-            Entero no negativo para el generador, cero por defecto. None no la fija.
+        semilla : int or None, default=0
+            Entero no negativo para el generador. None no fija la semilla.
         metodo_pesos : {'pca', 'fijos'}, default='pca'
             Reestimar PCA y pesos por remuestra o mantener la configuración fija.
             Con pesos fijos y normalización fija no se introduce variación.
@@ -269,6 +282,7 @@ class AnalisisRobustez:
         pca = (hiperparametros or self.padre.hiperparametros).pca
         if varianza_minima is None:
             varianza_minima = 0.9 if pca is None else pca["varianza_minima"]
+
         if tipo_tratamiento is None:
             tipo_tratamiento = (
                 "exigir_completos" if pca is None else pca["tipo_tratamiento"]
@@ -303,6 +317,7 @@ class AnalisisRobustez:
             temporal = self.padre._recalcular_en_temporal(
                 replace(hiperparametros, clustering=None)
             ).robustez
+
         resultado = temporal._ejecutar_bootstrap(
             **opciones, configuracion=configuracion, estimador=estimador
         )
@@ -323,6 +338,7 @@ class AnalisisRobustez:
             "parametros_bootstrap",
         ):
             setattr(self, nombre, getattr(temporal, nombre))
+
         self.padre.hiperparametros.bootstrap = parametros
         self.padre.ejecucion.escenario_bootstrap = escenario
         self.padre.ejecucion.configuracion_bootstrap = configuracion_copiada
@@ -434,6 +450,7 @@ class AnalisisRobustez:
                 else:
                     if configuracion is None:
                         raise RuntimeError("No se definió la configuración de índices.")
+
                     valores, pesos_iteracion, cantidad = self._ajustar_indices(
                         muestra, original, configuracion, metodo, varianza
                     )

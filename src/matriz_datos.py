@@ -47,6 +47,9 @@ class MatrizDatos:
         Límites, sentidos y motivos de exclusión de la última normalización.
     """
 
+    # Estudio compartido con las demás etapas
+    padre: ICC
+
     # Matrices y metadatos públicos utilizados por las etapas de análisis
     matriz_completa: pd.DataFrame | None
     matriz_completa_normalizada: pd.DataFrame | None
@@ -235,6 +238,7 @@ class MatrizDatos:
                 raise ValueError(
                     "Fuente y fuente_original identifican el mismo atributo."
                 )
+
             datos = datos.rename(columns={"Fuente": "fuente_original"})
 
         datos = datos.assign(Fuente=tipo_fuente)
@@ -250,10 +254,12 @@ class MatrizDatos:
         metadatos = datos[[*NIVELES_VARIABLE, *atributos]].drop_duplicates()
         if metadatos.duplicated(["Subsistema", "Fuente", "Variable"]).any():
             raise ValueError("Los metadatos de una variable son inconsistentes.")
+
         if tipo_fuente == "Externa":
             metadatos = metadatos.rename(
                 columns={columna: columna.lower() for columna in atributos}
             )
+
         return MatrizDatos._normalizar_atributos(metadatos).set_index(NIVELES_VARIABLE)
 
     def tratar_fuente_encuesta(self, *, invalidos: TipoDatoInvalido) -> pd.DataFrame:
@@ -393,6 +399,7 @@ class MatrizDatos:
         matriz = pd.concat(matrices, axis=1)
         if matriz.empty:
             raise ValueError("Las fuentes seleccionadas no contienen observaciones.")
+
         metadatos = pd.concat(atributos).reindex(matriz.columns)
 
         # Reemplazamos el estado solo después de validar todas las fuentes
@@ -404,8 +411,10 @@ class MatrizDatos:
 
         if incluir_externos:
             self.padre.hiperparametros.fuente_externa = invalidos
+
         if incluir_encuesta:
             self.padre.hiperparametros.fuente_encuesta = invalidos
+
         self.padre.hiperparametros.matriz = {
             "incluir_externos": incluir_externos,
             "incluir_encuesta": incluir_encuesta,
@@ -445,6 +454,7 @@ class MatrizDatos:
         """
         if self.matriz_completa is None:
             raise RuntimeError("Primero construya la matriz de datos.")
+
         if constantes not in ("excluir", "error"):
             raise ValueError("constantes debe ser 'excluir' o 'error'.")
 
@@ -536,6 +546,7 @@ class MatrizDatos:
         orientacion = str(sentido).strip().lower()
         if orientacion not in ("positivo", "negativo"):
             raise ValueError(f"Sentido inválido para {variable}: {sentido!r}.")
+
         return cast(Sentido, orientacion)
 
     @staticmethod
@@ -557,6 +568,7 @@ class MatrizDatos:
         if valores.nunique() <= 1 or maximo == minimo:
             if constantes == "error":
                 raise ValueError(f"Variable sin variación: {valores.name}.")
+
             return "sin_variacion"
 
         return ""
@@ -588,6 +600,7 @@ class MatrizDatos:
         )
         if matriz is None:
             raise RuntimeError("La matriz solicitada no está disponible.")
+
         if subsistema not in matriz.columns.get_level_values("Subsistema"):
             raise ValueError(f"Subsistema sin variables disponibles: {subsistema}.")
 

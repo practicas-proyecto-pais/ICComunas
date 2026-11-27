@@ -20,7 +20,7 @@ def leer_csv(ruta: str | Path, columnas: Sequence[str] = ()) -> pd.DataFrame:
     ----------
     ruta : str or Path
         Archivo CSV con codificación UTF-8 y separador coma.
-    columnas : sequence of str, optional
+    columnas : sequence of str, default=()
         Encabezados que deben estar presentes.
 
     Returns
@@ -30,6 +30,7 @@ def leer_csv(ruta: str | Path, columnas: Sequence[str] = ()) -> pd.DataFrame:
     """
     with open(ruta, encoding="utf-8-sig", newline="") as archivo:
         encabezado = next((fila for fila in csv.reader(archivo) if fila), [])
+
     nombres = [columna.strip() for columna in encabezado]
     if len(nombres) != len(set(nombres)):
         raise ValueError(f"Hay encabezados duplicados en {ruta}.")
@@ -47,6 +48,7 @@ def _rechazar_claves_duplicadas(pares: list[tuple[str, object]]) -> dict[str, ob
     for clave, valor in pares:
         if clave in resultado:
             raise ValueError(f"Clave JSON duplicada: {clave!r}.")
+
         resultado[clave] = valor
 
     return resultado
@@ -70,6 +72,7 @@ def leer_metadatos(ruta: str | Path) -> Metadatos:
         contenido: object = json.load(
             archivo, object_pairs_hook=_rechazar_claves_duplicadas
         )
+
     if not isinstance(contenido, dict):
         raise TypeError(f"Se esperaba un objeto JSON en {ruta}.")
 

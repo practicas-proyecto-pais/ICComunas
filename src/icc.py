@@ -109,6 +109,7 @@ class ICC:
 
         if filtrar_nan is not None:
             self.hiperparametros.filtrar_nan = filtrar_nan
+
         self.filtrar_nan = self.hiperparametros.filtrar_nan
 
         self.datos_externos = _io.leer_csv(datos_externos, COLUMNAS_EXTERNAS)
@@ -235,10 +236,13 @@ class ICC:
                 "incluir_encuesta": True,
                 "invalidos": "error",
             }
+
         if decisiones.normalizacion is None:
             decisiones.normalizacion = {"limites": None, "constantes": "excluir"}
+
         if decisiones.seleccion is None:
             decisiones.seleccion = {"excluir": None}
+
         if decisiones.indices is None:
             decisiones.indices = ConfiguracionIndices()
 
@@ -259,6 +263,7 @@ class ICC:
         resultado = self.indices.global_competitividad
         if resultado is None:
             raise RuntimeError("El cálculo no produjo un índice global.")
+
         return resultado.copy()
 
     def _sincronizar_seleccion(self, matriz: pd.DataFrame | None) -> None:
@@ -340,6 +345,7 @@ class ICC:
         ejecucion = self.ejecucion
         for campo in fields(EjecucionICC):
             setattr(ejecucion, campo.name, getattr(estudio.ejecucion, campo.name))
+
         estudio.ejecucion = ejecucion
         self.__dict__.update(estudio.__dict__)
 
@@ -376,23 +382,31 @@ class ICC:
         else:
             if decisiones.fuente_externa is not None:
                 self.matriz.tratar_fuente_externa(invalidos=decisiones.fuente_externa)
+
             if decisiones.fuente_encuesta is not None:
                 self.matriz.tratar_fuente_encuesta(invalidos=decisiones.fuente_encuesta)
 
         if decisiones.normalizacion is not None:
             self.matriz.normalizar_matriz(**decisiones.normalizacion)
+
         if decisiones.correlacion is not None:
             self.reduccion.analisis_correlacion(**decisiones.correlacion)
+
         if decisiones.informacion is not None:
             self.reduccion.analisis_informacion(**decisiones.informacion)
+
         if decisiones.seleccion is not None:
             self.reduccion.seleccion_variables(**decisiones.seleccion)
+
         if decisiones.pca is not None:
             self.pca.construir_pca(**decisiones.pca, matriz=self.ejecucion.matriz_pca)
+
         if decisiones.contribuciones is not None:
             self.pca.obtener_contribuciones(**decisiones.contribuciones)
+
         if decisiones.clustering is not None:
             self.clustering.clustering_jerarquico(**decisiones.clustering)
+
         if decisiones.indices is not None:
             self._recalcular_indices(decisiones)
 
@@ -401,11 +415,13 @@ class ICC:
         configuracion = decisiones.indices
         if configuracion is None:
             return
+
         nivel = self.ejecucion.nivel_indices or "global"
         if nivel not in ("categoria", "subsistema", "global"):
             raise ValueError(
                 "nivel_indices debe ser 'categoria', 'subsistema' o 'global'."
             )
+
         if nivel == "global":
             self.indices.calcular(
                 configuracion,
