@@ -407,6 +407,14 @@ class Reduccion:
         pandas.DataFrame
             Selección que utilizarán PCA e índices, conservando
             intacta la matriz normalizada y su información de cobertura.
+
+        Raises
+        ------
+        TypeError
+            Si una secuencia contiene elementos que no son Variable. Las tuplas
+            individuales deben convertirse mediante Variable.desde_tupla.
+        ValueError
+            Si las variables se repiten, son desconocidas o la selección queda vacía.
         """
         datos = self._obtener_datos_reduccion("incluir_incompletos")
 
@@ -415,6 +423,9 @@ class Reduccion:
             solicitadas = [Variable.desde_tupla(clave) for clave in excluir]
         else:
             solicitadas = [] if excluir is None else list(excluir)
+
+        if any(not isinstance(variable, Variable) for variable in solicitadas):
+            raise TypeError("`excluir` debe contener instancias de Variable.")
 
         if len(solicitadas) != len(set(solicitadas)) or set(solicitadas) - set(
             variables

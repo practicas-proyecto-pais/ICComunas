@@ -6,10 +6,10 @@ from dataclasses import dataclass
 from math import isnan
 from typing import Literal
 
-# Data
+# Datos
 
 
-"""Variable del ICC en formato tupla."""
+# Variable del ICC en formato tupla
 type TuplaVariable = tuple[str, str, str, str | None, str | None]
 
 
@@ -85,45 +85,42 @@ class Variable:
         return self.subsistema, self.fuente, self.nombre, self.sentido, self.categoria
 
 
-"""Sentido de mejora del indicador: positivo o negativo."""
+# Sentido de mejora del indicador: positivo o negativo
 type Sentido = Literal["positivo", "negativo"]
 
 
-"""Valor escalar o ausente de un metadato."""
+# Valor escalar o ausente de un metadato
 type ValorMetadato = str | int | float | None
 
 
-"""Metadatos asociados a un diccionario JSON."""
+# Metadatos asociados a un diccionario JSON
 type Metadatos = dict[str, dict[str, ValorMetadato]]
 
 
 # Tratamiento de datos
 
 
-"""Tratamiento de datos inválidos: error o valor faltante."""
+# Tratamiento de datos inválidos: error o valor faltante
 type TipoDatoInvalido = Literal["error", "faltante"]
 
 
-"""Tipo de tratamiento para trabajar con matrices que incluyen valores NaN."""
+# Tipo de tratamiento para trabajar con matrices que incluyen valores NaN
 type TipoTratamientoFaltantes = Literal["exigir_completos", "excluir_incompletos"]
 
 
-"""
-Tipo de tratamiento para trabajar con matrices que incluyen
-valores NaN (estudio de reducción).
-"""
+# Tipo de tratamiento de valores NaN en el estudio de reducción
 type TipoTratamientoReduccion = Literal[
     "incluir_incompletos", "exigir_completos", "excluir_incompletos"
 ]
 
 
-"""Tratamiento de valores ausentes al agregar indicadores e índices."""
+# Tratamiento de valores ausentes al agregar indicadores e índices
 type TipoTratamientoFaltantesIndices = Literal["propagar", "error"]
 
 
-"""Categoría agrupada como (Subsistema, Categoría)."""
+# Categoría agrupada como (Subsistema, Categoría)
 type Categoria = tuple[str, str]
 
 
-"""Categoría agrupada como (Subsistema, Categoría, Fuente)."""
+# Categoría agrupada como (Subsistema, Categoría, Fuente)
 type CategoriaPorFuente = tuple[str, str, str]

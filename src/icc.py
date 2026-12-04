@@ -32,10 +32,14 @@ class ICC:
 
     Parameters
     ----------
-    datos_externos, datos_encuesta : str or Path
-        Fuentes CSV en formato largo. Se cargan sin procesar sus valores.
-    preguntas_indices : str or Path
-        Ruta obligatoria al archivo JSON con los metadatos de las preguntas.
+    datos_externos : str or Path
+        Fuente CSV en formato largo. Se carga sin procesar sus valores.
+    datos_encuesta : str or Path, optional
+        Fuente CSV de encuesta en formato largo. Omitirla crea una fuente vacía.
+    preguntas_indices : str or Path, optional
+        JSON con los metadatos de las preguntas. Omitirlo crea un registro vacío.
+        Una encuesta con observaciones requiere los metadatos de sus preguntas
+        al construir la matriz.
     datos_comunas : str or Path
         Ruta obligatoria al archivo JSON con el registro territorial.
         Se conservan solo las unidades presentes en los CSV cargados.
@@ -92,8 +96,8 @@ class ICC:
         self,
         *,
         datos_externos: str | Path,
-        datos_encuesta: str | Path,
-        preguntas_indices: str | Path,
+        datos_encuesta: str | Path | None = None,
+        preguntas_indices: str | Path | None = None,
         datos_comunas: str | Path,
         filtrar_nan: bool | None = None,
         hiperparametros: HiperparametrosICC | None = None,
@@ -113,7 +117,11 @@ class ICC:
         self.filtrar_nan = self.hiperparametros.filtrar_nan
 
         self.datos_externos = _io.leer_csv(datos_externos, COLUMNAS_EXTERNAS)
-        self.datos_encuesta = _io.leer_csv(datos_encuesta, COLUMNAS_ENCUESTA)
+        self.datos_encuesta = (
+            pd.DataFrame(columns=COLUMNAS_ENCUESTA, dtype="string")
+            if datos_encuesta is None
+            else _io.leer_csv(datos_encuesta, COLUMNAS_ENCUESTA)
+        )
         self._externos_sin_filtrar = self.datos_externos.copy()
         self._encuesta_sin_filtrar = self.datos_encuesta.copy()
 
@@ -125,7 +133,9 @@ class ICC:
                 subset=COLUMNAS_ENCUESTA
             ).reset_index(drop=True)
 
-        self.preguntas_indices = _io.leer_metadatos(preguntas_indices)
+        self.preguntas_indices = (
+            {} if preguntas_indices is None else _io.leer_metadatos(preguntas_indices)
+        )
         self._registro_comunas = _io.leer_metadatos(datos_comunas)
         self.datos_comunas = self._filtrar_datos_comunas(self._registro_comunas)
 
