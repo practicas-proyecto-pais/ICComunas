@@ -586,8 +586,10 @@ class Indices:
                 Variable.desde_tupla(clave): float(peso)
                 for clave, peso in self.pesos_variables.items()
             },
-            alpha=self.alpha.to_dict(),
-            pesos_categorias=self.pesos_categorias.to_dict(),
+            alpha=cast(dict[Categoria, float], self.alpha.to_dict()),
+            pesos_categorias=cast(
+                dict[Categoria, float], self.pesos_categorias.to_dict()
+            ),
             pesos_subsistemas=pesos,
             faltantes=self.faltantes,
         )

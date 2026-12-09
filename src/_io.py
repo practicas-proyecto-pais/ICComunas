@@ -139,7 +139,7 @@ def tratar_datos_no_validos(
     if invalidos not in ("error", "faltante"):
         raise ValueError("invalidos debe ser 'error' o 'faltante'.")
 
-    originales = valores.replace(r"^\s*$", pd.NA, regex=True)
+    originales = valores.mask(valores.astype("string").str.fullmatch(r"\s*", na=False))
     numericos = pd.to_numeric(originales, errors="coerce").astype(float)
 
     # Valores cuyos valores originales existen, pero el resultado a convertir a número no es finito

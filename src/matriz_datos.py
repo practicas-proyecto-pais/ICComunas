@@ -121,13 +121,8 @@ class MatrizDatos:
         if "Sentido" not in resultado:
             resultado["Sentido"] = np.nan
 
-        sentidos = (
-            resultado["Sentido"]
-            .astype("string")
-            .str.strip()
-            .str.lower()
-            .replace("", pd.NA)
-        )
+        sentidos = resultado["Sentido"].astype("string").str.strip().str.lower()
+        sentidos = sentidos.mask(sentidos.eq(""))
 
         validos = sentidos.isin(("positivo", "negativo"))
         no_validos = ~validos & (sentidos.notna() | resultado["Valor"].notna())
@@ -174,13 +169,9 @@ class MatrizDatos:
         if not all(isinstance(valor, str) for valor in categorias.dropna()):
             raise ValueError("Las categorías deben ser textos o valores nulos.")
 
-        resultado["Categoría"] = (
-            categorias.astype("string")
-            .str.strip()
-            .replace("", pd.NA)
-            .astype(object)
-            .where(lambda valores: valores.notna(), np.nan)
-        )
+        categorias = categorias.astype("string").str.strip()
+        categorias = categorias.mask(categorias.eq("")).astype(object)
+        resultado["Categoría"] = categorias.where(categorias.notna(), np.nan)
         return resultado
 
     def tratar_fuente_externa(self, *, invalidos: TipoDatoInvalido) -> pd.DataFrame:
@@ -371,9 +362,11 @@ class MatrizDatos:
         -------
         pandas.DataFrame
             Matriz sobre las unidades presentes en las fuentes seleccionadas.
-            Columnas identificadas por (Subsistema, Fuente, Variable, Sentido, Categoría).
-            El registro JSON aporta metadatos sin agregar filas. Se alinean
-            nombres exactos, sin desagregar ciudades o agrupaciones en comunas.
+
+            Las columnas están identificadas por (Subsistema, Fuente, Variable, Sentido, Categoría),
+            y la matriz se ordena por subsistema, categoría, fuente y sentido.
+
+            El registro JSON aporta metadatos sin agregar filas.
         """
         if not (incluir_externos or incluir_encuesta):
             raise ValueError("Debe incluirse al menos una fuente.")
@@ -400,6 +393,12 @@ class MatrizDatos:
         if matriz.empty:
             raise ValueError("Las fuentes seleccionadas no contienen observaciones.")
 
+        matriz = matriz.sort_index(
+            axis=1,
+            level=["Subsistema", "Categoría", "Fuente", "Sentido"],
+            sort_remaining=False,
+            na_position="last",
+        )
         metadatos = pd.concat(atributos).reindex(matriz.columns)
 
         # Reemplazamos el estado solo después de validar todas las fuentes

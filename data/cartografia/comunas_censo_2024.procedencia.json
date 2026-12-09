@@ -1,0 +1,20 @@
+{
+  "fuente": "Instituto Nacional de Estadísticas de Chile",
+  "estudio": "Censo de Población y Vivienda 2024",
+  "capa": "COMUNA_DPA_INDICADORES",
+  "portal": "https://www.ine.gob.cl/herramientas/portal-de-mapas/geodatos-abiertos",
+  "dashboard_oficial": "https://ine-chile.maps.arcgis.com/apps/dashboards/f0267063ad184de1a8b5ef6e2ef3b3da",
+  "mapa_vinculado": "https://www.arcgis.com/home/item.html?id=c7a384392e6f45cc88c4d7067029a286",
+  "servicio": "https://services5.arcgis.com/hUyD8u3TeZLKPe4T/arcgis/rest/services/CENSO2024_V2_gdb/FeatureServer/0",
+  "url_descarga": "https://services5.arcgis.com/hUyD8u3TeZLKPe4T/arcgis/rest/services/CENSO2024_V2_gdb/FeatureServer/0/query?where=1%3D1&outFields=CUT%2CCOMUNA%2CREGION&outSR=4326&returnGeometry=true&f=geojson",
+  "descarga_utc": "2026-12-09T01:11:08.371259+00:00",
+  "formato": "GeoJSON",
+  "crs": "EPSG:4326",
+  "comunas": 346,
+  "campos": [
+    "CUT",
+    "COMUNA",
+    "REGION"
+  ],
+  "sha256": "2d164795a12b257f98ebf18cf0386465c9e7f73f2dc0c50897e6789e5fe67ae4"
+}

@@ -68,7 +68,7 @@ class ParametrosClustering(TypedDict):
     n_grupos: int
     enlace: Literal["ward", "complete", "average", "single"]
     distancia: Literal["euclidean", "manhattan", "cosine"]
-    usar_datos_comunas: bool
+    logaritmos: Sequence[str] | None
     tipo_tratamiento: TipoTratamientoFaltantes
 
 
@@ -102,7 +102,7 @@ class HiperparametrosICC:
     contribuciones : dict, optional
         Decisiones de contraste de las componentes principales.
     clustering : dict, optional
-        Número de grupos, enlace, distancia, uso de datos comunales y ausencias.
+        Número de grupos, enlace, distancia, atributos con logaritmo y ausencias.
     indices : ConfiguracionIndices, optional
         Categorías, ponderaciones y política de ausencias solicitadas.
     metodo_pesos_indices : {'fijos', 'pca'}, default='fijos'

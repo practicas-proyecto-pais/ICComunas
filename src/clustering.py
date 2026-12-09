@@ -3,12 +3,19 @@
 from __future__ import annotations
 
 from collections.abc import Hashable, Sequence
-from typing import TYPE_CHECKING, ClassVar, Literal
+from textwrap import fill
+from typing import TYPE_CHECKING, ClassVar, Literal, cast
 
 import numpy as np
 import pandas as pd
+import geopandas as gpd
+from matplotlib import colormaps  # type: ignore[attr-defined]
 from matplotlib import pyplot as plt
 from matplotlib.axes import Axes
+from matplotlib.colors import to_hex
+from matplotlib.figure import Figure
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 from numpy.typing import NDArray
 from scipy.cluster.hierarchy import dendrogram
 from sklearn.cluster import AgglomerativeClustering
@@ -31,7 +38,7 @@ class Clustering:
     Parameters
     ----------
     padre : ICC
-        Estudio que contiene los indicadores normalizados y los metadatos comunales.
+        Estudio con una matriz construida y los atributos del perfil comunal.
 
     Attributes
     ----------
@@ -41,8 +48,7 @@ class Clustering:
         Hijos, distancia y cantidad de unidades de cada fusión, para un dendrograma.
         Las hojas corresponden al orden de grupos.index.
     perfiles : pandas.DataFrame
-        Promedios por grupo de los indicadores normalizados y los atributos comunales,
-        antes de estandarizarlos.
+        Promedios por grupo de los atributos comunales en sus unidades originales.
     silhouette : float or None
         Calidad de la partición. NaN con un grupo o un grupo por unidad.
     variables_constantes, unidades_excluidas : tuple
@@ -64,14 +70,17 @@ class Clustering:
     padre: ICC
 
     # Resultados públicos para interpretar la partición y su jerarquía
-    grupos: pd.Series | None
-    enlaces: pd.DataFrame
-    perfiles: pd.DataFrame
-    silhouette: float | None
+    _grupos: pd.Series | None
+    _enlaces: pd.DataFrame
+    _perfiles: pd.DataFrame
+    _perfil_comparado: pd.DataFrame
+    _silhouette_ajuste: float | None
+    _perfil_ajustado: pd.DataFrame | None
+    _unidades_ajustadas: pd.Index | None
 
     # Exclusiones que condicionan la interpretación del ajuste
-    variables_constantes: tuple[Hashable, ...]
-    unidades_excluidas: tuple[Hashable, ...]
+    _variables_constantes: tuple[Hashable, ...]
+    _unidades_excluidas: tuple[Hashable, ...]
 
     def __init__(self, padre: ICC) -> None:
         """Inicializar los resultados del clustering vinculado al estudio."""
@@ -80,12 +89,67 @@ class Clustering:
 
     def _restablecer_resultados(self) -> None:
         """Retirar los resultados de un ajuste que dejó de estar vigente."""
-        self.grupos = None
-        self.enlaces = pd.DataFrame()
-        self.perfiles = pd.DataFrame()
-        self.silhouette = None
-        self.variables_constantes = ()
-        self.unidades_excluidas = ()
+        self._grupos = None
+        self._enlaces = pd.DataFrame()
+        self._perfiles = pd.DataFrame()
+        self._perfil_comparado = pd.DataFrame()
+        self._silhouette_ajuste = None
+        self._perfil_ajustado = None
+        self._unidades_ajustadas = None
+        self._variables_constantes = ()
+        self._unidades_excluidas = ()
+
+    def _comprobar_vigencia(self) -> None:
+        """Invalidar resultados si cambian las unidades o el perfil del ajuste."""
+        if self._unidades_ajustadas is None:
+            return
+
+        matriz = self.padre.matriz.matriz_completa
+        perfil = pd.DataFrame.from_dict(self.padre.datos_comunas, orient="index")
+        perfil = perfil.reindex(self._unidades_ajustadas)
+        if (
+            matriz is None
+            or self._perfil_ajustado is None
+            or not matriz.index.equals(self._unidades_ajustadas)
+            or not perfil.equals(self._perfil_ajustado)
+        ):
+            self._restablecer_resultados()
+
+    @property
+    def grupos(self) -> pd.Series | None:
+        """Consultar los grupos del perfil y las unidades vigentes."""
+        self._comprobar_vigencia()
+        return self._grupos
+
+    @property
+    def enlaces(self) -> pd.DataFrame:
+        """Consultar la jerarquía si sus entradas siguen vigentes."""
+        self._comprobar_vigencia()
+        return self._enlaces
+
+    @property
+    def perfiles(self) -> pd.DataFrame:
+        """Consultar las medias por grupo en las unidades originales."""
+        self._comprobar_vigencia()
+        return self._perfiles
+
+    @property
+    def silhouette(self) -> float | None:
+        """Consultar la separación del ajuste vigente en su escala transformada."""
+        self._comprobar_vigencia()
+        return self._silhouette_ajuste
+
+    @property
+    def variables_constantes(self) -> tuple[Hashable, ...]:
+        """Consultar los atributos omitidos por ser constantes en el ajuste vigente."""
+        self._comprobar_vigencia()
+        return self._variables_constantes
+
+    @property
+    def unidades_excluidas(self) -> tuple[Hashable, ...]:
+        """Consultar las unidades sin grupo por ausencias en el perfil vigente."""
+        self._comprobar_vigencia()
+        return self._unidades_excluidas
 
     # =====================================================================================================
     # CLUSTERING JERÁRQUICO
@@ -97,7 +161,7 @@ class Clustering:
         *,
         enlace: Literal["ward", "complete", "average", "single"] = "ward",
         distancia: Literal["euclidean", "manhattan", "cosine"] = "euclidean",
-        usar_datos_comunas: bool = True,
+        logaritmos: Sequence[str] | None = None,
         tipo_tratamiento: TipoTratamientoFaltantes = "exigir_completos",
     ) -> pd.Series:
         """
@@ -111,65 +175,100 @@ class Clustering:
             Criterio de fusión. Ward requiere distancia euclidiana.
         distancia : {'euclidean', 'manhattan', 'cosine'}, default='euclidean'
             Distancia entre las características estandarizadas.
-        usar_datos_comunas : bool, default=True
-            Añadir atributos cuantitativos del JSON comunal, conservando ausencias.
-            No incluir etiquetas, booleanos ni códigos identificadores.
+        logaritmos : sequence of str, optional
+            Atributos positivos a transformar con logaritmo natural antes de
+            estandarizar. Los perfiles conservan las unidades originales.
         tipo_tratamiento : {'exigir_completos', 'excluir_incompletos'}, default='exigir_completos'
             Rechazar ausencias o excluir sus filas, sin imputar ni asignarles grupos.
 
         Returns
         -------
         pandas.Series
-            Grupos de las unidades utilizadas. Los perfiles conservan los puntajes
-            y la escala de los atributos comunales, incluidas las constantes omitidas.
+            Grupos de las unidades con perfil completo. No se utilizan los
+            indicadores del índice ni se asignan grupos a las unidades excluidas.
         """
-        originales = self._obtener_caracteristicas(usar_datos_comunas)
+        originales = self._obtener_caracteristicas()
         datos = _preprocesamiento.tratar_faltantes(originales, tipo_tratamiento)
         self._validar_jerarquia(n_grupos, len(datos), enlace, distancia)
 
-        estandarizada, constantes = self._estandarizar(datos)
+        transformada = self._transformar_logaritmos(datos, logaritmos)
+        estandarizada, constantes = self._estandarizar(transformada)
         grupos, enlaces = self._calcular_jerarquia(
             estandarizada, n_grupos, enlace, distancia
         )
 
         perfiles = datos.groupby(grupos, sort=True).mean()
+        perfil_comparado = estandarizada.groupby(grupos, sort=True).mean().T
+        perfil_comparado.attrs["logaritmos"] = (
+            () if logaritmos is None else tuple(logaritmos)
+        )
         silhouette = self._silhouette(estandarizada, grupos, distancia)
 
         parametros = ParametrosClustering(
             n_grupos=n_grupos,
             enlace=enlace,
             distancia=distancia,
-            usar_datos_comunas=usar_datos_comunas,
+            logaritmos=None if logaritmos is None else list(logaritmos),
             tipo_tratamiento=tipo_tratamiento,
         )
 
         # Confirmamos el ajuste y sus entradas cuando todos los resultados son válidos
-        self.grupos, self.enlaces, self.perfiles = grupos, enlaces, perfiles
-        self.silhouette = silhouette
-        self.variables_constantes = constantes
-        self.unidades_excluidas = tuple(
+        self._grupos, self._enlaces, self._perfiles = grupos, enlaces, perfiles
+        self._perfil_comparado = perfil_comparado
+        self._silhouette_ajuste = silhouette
+        self._unidades_ajustadas = originales.index.copy()
+        self._perfil_ajustado = (
+            pd.DataFrame.from_dict(self.padre.datos_comunas, orient="index")
+            .reindex(originales.index)
+            .copy(deep=True)
+        )
+        self._variables_constantes = constantes
+        self._unidades_excluidas = tuple(
             originales.index.difference(datos.index, sort=False)
         )
 
         if self is self.padre.clustering:
-            self.padre._sincronizar_seleccion(None)
             self.padre.hiperparametros.clustering = parametros
 
         return grupos.copy()
 
-    def _obtener_caracteristicas(self, usar_datos_comunas: bool) -> pd.DataFrame:
-        """Preparar características para clústering, usando la matriz de datos y datos generales las comunas."""
-        if not isinstance(usar_datos_comunas, bool):
-            raise TypeError("usar_datos_comunas debe ser un booleano.")
+    def _obtener_caracteristicas(self) -> pd.DataFrame:
+        """Alinear el perfil cuantitativo con las unidades de la matriz construida."""
+        matriz = self.padre.matriz.matriz_completa
+        if matriz is None:
+            raise RuntimeError("Primero construya la matriz de datos.")
 
-        datos = _preprocesamiento.obtener_matriz(self.padre)
-
-        if not usar_datos_comunas:
-            return datos
-
-        datos = self._agregar_datos_territoriales(datos)
-
+        datos = self._agregar_datos_territoriales(pd.DataFrame(index=matriz.index))
         return _preprocesamiento.preparar_matriz(datos, permitir_nan=True)
+
+    @staticmethod
+    def _transformar_logaritmos(
+        datos: pd.DataFrame, logaritmos: Sequence[str] | None
+    ) -> pd.DataFrame:
+        """Aplicar logaritmo natural a atributos positivos, conservando los datos."""
+        if isinstance(logaritmos, str):
+            raise TypeError("logaritmos debe ser una secuencia de nombres.")
+
+        nombres = [] if logaritmos is None else list(logaritmos)
+        disponibles = datos.columns.get_level_values("Variable")
+        desconocidos = set(nombres).difference(disponibles)
+        if desconocidos:
+            raise ValueError(
+                f"Atributos desconocidos para logaritmo: {sorted(desconocidos)}."
+            )
+
+        columnas = datos.columns[disponibles.isin(nombres)]
+        resultado = datos.copy()
+        if len(columnas):
+            valores = resultado.loc[:, columnas]
+            if (valores <= 0).any().any():
+                raise ValueError(
+                    "El logaritmo requiere atributos estrictamente positivos."
+                )
+
+            resultado.loc[:, columnas] = np.log(valores)
+
+        return resultado
 
     def _agregar_datos_territoriales(self, datos: pd.DataFrame) -> pd.DataFrame:
         """Alinear los atributos territoriales con las unidades de la matriz de entrada."""
@@ -214,7 +313,7 @@ class Clustering:
             list(adicionales), names=NIVELES_VARIABLE
         )
 
-        return pd.concat([datos, territoriales], axis=1, verify_integrity=True)
+        return territoriales
 
     @staticmethod
     def _estandarizar(datos: pd.DataFrame) -> tuple[pd.DataFrame, tuple[Hashable, ...]]:
@@ -321,7 +420,7 @@ class Clustering:
         *,
         enlace: Literal["ward", "complete", "average", "single"] = "ward",
         distancia: Literal["euclidean", "manhattan", "cosine"] = "euclidean",
-        usar_datos_comunas: bool = True,
+        logaritmos: Sequence[str] | None = None,
         tipo_tratamiento: TipoTratamientoFaltantes = "exigir_completos",
     ) -> tuple[int, pd.Series]:
         """
@@ -336,8 +435,8 @@ class Clustering:
             Criterio de fusión, igual para todos los cortes.
         distancia : {'euclidean', 'manhattan', 'cosine'}, default='euclidean'
             Distancia usada en el ajuste y la evaluación. Ward exige euclidean.
-        usar_datos_comunas : bool, default=True
-            Añadir los mismos atributos cuantitativos que clustering_jerarquico.
+        logaritmos : sequence of str, optional
+            Misma transformación previa a estandarizar que clustering_jerarquico.
         tipo_tratamiento : {'exigir_completos', 'excluir_incompletos'}, default='exigir_completos'
             Rechazar ausencias o excluir filas antes de comparar los cortes.
 
@@ -349,13 +448,14 @@ class Clustering:
             Silhouette por número de grupos, ordenado de menor a mayor corte.
             Aplíquelos a clustering_jerarquico con las mismas opciones y datos.
         """
-        originales = self._obtener_caracteristicas(usar_datos_comunas)
+        originales = self._obtener_caracteristicas()
         datos = _preprocesamiento.tratar_faltantes(originales, tipo_tratamiento)
 
         cortes = self._obtener_candidatos(candidatos, len(datos))
         self._validar_jerarquia(cortes[0], len(datos), enlace, distancia)
 
-        estandarizada, _ = self._estandarizar(datos)
+        transformada = self._transformar_logaritmos(datos, logaritmos)
+        estandarizada, _ = self._estandarizar(transformada)
 
         puntuaciones: dict[int, float] = {}
 
@@ -371,7 +471,7 @@ class Clustering:
         if not np.isfinite(resultado.to_numpy()).all():
             raise ValueError("No se obtuvo un silhouette finito para todos los cortes.")
 
-        return int(resultado.idxmax()), resultado
+        return int(cast(int, resultado.idxmax())), resultado
 
     def _obtener_candidatos(
         self, candidatos: Sequence[int] | None, n_unidades: int
@@ -394,6 +494,79 @@ class Clustering:
 
         return sorted(set(solicitados))
 
+    @staticmethod
+    def _grupos_nodos(
+        enlaces: NDArray[np.float64], grupos: pd.Series
+    ) -> dict[int, int | None]:
+        """Identificar los nodos que contienen solo comunas de un mismo grupo."""
+        pertenencia: dict[int, int | None] = {
+            i: int(grupo) for i, grupo in enumerate(grupos.to_numpy())
+        }
+
+        for i, fila in enumerate(enlaces):
+            izquierda, derecha = pertenencia[int(fila[0])], pertenencia[int(fila[1])]
+            pertenencia[len(grupos) + i] = izquierda if izquierda == derecha else None
+
+        return pertenencia
+
+    def obtener_comunas_por_grupo(self) -> dict[int, list[Hashable]]:
+        """
+        Obtener todas las comunas de cada grupo del ajuste vigente.
+
+        Returns
+        -------
+        dict of int to list
+            Grupos ordenados por identificador y sus comunas en el orden del
+            ajuste. Las unidades excluidas no se incluyen. Las listas son copias.
+        """
+        grupos = self.grupos
+        if grupos is None:
+            raise RuntimeError("Primero ajuste el clustering jerárquico.")
+
+        return {
+            g: grupos.index[grupos.eq(g)].tolist()
+            for g in sorted(int(g) for g in grupos.unique())
+        }
+
+    def obtener_perfil_comparado(self) -> pd.DataFrame:
+        """
+        Obtener las medias estandarizadas por atributo y grupo del ajuste vigente.
+
+        Returns
+        -------
+        pandas.DataFrame
+            Atributos del clustering en las filas y grupos en las columnas.
+            Utiliza los logaritmos y la estandarización del ajuste, con media
+            cero y desviación poblacional uno sobre las comunas agrupadas.
+        """
+        if self.grupos is None:
+            raise RuntimeError("Primero ajuste el clustering jerárquico.")
+
+        return self._perfil_comparado.copy(deep=True)
+
+    # =====================================================================================================
+    # VISUALIZACIÓN
+    # =====================================================================================================
+
+    @property
+    def colores_grupos(self) -> dict[int, str]:
+        """Obtener colores consistentes para los grupos del ajuste vigente."""
+        grupos = self.grupos
+        if grupos is None:
+            raise RuntimeError("Primero ajuste el clustering jerárquico.")
+
+        etiquetas = sorted(int(g) for g in grupos.unique())
+        paleta = colormaps["tab10" if len(etiquetas) <= 10 else "turbo"]
+        posiciones = (
+            range(len(etiquetas))
+            if len(etiquetas) <= 10
+            else np.linspace(0, 1, len(etiquetas))
+        )
+
+        return {
+            g: to_hex(paleta(p)) for g, p in zip(etiquetas, posiciones, strict=True)
+        }
+
     def graficar_dendrograma(
         self,
         *,
@@ -401,7 +574,7 @@ class Clustering:
         orientacion: Literal["top", "bottom", "left", "right"] = "top",
     ) -> Axes:
         """
-        Representar la jerarquía ajustada con los nombres de sus unidades.
+        Representar el árbol completo con una hoja por comuna y colores por grupo.
 
         Parameters
         ----------
@@ -413,9 +586,11 @@ class Clustering:
         Returns
         -------
         matplotlib.axes.Axes
-            Ejes para personalizar o guardar el gráfico, sin reajustar la jerarquía.
+            Ejes para personalizar o guardar el gráfico. Conserva las fusiones
+            originales y muestra en gris las ramas que unen grupos distintos.
         """
-        if self.grupos is None or self.enlaces.empty:
+        grupos = self.grupos
+        if grupos is None or self.enlaces.empty:
             raise RuntimeError("Primero ajuste el clustering jerárquico.")
 
         if orientacion not in ("top", "bottom", "left", "right"):
@@ -424,16 +599,50 @@ class Clustering:
         if ax is None:
             _, ax = plt.subplots(figsize=(12, 6))
 
-        # Evitamos sugerir otro corte mediante los colores predeterminados de SciPy
-        dendrogram(
-            self.enlaces.to_numpy(dtype=float),
-            labels=[str(unidad) for unidad in self.grupos.index],
+        enlaces = self.enlaces.to_numpy(dtype=float)
+        colores = self.colores_grupos
+        pertenencia = self._grupos_nodos(enlaces, grupos)
+
+        def color_nodo(nodo: int) -> str:
+            """Colorear según los grupos guardados, incluso con distancias empatadas."""
+            etiqueta = pertenencia[nodo]
+            return colores[etiqueta] if etiqueta is not None else "#777777"
+
+        dibujo = dendrogram(
+            enlaces,
+            labels=[str(unidad) for unidad in grupos.index],
             orientation=orientacion,
             leaf_rotation=90 if orientacion in ("top", "bottom") else 0,
-            color_threshold=0,
+            link_color_func=color_nodo,
             ax=ax,
         )
 
+        textos = (
+            ax.get_xticklabels()
+            if orientacion in ("top", "bottom")
+            else ax.get_yticklabels()
+        )
+
+        for texto, nodo in zip(textos, dibujo["leaves"], strict=True):
+            texto.set_color(color_nodo(nodo))
+
+        leyenda = [
+            Line2D(
+                [0],
+                [0],
+                color=color,
+                lw=3,
+                label=f"Grupo {g} (n={int(grupos.eq(g).sum())})",
+            )
+            for g, color in colores.items()
+        ]
+
+        if len(colores) > 1:
+            leyenda.append(
+                Line2D([0], [0], color="#777777", lw=2, label="Fusión entre grupos")
+            )
+
+        ax.legend(handles=leyenda, loc="upper right")
         if orientacion in ("top", "bottom"):
             ax.set_xlabel("Unidad territorial")
             ax.set_ylabel("Distancia de fusión")
@@ -443,3 +652,225 @@ class Clustering:
 
         ax.set_title("Clustering jerárquico")
         return ax
+
+    def graficar_perfil_comparado(self, *, ax: Axes | None = None) -> Axes:
+        """
+        Comparar las medias estandarizadas de los grupos mediante un mapa de calor.
+
+        Parameters
+        ----------
+        ax : matplotlib.axes.Axes, optional
+            Ejes donde dibujar. Por defecto se crea una figura de 10 por 12 pulgadas.
+
+        Returns
+        -------
+        matplotlib.axes.Axes
+            Ejes con el perfil comparado y una escala simétrica alrededor de cero.
+            Los rótulos indican los atributos con logaritmo y los colores del
+            dendrograma identifican los grupos.
+        """
+        perfil = self.obtener_perfil_comparado()
+        comunas = self.obtener_comunas_por_grupo()
+        colores = self.colores_grupos
+
+        if ax is None:
+            _, ax = plt.subplots(figsize=(10, 12), layout="constrained")
+
+        limite = max(1.0, float(perfil.abs().max().max()))
+        imagen = ax.imshow(
+            perfil.to_numpy(), aspect="auto", cmap="RdBu_r", vmin=-limite, vmax=limite
+        )
+
+        ax.set_yticks(
+            range(len(perfil)),
+            labels=[
+                fill(str(a) + (" [log]" if a in perfil.attrs["logaritmos"] else ""), 48)
+                for a in perfil.index.get_level_values("Variable")
+            ],
+        )
+        ax.set_xticks(
+            range(len(perfil.columns)),
+            labels=[f"Grupo {g} (n={len(comunas[int(g)])})" for g in perfil.columns],
+        )
+
+        for etiqueta, grupo in zip(ax.get_xticklabels(), perfil.columns, strict=True):
+            etiqueta.set_color(colores[int(grupo)])
+
+        ax.tick_params(labelsize=9)
+        ax.set_title("Perfil comparado de los grupos")
+        plt.colorbar(
+            imagen,
+            ax=ax,
+            shrink=0.65,
+            label="Media estandarizada respecto de las comunas del ajuste",
+        )
+        return ax
+
+    @staticmethod
+    def _normalizar_cut(codigos: pd.Series) -> pd.Series:
+        """Validar códigos enteros y representarlos con cinco dígitos."""
+        numeros = pd.to_numeric(codigos, errors="coerce")
+        if (
+            numeros.isna().any()
+            or numeros.mod(1).ne(0).any()
+            or not numeros.between(1, 99999).all()
+        ):
+            raise ValueError(
+                "Los códigos CUT deben ser enteros válidos de hasta cinco dígitos."
+            )
+
+        return numeros.astype("int64").astype("string").str.zfill(5)
+
+    def _preparar_mapa(
+        self, cartografia: gpd.GeoDataFrame, columna_codigo: str
+    ) -> gpd.GeoDataFrame:
+        """Unir los polígonos con el universo analizado mediante códigos CUT únicos."""
+        grupos = self.grupos
+        if grupos is None:
+            raise RuntimeError("Primero ajuste el clustering jerárquico.")
+
+        matriz = self.padre.matriz.matriz_completa
+        assert matriz is not None
+
+        metadatos = pd.DataFrame.from_dict(self.padre.datos_comunas, orient="index")
+        metadatos = metadatos.reindex(matriz.index)
+
+        if "Codigo" not in metadatos or columna_codigo not in cartografia:
+            raise ValueError(
+                "Se requieren códigos CUT en los datos comunales y la cartografía."
+            )
+
+        if cartografia.crs is None:
+            raise ValueError("La cartografía debe declarar su sistema de coordenadas.")
+
+        codigos = self._normalizar_cut(metadatos["Codigo"])
+        mapa = cartografia[[columna_codigo, cartografia.geometry.name]].copy()
+        mapa["CUT"] = self._normalizar_cut(mapa[columna_codigo])
+
+        if codigos.duplicated().any() or mapa["CUT"].duplicated().any():
+            raise ValueError("Los códigos CUT deben ser únicos por comuna.")
+
+        ausentes = sorted(set(codigos).difference(mapa["CUT"]))
+        if ausentes:
+            raise ValueError(f"Faltan polígonos para las comunas con CUT: {ausentes}.")
+
+        mapa = mapa.loc[mapa["CUT"].isin(codigos)].copy()
+        if (
+            mapa.geometry.isna().any()
+            or mapa.geometry.is_empty.any()
+            or not mapa.geometry.is_valid.all()
+            or not mapa.geom_type.isin(["Polygon", "MultiPolygon"]).all()
+        ):
+            raise ValueError("Se requieren polígonos comunales válidos y no vacíos.")
+
+        grupos_por_cut = pd.Series(grupos.to_numpy(), index=codigos.loc[grupos.index])
+        mapa["Grupo"] = mapa["CUT"].map(grupos_por_cut).astype("Int64")
+        return mapa.to_crs(4326)
+
+    def _dibujar_panel_mapa(
+        self,
+        mapa: gpd.GeoDataFrame,
+        ax: Axes,
+        limites: tuple[float, float, float, float],
+    ) -> None:
+        """Recortar los polígonos para dibujarlos sin modificar su asignación de grupo."""
+        vista = mapa.clip(limites)
+        if not vista.empty:
+            colores = vista["Grupo"].map(self.colores_grupos).fillna("#d9d9d9")
+            vista.plot(ax=ax, color=colores, edgecolor="#606060", linewidth=0.25)
+
+        ax.set_xlim(limites[0], limites[2])
+        ax.set_ylim(limites[1], limites[3])
+        ax.set_axis_off()
+
+    def graficar_mapa(
+        self,
+        cartografia: gpd.GeoDataFrame,
+        *,
+        columna_codigo: str = "CUT",
+        axes: Sequence[Axes] | None = None,
+    ) -> tuple[Axes, Axes, Axes]:
+        """
+        Representar los grupos existentes sobre un mapa comunal de Chile.
+
+        Parameters
+        ----------
+        cartografia : geopandas.GeoDataFrame
+            Polígonos con CRS declarado y un CUT único por comuna. Debe cubrir
+            todo el universo de la matriz, incluidas las comunas sin grupo.
+        columna_codigo : str, default='CUT'
+            Columna con códigos comunales enteros o texto con cinco dígitos.
+        axes : sequence of matplotlib.axes.Axes, optional
+            Tres ejes de una misma figura para norte, centro y sur. Por defecto
+            se crea una figura de 12 por 10 pulgadas.
+
+        Returns
+        -------
+        tuple of matplotlib.axes.Axes
+            Ejes de los tres paneles, con recuadros de Rapa Nui y Juan Fernández.
+            Las comunas sin grupo aparecen en gris.
+        """
+        mapa = self._preparar_mapa(cartografia, columna_codigo)
+
+        if axes is None:
+            fig, creados = plt.subplots(1, 3, figsize=(12, 10), layout="constrained")
+            ejes = list(creados)
+        else:
+            ejes = list(axes)
+            if len(ejes) != 3 or any(e.figure is not ejes[0].figure for e in ejes):
+                raise ValueError("Se requieren tres ejes de una misma figura.")
+
+            fig = cast(Figure, ejes[0].figure)
+
+        paneles = [
+            ("Norte", (-74.0, -32.0, -66.7, -17.0)),
+            ("Centro", (-74.9, -41.5, -69.4, -32.0)),
+            ("Sur", (-76.5, -56.5, -66.0, -41.5)),
+        ]
+
+        for ax, (titulo, limites) in zip(ejes, paneles, strict=True):
+            self._dibujar_panel_mapa(mapa, ax, limites)
+            ax.set_title(titulo)
+
+        islas = [
+            ("05201", "Rapa Nui", (-109.5, -27.25, -109.2, -27.0)),
+            ("05104", "Juan Fernández", (-80.95, -33.92, -78.65, -33.5)),
+        ]
+
+        posiciones = [(0.01, 0.04, 0.28, 0.20), (0.02, 0.65, 0.33, 0.20)]
+
+        for ax, (codigo, titulo, limites), posicion in zip(ejes, islas, posiciones):
+            if mapa["CUT"].eq(codigo).any():
+                recuadro = ax.inset_axes(posicion)
+
+                self._dibujar_panel_mapa(
+                    mapa.loc[mapa["CUT"].eq(codigo)], recuadro, limites
+                )
+
+                recuadro.set_title(titulo, fontsize=9)
+                recuadro.set_axis_on()
+                recuadro.set_xticks([])
+                recuadro.set_yticks([])
+                recuadro.set_xlabel("")
+                recuadro.set_ylabel("")
+
+                for borde in recuadro.spines.values():
+                    borde.set_color("#aaaaaa")
+                    borde.set_linewidth(0.6)
+
+        grupos = self.obtener_comunas_por_grupo()
+        leyenda = [
+            Patch(facecolor=color, label=f"Grupo {g} (n={len(grupos[g])})")
+            for g, color in self.colores_grupos.items()
+        ]
+
+        sin_grupo = int(mapa["Grupo"].isna().sum())
+        if sin_grupo:
+            leyenda.append(
+                Patch(facecolor="#d9d9d9", label=f"Sin grupo (n={sin_grupo})")
+            )
+
+        fig.legend(handles=leyenda, loc="outside lower center", ncol=3, frameon=False)
+        fig.suptitle("Distribución territorial de los grupos")
+
+        return ejes[0], ejes[1], ejes[2]

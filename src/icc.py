@@ -189,7 +189,6 @@ class ICC:
 
         if etapa in ("matriz", "seleccion"):
             self.pca._restablecer_resultados()
-            self.clustering._restablecer_resultados()
 
         depende_de_pca = (
             etapa == "pca" and self.hiperparametros.metodo_pesos_indices == "pca"
