@@ -2,21 +2,32 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from copy import copy, deepcopy
 from dataclasses import fields, replace
 from pathlib import Path
 from typing import Literal
 
+import geopandas as gpd
 import pandas as pd
+
+from matplotlib import colormaps  # type: ignore[attr-defined]
+from matplotlib.axes import Axes
+from matplotlib.cm import ScalarMappable
+from matplotlib.colors import Normalize, to_hex
+from matplotlib.figure import Figure
+from matplotlib.patches import Patch
 
 from . import _io
 from ._configuracion_indices import ConfiguracionIndices
 from ._constantes import UNIDAD_TERRITORIAL
 from ._tipos import Metadatos
 from .clustering import Clustering
+from .dashboard import DashboardComuna, dashboard_comuna
 from .ejecucion import EjecucionICC
 from .hiperparametros import HiperparametrosICC
 from .indices import Indices
+from .mapas import dibujar_mapa, preparar_mapa
 from .matriz_datos import MatrizDatos
 from .pca import PCA
 from .reduccion import Reduccion
@@ -91,6 +102,102 @@ class ICC:
     _externos_sin_filtrar: pd.DataFrame
     _encuesta_sin_filtrar: pd.DataFrame
     _registro_comunas: Metadatos
+
+    def dashboard_comuna(
+        self, comuna: str, *, graficar: bool = False
+    ) -> DashboardComuna:
+        """
+        Consultar índices, posiciones, indicadores y atributos de una comuna.
+
+        Parameters
+        ----------
+        comuna : str
+            Nombre exacto en el índice global ya calculado.
+        graficar : bool, default=False
+            Añadir un gráfico de categorías frente a sus medias comunales.
+
+        Returns
+        -------
+        dict
+            Tablas indice_global, indices_subsistemas e indices_categorias con
+            nombres de comuna, subsistema y categoría en las filas. Incluye
+            resumen, variables, datos_comunales y la tabla conjunta indices.
+            Con graficar se añade figura. Las posiciones son descendentes, con
+            promedio para empates y denominadores propios por índice.
+            Los valores ausentes conservan su ausencia, incluida la posición.
+            Los pesos registrados por variable no equivalen a pesos globales.
+        """
+        return dashboard_comuna(self, comuna, graficar=graficar)
+
+    def graficar_mapa(
+        self,
+        cartografia: gpd.GeoDataFrame | None = None,
+        *,
+        columna_codigo: str = "CUT",
+        axes: Sequence[Axes] | None = None,
+    ) -> tuple[Axes, Axes, Axes]:
+        """
+        Colorear las comunas según su posición en el ranking ICC calculado.
+
+        Parameters
+        ----------
+        cartografia : geopandas.GeoDataFrame, optional
+            Polígonos con CRS y CUT únicos para todas las comunas del índice.
+            Por defecto se carga la capa comunal del Censo 2024 del repositorio.
+        columna_codigo : str, default='CUT'
+            Columna de códigos comunales.
+        axes : sequence of matplotlib.axes.Axes, optional
+            Tres ejes de una misma figura para norte, centro y sur.
+
+        Returns
+        -------
+        tuple of matplotlib.axes.Axes
+            Paneles con islas, escala de posiciones y comunas sin índice en gris.
+            La posición 1 corresponde al mayor índice. No reajusta el estudio.
+        """
+        ranking = self.indices.ranking
+        if ranking is None:
+            raise RuntimeError("Primero calcule el índice global del ICC.")
+
+        if not ranking.notna().any():
+            raise ValueError("No hay comunas con índice para representar el ranking.")
+
+        mapa = preparar_mapa(
+            cartografia,
+            ranking.index,
+            self.datos_comunas,
+            ranking,
+            "Posición",
+            columna_codigo,
+        )
+        escala = Normalize(vmin=1, vmax=max(2, int(ranking.notna().sum())))
+        paleta = colormaps["viridis_r"]
+        colores = mapa["Posición"].map(
+            lambda valor: (
+                to_hex(paleta(escala(valor))) if pd.notna(valor) else "#d9d9d9"
+            )
+        )
+        ejes = dibujar_mapa(mapa, colores, axes)
+        fig = ejes[0].get_figure()
+        assert isinstance(fig, Figure)
+        fig.colorbar(
+            ScalarMappable(norm=escala, cmap=paleta),
+            ax=list(ejes),
+            shrink=0.65,
+            label="Posición ICC (1 = mayor índice)",
+        )
+        ausentes = int(ranking.isna().sum())
+        if ausentes:
+            fig.legend(
+                handles=[
+                    Patch(facecolor="#d9d9d9", label=f"Sin índice (n={ausentes})")
+                ],
+                loc="outside lower center",
+                frameon=False,
+            )
+
+        fig.suptitle("Posiciones del ICC por comuna")
+        return ejes
 
     def __init__(
         self,

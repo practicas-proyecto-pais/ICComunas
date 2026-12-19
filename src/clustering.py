@@ -6,9 +6,9 @@ from collections.abc import Hashable, Sequence
 from textwrap import fill
 from typing import TYPE_CHECKING, ClassVar, Literal, cast
 
+import geopandas as gpd
 import numpy as np
 import pandas as pd
-import geopandas as gpd
 from matplotlib import colormaps  # type: ignore[attr-defined]
 from matplotlib import pyplot as plt
 from matplotlib.axes import Axes
@@ -26,6 +26,7 @@ from . import _preprocesamiento
 from ._constantes import NIVELES_VARIABLE
 from ._tipos import TipoTratamientoFaltantes
 from .hiperparametros import ParametrosClustering
+from .mapas import dibujar_mapa, preparar_mapa
 
 if TYPE_CHECKING:
     from .icc import ICC
@@ -706,86 +707,9 @@ class Clustering:
         )
         return ax
 
-    @staticmethod
-    def _normalizar_cut(codigos: pd.Series) -> pd.Series:
-        """Validar códigos enteros y representarlos con cinco dígitos."""
-        numeros = pd.to_numeric(codigos, errors="coerce")
-        if (
-            numeros.isna().any()
-            or numeros.mod(1).ne(0).any()
-            or not numeros.between(1, 99999).all()
-        ):
-            raise ValueError(
-                "Los códigos CUT deben ser enteros válidos de hasta cinco dígitos."
-            )
-
-        return numeros.astype("int64").astype("string").str.zfill(5)
-
-    def _preparar_mapa(
-        self, cartografia: gpd.GeoDataFrame, columna_codigo: str
-    ) -> gpd.GeoDataFrame:
-        """Unir los polígonos con el universo analizado mediante códigos CUT únicos."""
-        grupos = self.grupos
-        if grupos is None:
-            raise RuntimeError("Primero ajuste el clustering jerárquico.")
-
-        matriz = self.padre.matriz.matriz_completa
-        assert matriz is not None
-
-        metadatos = pd.DataFrame.from_dict(self.padre.datos_comunas, orient="index")
-        metadatos = metadatos.reindex(matriz.index)
-
-        if "Codigo" not in metadatos or columna_codigo not in cartografia:
-            raise ValueError(
-                "Se requieren códigos CUT en los datos comunales y la cartografía."
-            )
-
-        if cartografia.crs is None:
-            raise ValueError("La cartografía debe declarar su sistema de coordenadas.")
-
-        codigos = self._normalizar_cut(metadatos["Codigo"])
-        mapa = cartografia[[columna_codigo, cartografia.geometry.name]].copy()
-        mapa["CUT"] = self._normalizar_cut(mapa[columna_codigo])
-
-        if codigos.duplicated().any() or mapa["CUT"].duplicated().any():
-            raise ValueError("Los códigos CUT deben ser únicos por comuna.")
-
-        ausentes = sorted(set(codigos).difference(mapa["CUT"]))
-        if ausentes:
-            raise ValueError(f"Faltan polígonos para las comunas con CUT: {ausentes}.")
-
-        mapa = mapa.loc[mapa["CUT"].isin(codigos)].copy()
-        if (
-            mapa.geometry.isna().any()
-            or mapa.geometry.is_empty.any()
-            or not mapa.geometry.is_valid.all()
-            or not mapa.geom_type.isin(["Polygon", "MultiPolygon"]).all()
-        ):
-            raise ValueError("Se requieren polígonos comunales válidos y no vacíos.")
-
-        grupos_por_cut = pd.Series(grupos.to_numpy(), index=codigos.loc[grupos.index])
-        mapa["Grupo"] = mapa["CUT"].map(grupos_por_cut).astype("Int64")
-        return mapa.to_crs(4326)
-
-    def _dibujar_panel_mapa(
-        self,
-        mapa: gpd.GeoDataFrame,
-        ax: Axes,
-        limites: tuple[float, float, float, float],
-    ) -> None:
-        """Recortar los polígonos para dibujarlos sin modificar su asignación de grupo."""
-        vista = mapa.clip(limites)
-        if not vista.empty:
-            colores = vista["Grupo"].map(self.colores_grupos).fillna("#d9d9d9")
-            vista.plot(ax=ax, color=colores, edgecolor="#606060", linewidth=0.25)
-
-        ax.set_xlim(limites[0], limites[2])
-        ax.set_ylim(limites[1], limites[3])
-        ax.set_axis_off()
-
     def graficar_mapa(
         self,
-        cartografia: gpd.GeoDataFrame,
+        cartografia: gpd.GeoDataFrame | None = None,
         *,
         columna_codigo: str = "CUT",
         axes: Sequence[Axes] | None = None,
@@ -795,9 +719,10 @@ class Clustering:
 
         Parameters
         ----------
-        cartografia : geopandas.GeoDataFrame
+        cartografia : geopandas.GeoDataFrame, optional
             Polígonos con CRS declarado y un CUT único por comuna. Debe cubrir
-            todo el universo de la matriz, incluidas las comunas sin grupo.
+            todas las comunas de la matriz, incluidas las comunas sin grupo.
+            Por defecto se carga la capa comunal del Censo 2024 del repositorio.
         columna_codigo : str, default='CUT'
             Columna con códigos comunales enteros o texto con cinco dígitos.
         axes : sequence of matplotlib.axes.Axes, optional
@@ -810,53 +735,24 @@ class Clustering:
             Ejes de los tres paneles, con recuadros de Rapa Nui y Juan Fernández.
             Las comunas sin grupo aparecen en gris.
         """
-        mapa = self._preparar_mapa(cartografia, columna_codigo)
+        if self.grupos is None:
+            raise RuntimeError("Primero ajuste el clustering jerárquico.")
 
-        if axes is None:
-            fig, creados = plt.subplots(1, 3, figsize=(12, 10), layout="constrained")
-            ejes = list(creados)
-        else:
-            ejes = list(axes)
-            if len(ejes) != 3 or any(e.figure is not ejes[0].figure for e in ejes):
-                raise ValueError("Se requieren tres ejes de una misma figura.")
+        matriz = self.padre.matriz.matriz_completa
+        assert matriz is not None
+        mapa = preparar_mapa(
+            cartografia,
+            matriz.index,
+            self.padre.datos_comunas,
+            self.grupos,
+            "Grupo",
+            columna_codigo,
+        )
+        mapa["Grupo"] = mapa["Grupo"].astype("Int64")
 
-            fig = cast(Figure, ejes[0].figure)
-
-        paneles = [
-            ("Norte", (-74.0, -32.0, -66.7, -17.0)),
-            ("Centro", (-74.9, -41.5, -69.4, -32.0)),
-            ("Sur", (-76.5, -56.5, -66.0, -41.5)),
-        ]
-
-        for ax, (titulo, limites) in zip(ejes, paneles, strict=True):
-            self._dibujar_panel_mapa(mapa, ax, limites)
-            ax.set_title(titulo)
-
-        islas = [
-            ("05201", "Rapa Nui", (-109.5, -27.25, -109.2, -27.0)),
-            ("05104", "Juan Fernández", (-80.95, -33.92, -78.65, -33.5)),
-        ]
-
-        posiciones = [(0.01, 0.04, 0.28, 0.20), (0.02, 0.65, 0.33, 0.20)]
-
-        for ax, (codigo, titulo, limites), posicion in zip(ejes, islas, posiciones):
-            if mapa["CUT"].eq(codigo).any():
-                recuadro = ax.inset_axes(posicion)
-
-                self._dibujar_panel_mapa(
-                    mapa.loc[mapa["CUT"].eq(codigo)], recuadro, limites
-                )
-
-                recuadro.set_title(titulo, fontsize=9)
-                recuadro.set_axis_on()
-                recuadro.set_xticks([])
-                recuadro.set_yticks([])
-                recuadro.set_xlabel("")
-                recuadro.set_ylabel("")
-
-                for borde in recuadro.spines.values():
-                    borde.set_color("#aaaaaa")
-                    borde.set_linewidth(0.6)
+        colores = mapa["Grupo"].map(self.colores_grupos).fillna("#d9d9d9")
+        ejes = dibujar_mapa(mapa, colores, axes)
+        fig = cast(Figure, ejes[0].figure)
 
         grupos = self.obtener_comunas_por_grupo()
         leyenda = [
