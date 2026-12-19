@@ -192,6 +192,7 @@ class Reduccion:
         *,
         min_observaciones: int = 2,
         tipo_tratamiento: TipoTratamientoReduccion = "incluir_incompletos",
+        omitir: Sequence[Variable] | None = None,
     ) -> pd.DataFrame:
         """
         Calcular correlación de Pearson y ordenar los pares candidatos.
@@ -207,6 +208,8 @@ class Reduccion:
             correlación usa las observaciones disponibles en ambas variables.
             La matriz puede no ser semidefinida positiva. Las otras modalidades
             excluyen filas incompletas o rechazan las ausencias.
+        omitir : sequence of Variable, optional
+            Variables que se omiten del diagnóstico sin modificar la selección.
 
         Returns
         -------
@@ -217,6 +220,9 @@ class Reduccion:
         self._validar_parametros(umbral, min_observaciones)
 
         datos = self._obtener_datos_reduccion(tipo_tratamiento)
+        if omitir is not None:
+            datos = datos.drop(columns=[v.como_tupla() for v in omitir])
+
         correlacion = datos.corr(min_periods=min_observaciones)
 
         self.matriz_correlacion = correlacion
@@ -229,6 +235,9 @@ class Reduccion:
             "min_observaciones": min_observaciones,
             "tipo_tratamiento": tipo_tratamiento,
         }
+
+        if omitir is not None:
+            self.padre.hiperparametros.correlacion["omitir"] = deepcopy(list(omitir))
 
         return correlacion.copy()
 
@@ -245,6 +254,7 @@ class Reduccion:
         umbral: float | None = None,
         min_observaciones: int = 4,
         tipo_tratamiento: TipoTratamientoReduccion = "incluir_incompletos",
+        omitir: Sequence[Variable] | None = None,
     ) -> pd.DataFrame:
         """
         Estimar información mutua continua mediante vecinos cercanos.
@@ -267,6 +277,8 @@ class Reduccion:
             Con 'incluir_incompletos' se conservan las filas con NaN y cada
             asociación usa las observaciones disponibles en ambas variables.
             Las otras modalidades excluyen filas incompletas o rechazan ausencias.
+        omitir : sequence of Variable, optional
+            Variables que se omiten del diagnóstico sin modificar la selección.
 
         Returns
         -------
@@ -281,12 +293,15 @@ class Reduccion:
         - Consultar `informacion_mutua` para los valores en nats e
         `informacion_normalizada` para la escala relativa.
         - El umbral debe interpretarse en la escala elegida mediante normalizar y solo
-        filtra la tabla de pares, sin excluir variables de la selección.
+        filtra la tabla de pares, sin modificar la selección.
         """
         self._validar_parametros(umbral, min_observaciones, normalizado=normalizar)
         self._validar_estimador_informacion(n_neighbors, semilla)
 
         datos = self._obtener_datos_reduccion(tipo_tratamiento)
+        if omitir is not None:
+            datos = datos.drop(columns=[v.como_tupla() for v in omitir])
+
         mutua = self._calcular_informacion(
             datos, max(min_observaciones, n_neighbors + 1), n_neighbors, semilla
         )
@@ -308,6 +323,9 @@ class Reduccion:
             "min_observaciones": min_observaciones,
             "tipo_tratamiento": tipo_tratamiento,
         }
+        if omitir is not None:
+            self.padre.hiperparametros.informacion["omitir"] = deepcopy(list(omitir))
+
         return resultado.copy()
 
     @staticmethod

@@ -10,7 +10,6 @@ from typing import Literal
 
 import geopandas as gpd
 import pandas as pd
-
 from matplotlib import colormaps  # type: ignore[attr-defined]
 from matplotlib.axes import Axes
 from matplotlib.cm import ScalarMappable

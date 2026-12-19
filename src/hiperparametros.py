@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable, Mapping, Sequence
 from copy import deepcopy
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Literal, TypedDict
+from typing import TYPE_CHECKING, Literal, NotRequired, TypedDict
 
 import pandas as pd
 
@@ -36,12 +36,14 @@ class ParametrosNormalizacion(TypedDict):
 
 
 class ParametrosCorrelacion(TypedDict):
+    omitir: NotRequired[Sequence[Variable]]
     umbral: float
     min_observaciones: int
     tipo_tratamiento: TipoTratamientoReduccion
 
 
 class ParametrosInformacion(TypedDict):
+    omitir: NotRequired[Sequence[Variable]]
     n_neighbors: int
     semilla: int | None
     normalizar: bool
