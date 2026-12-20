@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Hashable, Mapping
 from copy import deepcopy
 from logging import getLogger
 from typing import TYPE_CHECKING, Literal
@@ -13,7 +13,7 @@ from numpy.typing import NDArray
 from prince import PCA as PCAPrince
 
 from ._constantes import NIVELES_CATEGORIA, NIVELES_VARIABLE, TOLERANCIA_NUMERICA
-from ._preprocesamiento import obtener_matriz, tratar_faltantes
+from ._preprocesamiento import obtener_matriz, preparar_matriz, tratar_faltantes
 from ._tipos import TipoTratamientoFaltantes, Variable
 from .hiperparametros import ParametrosContribuciones, ParametrosPCA
 
@@ -25,7 +25,7 @@ logger = getLogger(__name__)
 
 class PCA:
     """
-    Análisis de Componentes Principales sobre los indicadores conservados.
+    Análisis de Componentes Principales sobre indicadores o puntajes de categoría.
 
     Parameters
     ----------
@@ -56,6 +56,7 @@ class PCA:
     # Las estadísticas se derivan de Prince
     _posiciones_espectro: list[int]
     _signos_componentes: pd.Series
+    _niveles_modelo: list[Hashable | None]
 
     def __init__(self, padre: ICC) -> None:
         """Inicializar el análisis de componentes principales del estudio."""
@@ -67,8 +68,10 @@ class PCA:
         self.componentes = None
         self.unidades_excluidas = ()
         self.modelo = None
+
         self._posiciones_espectro = []
         self._signos_componentes = pd.Series(dtype=float)
+        self._niveles_modelo = list(NIVELES_VARIABLE)
 
     def _formatear_espectro(
         self, valores: NDArray[np.float64], nombre: str
@@ -141,12 +144,12 @@ class PCA:
         return resultado
 
     def _variables_modelo(self) -> pd.MultiIndex:
-        """Recuperar los identificadores del ajuste."""
+        """Recuperar los identificadores de indicadores o categorías del ajuste."""
         if self.modelo is None:
             raise RuntimeError("Primero construya el PCA.")
 
         return pd.MultiIndex.from_tuples(
-            self.modelo.feature_names_in_, names=NIVELES_VARIABLE
+            self.modelo.feature_names_in_, names=self._niveles_modelo
         )
 
     def _formatear_variables(self, valores: pd.DataFrame) -> pd.DataFrame:
@@ -296,6 +299,58 @@ class PCA:
 
         return componentes
 
+    def construir_pca_por_categoria(self, *, varianza_minima: float = 0.9) -> PCA:
+        """
+        Ajustar un PCA independiente sobre los puntajes por categoría del índice.
+
+        Parameters
+        ----------
+        varianza_minima : float, default=0.9
+            Proporción de varianza acumulada requerida para retener componentes.
+
+        Returns
+        -------
+        PCA
+            Ajuste con componentes, cargas, espectro y contribuciones consultables
+            mediante la misma API. Sus identificadores son (Subsistema, Categoría).
+
+        Notes
+        -----
+        Utiliza las comunas con índice global observado y exige sus puntajes de
+        categoría completos, sin imputación. Centra y estandariza con divisor n,
+        conserva la orientación de signos y el corte del ajuste de indicadores.
+        El resultado conserva sus propias estadísticas. El PCA de indicadores,
+        los índices y los registros del estudio permanecen intactos.
+        """
+        if not np.isfinite(varianza_minima) or not 0 <= varianza_minima <= 1:
+            raise ValueError("varianza_minima debe estar entre 0 y 1.")
+
+        categorias = self.padre.indices.por_categoria
+        indice = self.padre.indices.global_competitividad
+        if categorias is None or indice is None:
+            raise RuntimeError("Primero calcule el índice global y sus categorías.")
+
+        if (
+            not isinstance(categorias.columns, pd.MultiIndex)
+            or list(categorias.columns.names) != NIVELES_CATEGORIA
+        ):
+            raise ValueError(f"Se requieren columnas {tuple(NIVELES_CATEGORIA)}.")
+
+        datos = preparar_matriz(categorias.loc[indice.dropna().index])
+        datos = tratar_faltantes(datos, "exigir_completos")
+        constantes = datos.nunique().le(1)
+        if constantes.any():
+            raise ValueError(
+                f"Categorías sin variación en el ajuste: {list(datos.columns[constantes])}."
+            )
+
+        resultado = PCA(self.padre)
+        resultado._ajustar_modelo(datos, varianza_minima)
+        resultado.unidades_excluidas = tuple(
+            categorias.index.difference(datos.index, sort=False)
+        )
+        return resultado
+
     def _ajustar_modelo(
         self, matriz_completa_datos: pd.DataFrame, varianza_minima: float
     ) -> pd.DataFrame:
@@ -343,8 +398,10 @@ class PCA:
 
         # Guardamos el modelo PCA completo
         self.modelo = modelo
+        self._niveles_modelo = list(matriz_completa_datos.columns.names)
         self._posiciones_espectro = positivas.tolist()
         self._signos_componentes = pd.Series(signos, index=nombres[:cantidad_minima])
+
         self.componentes = self._proyectar(matriz_completa_datos)
         return self.componentes.copy()
 
@@ -417,6 +474,12 @@ class PCA:
         if nivel == "subsistema":
             resultado = resultado.groupby(level="Subsistema", sort=False).sum()
         elif nivel == "categoria":
+            if self._niveles_modelo == NIVELES_CATEGORIA:
+                if categorias is not None:
+                    raise ValueError("El ajuste ya identifica sus categorías.")
+
+                return resultado
+
             variables = [Variable.desde_tupla(clave) for clave in resultado.index]
             if categorias is None:
                 categorias = {
@@ -451,6 +514,53 @@ class PCA:
 
         return resultado
 
+    def obtener_contribuciones_relativas(
+        self,
+        nivel: Literal["subsistema", "categoria"] = "subsistema",
+        *,
+        categorias: Mapping[Variable, str] | None = None,
+    ) -> pd.DataFrame:
+        """
+        Comparar la contribución de cada grupo con su proporción de columnas.
+
+        Parameters
+        ----------
+        nivel : {'subsistema', 'categoria'}, default='subsistema'
+            Agrupación conceptual de las columnas utilizadas en el ajuste.
+        categorias : mapping, optional
+            Asignaciones alternativas para un PCA de indicadores, con las mismas
+            condiciones que en obtener_contribuciones. Por defecto utiliza sus
+            metadatos. Un PCA de categorías conserva las categorías del ajuste.
+
+        Returns
+        -------
+        pandas.DataFrame
+            Contribuciones divididas por el número de columnas de cada grupo
+            sobre el total ajustado. Son adimensionales, con referencia uno.
+
+        Notes
+        -----
+        Un valor mayor que uno indica una contribución superior a la proporcional
+        al tamaño del grupo. En un PCA de categorías, cada columna cuenta una
+        categoría. En un PCA de indicadores, cada columna cuenta un indicador.
+        La suma por componente, ponderada por las proporciones de columnas de
+        los grupos, es uno. Los resultados no se expresan como porcentajes.
+        """
+        if nivel not in ("subsistema", "categoria"):
+            raise ValueError("nivel debe ser 'subsistema' o 'categoria'.")
+
+        contribuciones = self.obtener_contribuciones(nivel=nivel, categorias=categorias)
+        columnas = self._variables_modelo()
+        metadatos = columnas.to_frame(index=False)
+        if nivel == "categoria" and categorias is not None:
+            metadatos["Categoría"] = [
+                categorias[Variable.desde_tupla(clave)] for clave in columnas
+            ]
+
+        niveles = ["Subsistema"] if nivel == "subsistema" else NIVELES_CATEGORIA
+        proporciones = metadatos.groupby(niveles, sort=False).size() / len(columnas)
+        return contribuciones.div(proporciones, axis=0)
+
     def transformar(self, matriz: pd.DataFrame) -> pd.DataFrame:
         """
         Aplicar el ajuste PCA existente a una matriz, sin reestimar sus parámetros.
@@ -468,7 +578,11 @@ class PCA:
         if self.modelo is None:
             raise RuntimeError("Primero construya el PCA.")
 
-        datos = obtener_matriz(self.padre, matriz)
+        datos = (
+            preparar_matriz(matriz, permitir_nan=True)
+            if self._niveles_modelo == NIVELES_CATEGORIA
+            else obtener_matriz(self.padre, matriz)
+        )
         variables = self._variables_modelo()
         if set(datos.columns) != set(variables):
             raise ValueError("Las variables de evaluación no coinciden con el ajuste.")
