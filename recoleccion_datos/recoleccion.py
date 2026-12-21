@@ -282,7 +282,9 @@ def recolectar_datos(año: int) -> Path:
     Parameters
     ----------
     año : int
-        Año del estudio. Se incluyen años exactos y rangos que lo contienen.
+        Año del estudio. Se incluyen los períodos que coinciden con ese año
+        o lo contienen. Si un indicador carece de observaciones de esos
+        períodos, se admite el año adyacente declarado en excepciones_temporales.
 
     Returns
     -------
@@ -293,8 +295,11 @@ def recolectar_datos(año: int) -> Path:
     Notes
     -----
     Las descargas y tablas de trabajo se guardan en recoleccion_{año}_temp.
-    Se eliminan al finalizar. Los períodos originales y el año de aplicación
-    de cada registro se conservan en la matriz final.
+    Se eliminan al finalizar. Ambas matrices conservan el período original.
+    matriz_completa.csv también incluye el año de cada observación, que en
+    SENAPRED corresponde al año de aplicación de la encuesta en la comuna.
+    Al publicar, se guardan en clasificacion_variables.json los nombres y
+    descripciones que se hayan completado a partir de las fuentes.
     """
     if isinstance(año, bool) or not isinstance(año, int) or not 1 <= año <= 9999:
         raise ValueError("Indique un año entero entre 1 y 9999.")

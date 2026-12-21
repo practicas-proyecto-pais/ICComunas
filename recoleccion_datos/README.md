@@ -44,7 +44,9 @@ La cobertura puede ser incompleta. Las ausencias se conservan como `NaN` en CSV 
 
 ## Cómo modificar las decisiones del ICC
 
-Las decisiones del ICC se encuentran en [datos_icc/clasificacion_variables.json](datos_icc/clasificacion_variables.json). Si se desea modificar una decisión, debe hacerse en ese archivo en lugar de modificar los CSV o la configuración de salida, que se reemplazan al repetir la extracción.
+Las decisiones del ICC se encuentran en [datos_icc/clasificacion_variables.json](datos_icc/clasificacion_variables.json). Modifica las fichas en ese archivo. Al repetir la extracción se reemplazan los CSV y la configuración de salida del año solicitado.
+
+La recolección completa los campos `Nombre` y `Descripción` ausentes o con valor `null` en `variables` y `datos_comunales`. Conserva los textos existentes y guarda los nuevos en el registro al publicar la extracción. Si para un campo pendiente no hay un único texto de origen con el mismo `ID Clasificación`, se detiene la publicación y se conservan el registro y los resultados anteriores.
 
 1. Busca el `ID Clasificación` del indicador en `matriz_completa.csv` y localiza la misma clave en el apartado `variables` del JSON, por ejemplo `observatorio_publico:pct_profesionales`.
 2. Modifica su ficha, conservando la clave identificadora y los demás campos obligatorios.
@@ -71,12 +73,12 @@ Las combinaciones admitidas son:
 | Sostenibilidad ambiental | Recursos Naturales y Ecosistemas, Emisiones y Calidad Ambiental, Transición Energética |
 | Resiliencia territorial | Exposición a Riesgos, Infraestructura y Continuidad de Servicios, Capacidad de Respuesta |
 
-Las asignaciones pendientes pueden conservar `null`. El subsistema `Neutro` no tiene categorías. Un indicador sin clasificación apta permanece en la matriz completa, pero no pasa a la matriz ICC.
+En `variables`, las claves `Subsistema` y `Categoría` son obligatorias, pero admiten `null` si la asignación está pendiente. Si el subsistema es `null` o `Neutro`, la categoría debe ser `null`. El campo `Sentido` exige uno de los tres valores de la tabla y `En estudio 2016` exige un booleano. Los indicadores neutros o sin clasificación completa permanecen en la matriz completa y quedan fuera de la matriz ICC.
 
 ### Atributos comunales y otras decisiones
 
 El apartado `datos_comunales` del mismo JSON selecciona los atributos de `datos_comunas.json`. Cada ficha requiere `Nombre`, `Descripción`, `Subsistema` y `En estudio 2016`, sin categoría ni sentido. Marcar un indicador como neutro en `variables` no lo incorpora automáticamente a este apartado.
 
-Las excepciones de año se declaran en `excepciones_temporales`, indicando el indicador, el año del estudio, el año admitido, el motivo y sus insumos. Conserva el período real y utiliza años comparables al construir una tasa. La excepción CORFO de 2023 sirve como ejemplo.
+En `excepciones_temporales` se declara para cada indicador el año del estudio, el año adyacente admitido, el motivo y, cuando corresponda, los insumos. La excepción solo se aplica si el indicador carece de observaciones del período principal en todas las comunas. Por ejemplo, la tasa de CORFO para el estudio de 2024 utiliza los proyectos y las empresas de 2023.
 
 Los nombres y códigos territoriales se revisan en [catalogo_comunas_2024.csv](datos_icc/catalogo_comunas_2024.csv). Las equivalencias de nombres de las fuentes se registran en [equivalencias_comunas.csv](datos_icc/equivalencias_comunas.csv), únicamente cuando la correspondencia está verificada.

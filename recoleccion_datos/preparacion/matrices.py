@@ -138,8 +138,8 @@ def construir_matriz_icc(
     filas : list of dict
         Observaciones de la matriz completa, ya clasificadas y homologadas.
     clasificaciones : dict, optional
-        Registro por fuente:indicador. Nombre y Descripción son los textos
-        revisados que se exportan. Sin ficha se usan los textos de la fuente.
+        Registro por fuente:indicador. La descripción del registro tiene
+        prioridad sobre la de la fuente cuando contiene texto.
 
     Returns
     -------
@@ -152,9 +152,13 @@ def construir_matriz_icc(
     -----
     Se exige clasificación completa, sentido positivo o negativo y comuna
     homologada. Las estimaciones con estado no_fiable quedan fuera de esta
-    entrada y se conservan en la matriz completa. Variable utiliza Nombre del
-    registro. ID Clasificación
-    conserva la clave fuente:indicador. Se conservan NaN,
+    entrada y se conservan en la matriz completa. Para la columna Variable se
+    usa Nombre del registro. Si falta, se usa Nombre ICC de la observación
+    y, en su defecto, el nombre publicado por la fuente. Para distinguir
+    nombres repetidos en un subsistema se añade la unidad y, si hace falta,
+    la fuente.
+
+    ID Clasificación conserva la clave fuente:indicador. Se conservan NaN,
     períodos, fuentes y grupos de revisión. Los duplicados por comuna e indicador
     y los indicadores con metadatos contradictorios quedan en la matriz completa.
     """
