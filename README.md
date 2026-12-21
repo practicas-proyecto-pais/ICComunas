@@ -69,10 +69,10 @@ decisiones = icc.hiperparametros.copiar()
 
 ## API principal
 
-Con el estudio calculado, `icc.dashboard_comuna("Iquique", graficar=True)` devuelve tres tablas de índices: `indice_global`, `indices_subsistemas` e `indices_categorias`. Incluye también un resumen, variables con sus valores originales y puntajes, atributos comunales y una figura opcional.
+Con el estudio calculado, `icc.dashboard_comuna(comuna, graficar=True)` devuelve tres tablas de índices: `indice_global`, `indices_subsistemas` e `indices_categorias`. Incluye también un resumen, variables con sus valores originales y puntajes, atributos comunales y una figura opcional.
 
 ```python
-dashboard = icc.dashboard_comuna("Iquique", graficar=True)
+dashboard = icc.dashboard_comuna(comuna, graficar=True)
 dashboard["indice_global"]
 dashboard["indices_subsistemas"]
 dashboard["indices_categorias"]
