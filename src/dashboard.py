@@ -145,7 +145,7 @@ def _graficar_categorias(categorias: pd.DataFrame, comuna: str) -> Figure:
             ax.text(1, fila - 0.12, "Sin dato", fontsize=8)
 
     ax.set_xlim(0, 100)
-    ax.set_xlabel("Puntaje orientado [0, 100]")
+    ax.set_xlabel("Puntaje [0, 100]")
     ax.set_ylabel("")
     ax.set_title(comuna)
     ax.invert_yaxis()

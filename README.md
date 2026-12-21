@@ -12,6 +12,10 @@ uv sync
 
 Ejecuta el código con el Python del entorno `.venv`. 
 
+Para recopilar datos públicos, ejecuta `uv run python recoleccion_datos 2024`. La [guía de recolección](recoleccion_datos/README.md) describe más sobre el funcionamiento de la recolección.
+
+El notebook `analisis_icc_2024.ipynb` requiere ejecutar antes `uv run python recoleccion_datos 2024` para generar sus entradas en `data/extracciones/2024/`.
+
 ## Calcular el ICC
 
 Desde la raíz del repositorio, en Python o en una celda de notebook:
@@ -22,12 +26,12 @@ from pathlib import Path
 from src import ICC
 
 # Directorio donde están los datos
-datos = Path("data/")
+datos = Path("data/datos_2016")
 
 # Instanciar una clase ICC para ejecutar el análisis
 icc = ICC(
-    datos_externos=datos / "datos_externos.csv",
-    datos_encuesta=datos / "datos_encuesta.csv",
+    datos_externos=datos / "externos_icc_original.csv",
+    datos_encuesta=datos / "encuesta_icc_original.csv",
     preguntas_indices=datos / "preguntas_indices.json",
     datos_comunas=datos / "datos_comunas.json",
 )
@@ -40,6 +44,8 @@ ranking = icc.indices.ranking
 indices_por_subsistema = icc.indices.por_subsistema
 indices_por_categoria = icc.indices.por_categoria
 ```
+
+Para un estudio sin encuesta basta con proporcionar `datos_externos` y `datos_comunas`. Al omitir `datos_encuesta` y `preguntas_indices`, la encuesta y sus metadatos se cargan vacíos. `ConfiguracionIndices` se importa desde `src` para definir las ponderaciones de los índices.
 
 En un estudio nuevo, `calcular()` incluye ambas fuentes, normaliza con los extremos observados, excluye variables constantes o sin observaciones y conserva las demás. Usa pesos uniformes dentro de cada categoría y fuente, entre categorías y entre subsistemas. `alpha=0.5` equilibra ambas fuentes cuando están presentes. Las ausencias se propagan y los datos inválidos se rechazan.
 
@@ -59,21 +65,32 @@ decisiones = icc.hiperparametros.copiar()
 
 ## API principal
 
+Con el estudio calculado, `icc.dashboard_comuna("Iquique", graficar=True)` devuelve tres tablas de índices: `indice_global`, `indices_subsistemas` e `indices_categorias`. Incluye también un resumen, variables con sus valores originales y puntajes, atributos comunales y una figura opcional.
+
+```python
+dashboard = icc.dashboard_comuna("Iquique", graficar=True)
+dashboard["indice_global"]
+dashboard["indices_subsistemas"]
+dashboard["indices_categorias"]
+dashboard["variables"]
+dashboard["datos_comunales"]
+```
+
 | Llamada | Uso |
 | --- | --- |
 | `icc.calcular(hiperparametros)` | Ejecutar el pipeline del ICC hasta el índice global, completando las etapas necesarias.
 | `icc.recalcular(hiperparametros)` | Repetir las etapas registradas, incluidos análisis parciales. |
+| `icc.graficar_mapa()` | Mostrar las comunas por su posición en el ICC en un mapa comunal de Chile, con las comunas sin índice en gris. |
 | `icc.matriz.construir_matriz_datos(...)` y `normalizar_matriz(...)` | Preparar las fuentes de datos y llevar sus indicadores a `[0, 100]`. |
 | `icc.reduccion.analisis_correlacion(...)` y `analisis_informacion(...)` | Revisar asociaciones antes de decidir exclusiones. |
 | `icc.reduccion.seleccion_variables(excluir=...)` | Aplicar las exclusiones elegidas. |
 | `icc.pca.construir_pca(...)` | Explorar componentes y obtener ponderaciones alternativas. |
 | `icc.clustering.clustering_jerarquico(n_grupos=...)` | Agrupar comunas por semejanza de sus características. |
 | `icc.clustering.obtener_numero_grupos(...)` | Comparar cortes por silhouette y obtener una sugerencia y sus puntuaciones. |
-| `icc.clustering.graficar_dendrograma()` | Representar la jerarquía ya calculada. |
+| `icc.clustering.graficar_dendrograma()` | Representar el árbol completo con una hoja por comuna y colores por grupo. |
+| `icc.clustering.graficar_mapa()` | Mostrar los grupos en un mapa comunal de Chile, con las comunas sin grupo en gris. |
 | `icc.indices.calcular(...)` | Calcular los índices por unidad territorial a nivel de categorías, subsistemas e índice global. |
 | `icc.robustez.sensibilidad(...)` y `bootstrapping(...)` | Comparar decisiones y evaluar la estabilidad de los índices. |
-
-El clustering jerárquico es opcional y no es necesario para calcular índices. Utiliza los indicadores seleccionados o normalizados y añade por defecto los atributos cuantitativos comunales, excluyendo etiquetas y códigos identificadores. Usa `usar_datos_comunas=False` para trabajar solo con los indicadores. 
 
 Los análisis de sensibilidad y bootstrap se ejecutan por separado de `calcular` y `recalcular`. Ambos análisis de robustez evalúan cambios en los índices sin reajustar clustering, mientras que `calcular` y `recalcular` repiten clustering cuando está configurado. Los resultados quedan disponibles en las etapas de `icc`.
 
