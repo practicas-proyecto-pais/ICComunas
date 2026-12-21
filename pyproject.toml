@@ -5,13 +5,13 @@ description = "Repositorio con la metodología del Índice de Competitividad de 
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "geopandas>=1.2.1",
     "ipykernel>=7.4.0",
     "matplotlib>=3.11.2",
     "numpy>=2.5.4",
     "openpyxl>=3.1.5",
     "pandas>=3.0.6",
     "prince>=0.21.0",
-    "pyreadr>=0.5.9",
     "scikit-learn>=1.9.1",
     "scipy>=1.18.1",
 ]
@@ -19,22 +19,28 @@ dependencies = [
 [dependency-groups]
 dev = [
     "mypy>=2.4.0",
+    "pandas-stubs>=3.1.2.261202",
+    "pyright>=1.1.414",
     "pytest>=9.1.1",
     "ruff>=0.17.1",
+    "scikit-learn-stubs>=0.0.3",
 ]
 
 [tool.ruff]
 include = [
-    "scripts/**/*.{py,pyi,pyw,ipynb}",
+    "recoleccion_datos/**/*.{py,pyi,pyw,ipynb}",
     "src/**/*.{py,pyi,pyw,ipynb}",
     "tests/**/*.{py,pyi,pyw,ipynb}",
+    "analisis_2016_icc.ipynb",
+    "analisis_2024_icc.ipynb",
+    "analisis_2024_sensibilidad.ipynb",
+    "analisis_2024_clustering.ipynb",
 ]
 extend-exclude = ["ref"]
 force-exclude = true
 
 [tool.mypy]
-files = ["."]
-exclude = ['^(?!(?:scripts|src|tests)(?:/|$))']
+files = ["src", "tests", "recoleccion_datos"]
 ignore_missing_imports = true
 disallow_untyped_defs = true
 
@@ -42,3 +48,7 @@ disallow_untyped_defs = true
 testpaths = ["tests"]
 norecursedirs = ["ref"]
 pythonpath = ["."]
+markers = [
+    "integracion: pruebas de integración",
+    "descargas_reales(opcional=True): pruebas de descarga de fuentes públicas que requieren --descargas-reales",
+]
