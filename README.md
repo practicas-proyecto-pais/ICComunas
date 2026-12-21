@@ -16,6 +16,12 @@ Para recopilar datos públicos, ejecuta `uv run python recoleccion_datos 2024`. 
 
 El notebook `analisis_icc_2024.ipynb` requiere ejecutar antes `uv run python recoleccion_datos 2024` para generar sus entradas en `data/extracciones/2024/`.
 
+## Pruebas
+
+Desde la raíz del repositorio, `uv run pytest` ejecuta las pruebas sin descargar datos.
+
+Para incluir las descargas reales de 2024, 2025 y 2026, usa `uv run pytest --descargas-reales`. Estas pruebas guardan los datos en directorios temporales y dependen de la disponibilidad de las fuentes públicas.
+
 ## Calcular el ICC
 
 Desde la raíz del repositorio, en Python o en una celda de notebook:
