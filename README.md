@@ -12,9 +12,7 @@ uv sync
 
 Ejecuta el código con el Python del entorno `.venv`. 
 
-Para recopilar datos públicos, ejecuta `uv run python recoleccion_datos 2024`. La [guía de recolección](recoleccion_datos/README.md) describe más sobre el funcionamiento de la recolección.
-
-El notebook `analisis_icc_2024.ipynb` requiere ejecutar antes `uv run python recoleccion_datos 2024` para generar sus entradas en `data/extracciones/2024/`.
+Si aún no se disponen de los datos para `analisis_2024_icc.ipynb`, ejecuta `uv run python recoleccion_datos 2024` para generarlos en `data/extracciones/2024/`. La [guía de recolección](recoleccion_datos/README.md) describe las fuentes y los archivos que se generan.
 
 ## Pruebas
 
@@ -102,7 +100,7 @@ Los análisis de sensibilidad y bootstrap se ejecutan por separado de `calcular`
 
 ## Datos
 
-`ICC` recibe las rutas de cuatro archivos.
+`ICC` requiere las rutas de `datos_externos` y `datos_comunas`. Las rutas de `datos_encuesta` y `preguntas_indices` son opcionales. Si incluyes respuestas de encuesta en la matriz, debes proporcionar también los metadatos de las preguntas.
 
 | Archivo | Contenido |
 | --- | --- |
@@ -119,4 +117,4 @@ Las ausencias se conservan como `NaN`. Revisa la cobertura antes de interpretar 
 
 ## Ejemplo paso a paso
 
-Para ver un ejemplo de uso del pipeline completo, ver el notebook del [análisis del ICC 2016](analisis_icc_2016.ipynb). El ejemplo recorre la carga, normalización, diagnóstico de redundancias, selección, PCA, clustering jerárquico, construcción de índices y robustez. Explica qué parámetros puedes cambiar, qué resultados revisar y cómo repetir el análisis con `calcular` o `recalcular`.
+El notebook del [análisis del ICC 2016](analisis_2016_icc.ipynb) muestra cómo cargar y normalizar los datos, diagnosticar redundancias, seleccionar indicadores, ajustar el PCA, calcular los índices y evaluar su robustez. El análisis de clustering jerárquico se desarrolla por separado en `analisis_2024_clustering.ipynb`.
