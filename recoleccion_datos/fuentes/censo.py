@@ -226,7 +226,7 @@ def _observaciones_viviendas(
             )
 
 
-def _definiciones_indicadores() -> tuple[tuple[str, str, str, str, int, str], ...]:
+def _definiciones_indicadores() -> tuple[tuple[str, str, str, str, int, str, str], ...]:
     """Definir nombre y componentes de cada indicador censal."""
     return (
         (
@@ -236,6 +236,10 @@ def _definiciones_indicadores() -> tuple[tuple[str, str, str, str, int, str], ..
             "escolaridad_validos",
             1,
             "años",
+            (
+                "Promedio de años de escolaridad de las personas ocupadas o desocupadas "
+                "de 15 años o más con escolaridad informada entre 0 y 24 años."
+            ),
         ),
         (
             "censo_profesionales_25_35",
@@ -244,6 +248,11 @@ def _definiciones_indicadores() -> tuple[tuple[str, str, str, str, int, str], ..
             "personas_15_mas",
             100,
             "porcentaje",
+            (
+                "Porcentaje de personas de 25 a 35 años con nivel educativo CINE 9, 10 u 11 "
+                "respecto de la población de 15 años o más. El valor queda ausente "
+                "si se suprimieron edades exactas en la comuna."
+            ),
         ),
         (
             "censo_ocupados_postgrado",
@@ -252,6 +261,10 @@ def _definiciones_indicadores() -> tuple[tuple[str, str, str, str, int, str], ..
             "ocupados_educacion_valida",
             100,
             "porcentaje",
+            (
+                "Porcentaje de personas ocupadas con maestría o doctorado entre las "
+                "personas ocupadas de 15 años o más con nivel educativo válido."
+            ),
         ),
         (
             "censo_migracion_interna",
@@ -260,6 +273,10 @@ def _definiciones_indicadores() -> tuple[tuple[str, str, str, str, int, str], ..
             "residencia_2019_valida",
             100,
             "porcentaje",
+            (
+                "Porcentaje de personas que vivían en otra comuna de Chile en abril "
+                "de 2019 entre quienes informaron su lugar de residencia en esa fecha."
+            ),
         ),
     )
 
@@ -280,6 +297,7 @@ def _observaciones(
             denominador,
             factor,
             unidad,
+            descripcion,
         ) in _definiciones_indicadores():
             # Conservamos el cruce 25–35 como faltante cuando hay edades anonimizadas
             suprimido = (
@@ -310,7 +328,7 @@ def _observaciones(
                 fuente="INE, elaboración sobre microdatos Censo 2024",
                 url=url,
                 estado=estado,
-                descripcion=f"Numerador: {numerador}. Denominador válido: {denominador}. Revisar conteos de cobertura.",
+                descripcion=descripcion,
             )
 
 

@@ -117,6 +117,8 @@ def test_desviacion_presupuestaria_conserva_sobrejecucion(
     fila.update(
         {
             "ID Clasificación": EJECUCION,
+            "Nombre base": "Gasto ejecutado",
+            "Descripción base": "Porcentaje de ejecución",
             "Valor": "NaN" if valor is None else str(valor),
             "Periodo": "2024",
         }
@@ -127,6 +129,7 @@ def test_desviacion_presupuestaria_conserva_sobrejecucion(
 
     assert nueva["ID Clasificación"] == DESVIACION
     assert nueva["Sentido"] == "negativo"
+    assert nueva["Nombre base"] == nueva["Descripción base"] == "NaN"
     assert nueva["Valor"] == ("NaN" if esperado is None else str(float(esperado)))
 
     assert fila == original

@@ -15,10 +15,11 @@ ARCHIVO_CLASIFICACION = (
     Path(__file__).resolve().parents[1] / "datos_icc/clasificacion_variables.json"
 )
 CAMPOS_CLASIFICACION = ("Subsistema", "Categoría", "Sentido")
+CAMPOS_BASE = ("Nombre base", "Descripción base")
 CAMPOS_DESCRIPTIVOS = ("Nombre", "Descripción")
+CAMPOS_INTERNOS = ("Grupo de revisión", "Comentarios de clasificación")
 CAMPOS_ANOTACIONES = (
-    "Grupo de revisión",
-    "Comentarios de clasificación",
+    *CAMPOS_INTERNOS,
     "Nombre ICC",
     "En estudio 2016",
 )
@@ -27,8 +28,7 @@ CAMPOS_COMUNALES = (
     "Nombre",
     "Descripción",
     "Subsistema",
-    "Grupo de revisión",
-    "Comentarios de clasificación",
+    *CAMPOS_INTERNOS,
     "En estudio 2016",
 )
 CATEGORIAS_POR_SUBSISTEMA = {
@@ -352,6 +352,14 @@ def cargar_clasificaciones(
     }
 
 
+def texto_base(valor: str | None) -> str | None:
+    """Conservar el texto de origen y convertir las marcas de ausencia en nulos."""
+    if valor is None or valor.strip().casefold() in ("", "nan", "none", "null"):
+        return None
+
+    return valor
+
+
 def completar_metadatos(
     registro: dict[str, object], filas: Iterable[Mapping[str, str]]
 ) -> dict[str, object]:
@@ -436,10 +444,20 @@ def enriquecer_registro(
         ausentes son None y los que tienen varios valores se conservan como
         listas ordenadas sin repeticiones.
         Incluye indicadores observados aún sin clasificación y variables
-        registradas que carecen de observaciones para el año.
+        registradas que carecen de observaciones para el año. Omite las
+        anotaciones internas y el historial de variables desactualizadas.
     """
     registro = completar_metadatos(registro, filas)
-    campos = ("Variable", "Descripción", "Unidad", "Periodo", "Fuente", "URL Fuente")
+    registro.pop("desactualizadas", None)
+    campos = (
+        "Variable",
+        "Descripción",
+        *CAMPOS_BASE,
+        "Unidad",
+        "Periodo",
+        "Fuente",
+        "URL Fuente",
+    )
     metadatos: dict[str, dict[str, set[str]]] = {}
     for fila in filas:
         identidad = fila["ID Clasificación"]
@@ -447,8 +465,10 @@ def enriquecer_registro(
             metadatos[identidad] = {campo: set() for campo in campos}
 
         for campo in campos:
-            valor = fila.get(campo, "NaN")
-            if valor.strip() and valor != "NaN":
+            valor = fila.get(campo)
+            if campo in CAMPOS_BASE:
+                valor = texto_base(valor)
+            if valor and valor.strip() and valor != "NaN":
                 metadatos[identidad][campo].add(valor)
 
     nombres_icc = {fila["ID Clasificación"]: fila["Variable"] for fila in filas_icc}
@@ -474,7 +494,7 @@ def enriquecer_registro(
         elif isinstance(nombre_manual, str) and nombre_manual.strip():
             ficha["Variable"] = nombre_manual
 
-        ficha.update(manual)
+        ficha.update({k: v for k, v in manual.items() if k not in CAMPOS_INTERNOS})
         if identidad in comunales:
             ficha.pop("Variable")
             datos_comunales[identidad] = ficha

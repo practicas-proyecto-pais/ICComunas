@@ -75,7 +75,9 @@ def _observaciones(
             yield Observacion(
                 territorio=registro["territorio"],
                 codigo=registro["codigo"],
-                variable=indicador["nombre"],
+                variable=indicador.get("nombre") or "NaN",
+                nombre_base=indicador.get("nombre"),
+                descripcion_base=indicador.get("descripcion"),
                 identificador=identificador,
                 valor=numero_publicado(registro["valor"]),
                 año=int(periodo[:4]),

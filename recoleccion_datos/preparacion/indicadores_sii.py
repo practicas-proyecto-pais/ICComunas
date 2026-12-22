@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 
-from ._derivados import calcular_cociente, valor_insumo
+from ._derivados import calcular_cociente, fila_derivada, valor_insumo
 from .clasificacion import Clasificaciones, anotaciones_csv
 
 RENTA = "sii/empresas:sii_renta_neta_informada_en_uf"
@@ -120,7 +120,7 @@ def _fila_cociente(
         if fila.get("Estado") == "cero_por_cierre":
             notas += f" {fila['ID Clasificación']}: {fila['Notas']}"
 
-    nueva = dict((filas_n or filas_d)[0])
+    nueva = fila_derivada((filas_n or filas_d)[0])
     nueva.update(
         {
             "ID Indicador": identificador,
@@ -181,7 +181,7 @@ def _servicios_conocimiento(
         ):
             valor = 100 * (j + m) / total
 
-        nueva = dict(next(g[0] for g in grupos if g))
+        nueva = fila_derivada(next(g[0] for g in grupos if g))
         nueva.update(
             {
                 "ID Indicador": SERVICIOS_CONOCIMIENTO.split(":", 1)[1],

@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import defaultdict
 
 from ..infraestructura.observaciones import numero_publicado
+from ._derivados import fila_derivada
 from .clasificacion import Clasificaciones, anotaciones_csv
 
 
@@ -53,7 +54,7 @@ def tasas_corfo(
             if proyectos is not None and total is not None and total > 0
             else None
         )
-        nueva = dict(fila)
+        nueva = fila_derivada(fila)
         nueva.update(
             {
                 "ID Indicador": identificador,

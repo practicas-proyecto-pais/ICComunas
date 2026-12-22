@@ -55,12 +55,41 @@ def observaciones() -> list[dict[str, str]]:
                     "URL Institución": f"https://example.org/{fuente}",
                     "Notas": f"Informe de {nombre} en {año}",
                     "Límite inferior": positivo,
-                    "Grupo de revisión": "Puntajes relacionados",
                 }
             )
             filas.append(fila)
 
     return filas
+
+
+def test_matrices_separan_la_revision_de_los_datos_exportados(
+    observaciones: list[dict[str, str]], tmp_path: Path
+) -> None:
+    """Excluir las anotaciones internas sin descartar observaciones ni cambiar las entradas."""
+    internas = {
+        "Comentarios de clasificación": "Decisión de prueba",
+        "Grupo de revisión": "Grupo de prueba",
+    }
+    observaciones[0].update(internas)
+    observaciones[2].update(dict.fromkeys(internas, "Otro criterio"))
+    originales = [fila.copy() for fila in observaciones]
+
+    filas, _ = construir_matriz_icc(observaciones)
+    assert len(filas) == len(observaciones)
+    assert all(internas.keys().isdisjoint(fila) for fila in filas)
+    guardar_matrices(tmp_path, observaciones, filas)
+
+    for nombre in ("matriz_completa.csv", "matriz_icc.csv"):
+        archivo = tmp_path / nombre
+        with archivo.open(encoding="utf-8", newline="") as entrada:
+            lector = csv.DictReader(entrada)
+            assert internas.keys().isdisjoint(lector.fieldnames or [])
+            assert len(list(lector)) == len(observaciones)
+
+        contenido = archivo.read_text(encoding="utf-8")
+        assert all(texto not in contenido for texto in internas.values())
+
+    assert observaciones == originales
 
 
 def test_matriz_icc_se_carga_y_calcula_sin_transformaciones(
@@ -69,6 +98,9 @@ def test_matriz_icc_se_carga_y_calcula_sin_transformaciones(
     directorio_datos_2016: Path,
 ) -> None:
     """Calcular valores conocidos conservando NaN y la fuente original de cada indicador."""
+    observaciones[0]["Nombre base"] = "Puntaje A"
+    observaciones[0]["Descripción base"] = "Texto uno"
+    observaciones[2]["Descripción base"] = "Texto dos"
     original = [fila.copy() for fila in observaciones]
 
     filas, resumen = construir_matriz_icc(observaciones)
@@ -101,8 +133,11 @@ def test_matriz_icc_se_carga_y_calcula_sin_transformaciones(
     assert pd.isna(resultado["Pica"])
 
     assert set(icc.matriz.atributos["fuente_original"]) == {"fuente_a", "fuente_b"}
+    assert icc.matriz.atributos["nombre base"].dropna().tolist() == ["Puntaje A"]
+    assert icc.matriz.atributos["descripción base"].isna().all()
     assert set(icc.matriz.atributos["periodo"]) == {"2024-2025"}
-    assert set(icc.matriz.atributos["grupo de revisión"]) == {"Puntajes relacionados"}
+    assert "grupo de revisión" not in icc.matriz.atributos
+    assert "comentarios de clasificación" not in icc.matriz.atributos
 
     assert set(icc.matriz.atributos.index.get_level_values("Variable")) == {
         "Puntaje publicado (fuente_a)",
@@ -298,9 +333,19 @@ def test_matriz_exporta_textos_del_registro_y_conserva_el_nombre_de_origen(
         fila["Descripción"] = "Definición de origen"
         fila["Nombre ICC"] = "Alias anterior"
 
+    observaciones[0]["Nombre base"] = "Título del catálogo"
+    observaciones[0]["Descripción base"] = "Definición literal"
     original = [dict(fila) for fila in observaciones]
 
     filas, _ = construir_matriz_icc(observaciones, clasificaciones=clasificaciones)
+
+    assert len(filas) == len(observaciones)
+    for fila in filas:
+        if fila["ID Clasificación"] == "fuente_a:puntaje":
+            assert fila["Nombre base"] == "Título del catálogo"
+            assert fila["Descripción base"] == "Definición literal"
+        else:
+            assert fila["Nombre base"] == fila["Descripción base"] == "NaN"
 
     for fila in filas:
         ficha = clasificaciones[fila["ID Clasificación"]]

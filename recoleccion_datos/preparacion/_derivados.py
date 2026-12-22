@@ -4,8 +4,14 @@ from collections.abc import Collection
 from math import isfinite
 
 from ..infraestructura.observaciones import numero_publicado
+from .clasificacion import CAMPOS_BASE
 
 ESTADOS_SIN_VALOR = ("reservado", "reservado_o_sin_dato", "sin_dato")
+
+
+def fila_derivada(insumo: dict[str, str]) -> dict[str, str]:
+    """Copiar el contexto de un insumo sin atribuir sus textos al nuevo indicador."""
+    return {**insumo, **dict.fromkeys(CAMPOS_BASE, "NaN")}
 
 
 def valor_insumo(

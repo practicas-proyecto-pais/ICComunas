@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from ..infraestructura.observaciones import COLUMNAS
-from .clasificacion import Clasificaciones
+from .clasificacion import CAMPOS_BASE, CAMPOS_INTERNOS, Clasificaciones, texto_base
 from .territorios import COLUMNAS_TERRITORIALES
 
 TERRITORIO = (
@@ -18,7 +18,7 @@ TERRITORIO = (
 )
 COLUMNAS_COMPLETA = (
     *TERRITORIO,
-    *(campo for campo in COLUMNAS if campo not in TERRITORIO),
+    *(campo for campo in COLUMNAS if campo not in (*TERRITORIO, *CAMPOS_INTERNOS)),
     "ID Clasificación",
     "Conjunto de datos",
 )
@@ -32,12 +32,12 @@ COLUMNAS_ICC = (
     "Descripción",
     "ID Clasificación",
     "Nombre publicado",
+    *CAMPOS_BASE,
     "Unidad",
     "Periodo",
     "Fuente",
     "URL Fuente",
     "URL Institución",
-    "Grupo de revisión",
 )
 
 
@@ -96,11 +96,12 @@ def _motivos_exclusion(fila: dict[str, str]) -> tuple[str, ...]:
 def _adaptar_fila_icc(
     fila: dict[str, str], clasificaciones: Clasificaciones
 ) -> dict[str, str]:
-    """Exportar los textos revisados y conservar por separado el nombre publicado."""
+    """Separar los textos revisados, el rótulo del recolector y los textos de origen."""
     adaptada = {
         campo: fila[campo]
         for campo in COLUMNAS_ICC
-        if campo not in ("Unidad Territorial", "Variable", "Nombre publicado")
+        if campo
+        not in ("Unidad Territorial", "Variable", "Nombre publicado", *CAMPOS_BASE)
     }
     ficha = clasificaciones.get(fila["ID Clasificación"], {})
     nombre = ficha.get("Nombre")
@@ -120,6 +121,7 @@ def _adaptar_fila_icc(
             "Unidad Territorial": fila["Comuna homologada"],
             "Variable": nombre,
             "Nombre publicado": fila["Variable"],
+            **{campo: texto_base(fila.get(campo)) or "NaN" for campo in CAMPOS_BASE},
         }
     )
     return adaptada
@@ -154,12 +156,12 @@ def construir_matriz_icc(
     homologada. Las estimaciones con estado no_fiable quedan fuera de esta
     entrada y se conservan en la matriz completa. Para la columna Variable se
     usa Nombre del registro. Si falta, se usa Nombre ICC de la observación
-    y, en su defecto, el nombre publicado por la fuente. Para distinguir
+    y, en su defecto, el rótulo del recolector. Para distinguir
     nombres repetidos en un subsistema se añade la unidad y, si hace falta,
     la fuente.
 
     ID Clasificación conserva la clave fuente:indicador. Se conservan NaN,
-    períodos, fuentes y grupos de revisión. Los duplicados por comuna e indicador
+    períodos y fuentes. Los duplicados por comuna e indicador
     y los indicadores con metadatos contradictorios quedan en la matriz completa.
     """
     indicadores: dict[str, list[dict[str, str]]] = defaultdict(list)
@@ -187,6 +189,14 @@ def construir_matriz_icc(
             else:
                 unicas.append(fila)
 
+        # La API requiere una ficha por indicador. La matriz completa conserva
+        # los originales si hay variantes o faltan textos en algunas comunas
+        for campo in CAMPOS_BASE:
+            textos = {fila[campo] for fila in unicas if fila[campo] != "NaN"}
+            texto = next(iter(textos)) if len(textos) == 1 else "NaN"
+            for fila in unicas:
+                fila[campo] = texto
+
         metadatos = {tuple(fila[campo] for campo in atributos) for fila in unicas}
         if len(metadatos) > 1:
             exclusiones[identidad, ("metadatos_inconsistentes",)] += len(unicas)
@@ -201,7 +211,7 @@ def construir_matriz_icc(
         "comunas": len({fila["Unidad Territorial"] for fila in resultado}),
         "criterio": (
             "Clasificación completa, sentido positivo o negativo y comuna homologada. "
-            "Sin agregación, imputación ni selección por grupo de revisión. "
+            "Sin agregación ni imputación. "
             "Se excluyen duplicados por comuna e indicador y metadatos inconsistentes."
             " Las estimaciones con estado no_fiable se conservan solo en la matriz completa."
         ),
@@ -240,4 +250,7 @@ def guardar_matrices(
         with (directorio / nombre).open("w", encoding="utf-8", newline="") as archivo:
             escritor = csv.DictWriter(archivo, columnas)
             escritor.writeheader()
-            escritor.writerows(filas)
+            escritor.writerows(
+                {k: v for k, v in fila.items() if k not in CAMPOS_INTERNOS}
+                for fila in filas
+            )

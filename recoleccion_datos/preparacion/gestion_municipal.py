@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from ..infraestructura.observaciones import numero_publicado
+from ._derivados import fila_derivada
 from .clasificacion import Clasificaciones, anotaciones_csv
 
 EJECUCION = "sinim_observatorio:sinim_base_iadm_125"
@@ -22,7 +23,7 @@ def indicadores_gestion(
         if valor is not None and valor < 0:
             valor = None
 
-        nueva = dict(fila)
+        nueva = fila_derivada(fila)
         nueva.update(
             {
                 "ID Indicador": DESVIACION.split(":", 1)[1],

@@ -57,7 +57,9 @@ def _observaciones(
             yield Observacion(
                 territorio=fila["comuna"],
                 codigo=fila["cut_comuna"],
-                variable=variable["nombre"],
+                variable=variable.get("nombre") or "NaN",
+                nombre_base=variable.get("nombre"),
+                descripcion_base=variable.get("descripcion"),
                 valor=valor,
                 año=int(fila["anio"]),
                 periodo=fila["anio"],
@@ -66,7 +68,7 @@ def _observaciones(
                 fuente="SINIM, SUBDERE, vía Observatorio Público",
                 url=url,
                 estado=estado,
-                descripcion=variable["descripcion"],
+                descripcion=variable.get("descripcion"),
             )
 
 

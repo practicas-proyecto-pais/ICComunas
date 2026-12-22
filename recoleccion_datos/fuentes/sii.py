@@ -90,6 +90,7 @@ def _empresas(archivo: Path, url: str, año_solicitado: int) -> Iterator[Observa
                         yield Observacion(
                             territorio=comuna,
                             variable=columna + sufijo,
+                            nombre_base=columna,
                             valor=valor,
                             año=año,
                             periodo=str(año),
@@ -284,6 +285,7 @@ def _observacion_rubro(
     url: str,
     estado: str,
     notas: str,
+    nombre_base: str | None = None,
 ) -> Observacion:
     """Conservar la identidad del rubro y documentar el origen del conteo empresarial."""
     definiciones = {
@@ -301,6 +303,7 @@ def _observacion_rubro(
     return Observacion(
         territorio=comuna,
         variable=f"Empresas de {rubro.lower()}",
+        nombre_base=nombre_base,
         valor=valor,
         año=año,
         periodo=str(año),
@@ -339,6 +342,7 @@ def _rubros_empresas(
                 url,
                 "reservado_o_sin_dato" if valor is None else "preliminar",
                 "Tabla PUB_COMURUBR.txt. Se conservan las omisiones y reservas tributarias.",
+                nombre_base=fila["Rubro económico"],
             )
             if normalizar_texto(rotulo) != normalizar_texto(
                 observacion.variable.removeprefix("Empresas de ")

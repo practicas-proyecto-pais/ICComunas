@@ -76,6 +76,7 @@ def convertir_resultados(datos: dict[str, Any], url: str) -> list[Observacion]:
                     territorio=fila["comuna"],
                     codigo=fila["cut_com"].zfill(5),
                     variable=nombre,
+                    nombre_base=campo if campo in fila else None,
                     identificador=f"senapred_{campo}",
                     valor=numero_publicado(fila.get(campo)),
                     año=año,

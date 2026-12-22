@@ -21,6 +21,17 @@ from recoleccion_datos.infraestructura.observaciones import (
     numero_publicado,
 )
 
+DESCRIPCIONES = {
+    "emisiones": (
+        "Masa anual emitida por fuentes puntuales de la comuna del "
+        "establecimiento, por contaminante y origen del dato."
+    ),
+    "residuos": (
+        "Masa anual de residuos municipales por comuna generadora, "
+        "tratamiento y origen del dato."
+    ),
+}
+
 
 def _recurso(
     configuracion: ConfiguracionFuente, url_api: str, conjunto: str, año: int
@@ -111,7 +122,8 @@ def convertir_retc(archivo: Path, url: str, año: int, tipo: str) -> list[Observ
 
     totales: dict[tuple[str, str, str, str], list[float | None]] = defaultdict(list)
     nombres: dict[str, str] = {}
-    etiquetas: dict[str, str] = {}
+    etiquetas: dict[str, str | None] = {}
+    rotulos: dict[tuple[str, str, str, str], set[str]] = defaultdict(set)
 
     for fila in _filas_excel(archivo, requeridas):
         if int(fila["año"]) != año:
@@ -128,13 +140,19 @@ def convertir_retc(archivo: Path, url: str, año: int, tipo: str) -> list[Observ
             else fila["tratamiento_n1_name"]
         )
         origen = str(fila["origen_data"] if tipo == "emisiones" else fila["tipo_dato"])
-        etiquetas[clase] = str(fila["contaminante"] if tipo == "emisiones" else clase)
+        rotulo = fila["contaminante" if tipo == "emisiones" else "tratamiento_n1_name"]
         # Conservamos el método de reporte como parte de la clave de agregación
-        totales[(codigo, clase, origen, str(año))].append(numero_publicado(fila[campo]))
+        clave = (codigo, clase, origen, str(año))
+        etiquetas[clase] = rotulo
+        if rotulo is not None and str(rotulo).strip():
+            rotulos[clave].add(str(rotulo))
+        totales[clave].append(numero_publicado(fila[campo]))
 
     observaciones: list[Observacion] = []
 
-    for (codigo, clase, origen, periodo), valores in sorted(totales.items()):
+    for clave, valores in sorted(totales.items()):
+        codigo, clase, origen, periodo = clave
+        textos = rotulos[clave]
         valor = (
             None
             if None in valores
@@ -146,6 +164,7 @@ def convertir_retc(archivo: Path, url: str, año: int, tipo: str) -> list[Observ
                 territorio=nombres[codigo],
                 codigo=codigo,
                 variable=f"{tipo.capitalize()}: {etiquetas[clase]} ({origen})",
+                nombre_base=next(iter(textos)) if len(textos) == 1 else None,
                 valor=valor,
                 año=año,
                 periodo=periodo,
@@ -154,7 +173,7 @@ def convertir_retc(archivo: Path, url: str, año: int, tipo: str) -> list[Observ
                 fuente="MMA, RETC",
                 url=url,
                 estado=f"agregado_fuente_{origen}",
-                descripcion=f"Suma de {campo}. Se conserva el origen y la clasificación. No se imputan faltantes.",
+                descripcion=DESCRIPCIONES[tipo],
             )
         )
 
@@ -200,7 +219,11 @@ def recolectar_retc(
                     "limitaciones": [
                         "Residuos: comuna del generador, sin usar la comuna del destinatario.",
                         "Los declarados y los diferentes estimados no se mezclan.",
-                        "Emisiones: la unidad no está declarada en la tabla, queda pendiente su homologación.",
+                        (
+                            "Según el portal del RETC (https://datosretc.mma.gob.cl/), "
+                            "las emisiones se expresan en toneladas anuales. "
+                            "La tabla de origen no explicita la unidad."
+                        ),
                         "Emisiones puntuales no representan todas las emisiones comunales ni concentraciones ambientales.",
                     ],
                 },

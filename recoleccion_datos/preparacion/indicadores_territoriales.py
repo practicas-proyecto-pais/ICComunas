@@ -6,7 +6,12 @@ import re
 from collections import defaultdict
 from typing import cast
 
-from ._derivados import ESTADOS_SIN_VALOR, calcular_cociente, valor_insumo
+from ._derivados import (
+    ESTADOS_SIN_VALOR,
+    calcular_cociente,
+    fila_derivada,
+    valor_insumo,
+)
 from .clasificacion import Clasificaciones, anotaciones_csv
 
 CONJUNTO = "observatorio_publico/derivados"
@@ -98,6 +103,8 @@ def _fila_derivada(
     filas_d: list[dict[str, str]],
     clasificaciones: Clasificaciones,
     clave: str,
+    numerador: str,
+    denominador: str,
     unidad: str,
     factor: float,
     valor_n: float | None,
@@ -107,7 +114,7 @@ def _fila_derivada(
     periodo_d: str,
 ) -> dict[str, str]:
     """Construir la observación con el período del fenómeno y la procedencia del cociente."""
-    nueva = dict((filas_n or filas_d)[0])
+    nueva = fila_derivada((filas_n or filas_d)[0])
     valor = calcular_cociente(valor_n, valor_d, factor)
     if (
         valor is not None
@@ -139,7 +146,11 @@ def _fila_derivada(
             "En estudio 2016": "false",
             "Límite inferior": "NaN",
             "Límite superior": "NaN",
-            "Notas": f"Numerador: {valor_n}, período {periodo}. Denominador: {valor_d}, período {periodo_d}. Factor: {factor}. Fórmula y claves: {ficha['Comentarios de clasificación']}",
+            "Notas": (
+                f"Numerador: {valor_n}, período {periodo}. "
+                f"Denominador: {valor_d}, período {periodo_d}. "
+                f"Fórmula: {factor:g} × {numerador} / {denominador}."
+            ),
         }
     )
     nueva.update(anotaciones_csv(clasificaciones, CONJUNTO, identificador))
@@ -187,6 +198,8 @@ def _cociente(
                 filas_d,
                 clasificaciones,
                 clave,
+                numerador,
+                denominador,
                 unidad,
                 factor,
                 _valor_unico(filas_n, unidad_n),

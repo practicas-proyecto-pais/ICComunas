@@ -102,6 +102,8 @@ def test_cocientes_y_periodos_conservan_los_insumos(
     """Comprobar las unidades, fórmulas, registros y períodos de los tres derivados."""
     anteriores = deepcopy(insumos)
     clasificaciones = cargar_clasificaciones()
+    clasificaciones[SUPERFICIE].pop("Comentarios de clasificación", None)
+    clasificaciones[TASA_INCENDIOS]["Comentarios de clasificación"] = "Decisión interna"
 
     resultado = indicadores_territoriales(insumos, clasificaciones)
     comunales = {
@@ -122,7 +124,10 @@ def test_cocientes_y_periodos_conservan_los_insumos(
 
     assert comunales[TASA_INCENDIOS]["Periodo"] == "2023-2024"
     assert comunales[TASA_INCENDIOS]["Año"] == "2023"
-    assert "período 2024" in comunales[TASA_INCENDIOS]["Notas"]
+    notas = comunales[TASA_INCENDIOS]["Notas"]
+    assert "período 2024" in notas
+    assert INCENDIOS in notas and SUPERFICIE in notas
+    assert "Decisión interna" not in notas
 
 
 @pytest.mark.parametrize(

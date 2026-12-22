@@ -104,7 +104,8 @@ def test_salida_enriquecida_separa_perfil_e_indicadores(
     assert ficha["Descripción"] == "Personas censadas en la comuna."
 
     assert ficha["Fuente"] == "INE"
-    assert ficha["Grupo de revisión"] == "Población censada y estimada"
+    assert "Grupo de revisión" not in ficha
+    assert "Comentarios de clasificación" not in ficha
 
     assert ficha["En estudio 2016"] is False
     assert (
@@ -160,6 +161,10 @@ def test_esquema_del_registro_vigente() -> None:
             assert ficha["Nombre"].strip() and ficha["Descripción"].strip()
             assert isinstance(ficha["En estudio 2016"], bool)
             assert "Unidad" not in ficha
+            for campo in ("Nombre", "Descripción"):
+                texto = ficha[campo].casefold()
+                assert "comentarios de clasificación" not in texto
+                assert "grupo de revisión" not in texto
             if clave.startswith("retc/emisiones:"):
                 assert "toneladas" in ficha["Comentarios de clasificación"]
 

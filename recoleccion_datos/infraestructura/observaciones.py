@@ -16,9 +16,11 @@ from recoleccion_datos.infraestructura._archivos import guardar_json
 from recoleccion_datos.preparacion.clasificacion import (
     ARCHIVO_CLASIFICACION,
     CAMPOS_ANOTACIONES,
+    CAMPOS_BASE,
     Clasificaciones,
     anotaciones_csv,
     cargar_clasificaciones,
+    texto_base,
 )
 
 COLUMNAS_DATOS = (
@@ -29,6 +31,7 @@ COLUMNAS_DATOS = (
     "Sentido",
     "Categoría",
     "Descripción",
+    *CAMPOS_BASE,
     "Año",
     "Periodo",
     "ID Indicador",
@@ -123,6 +126,9 @@ class Observacion:
         Calidad o estado de la observación según la fuente.
     descripcion, categoria, sentido, tema : str, optional
         Metadatos, sin completar decisiones no establecidas.
+    nombre_base, descripcion_base : str or None, optional
+        Textos leídos directamente de la fuente, sin completar con títulos
+        ni explicaciones redactados por el recolector.
     subsistema : str or None, optional
         Asignación opcional. Los recolectores la obtienen del registro manual
         al guardar sus CSV, junto a las demás decisiones ICC.
@@ -149,6 +155,8 @@ class Observacion:
     nivel: str = "comuna"
     estado: str = "observado"
     descripcion: str | None = None
+    nombre_base: str | None = None
+    descripcion_base: str | None = None
     categoria: str | None = None
     sentido: str | None = None
     tema: str | None = None
@@ -239,6 +247,8 @@ def _fila(observacion: Observacion) -> dict[str, str | int | float]:
         observacion.sentido,
         observacion.categoria,
         observacion.descripcion,
+        texto_base(observacion.nombre_base),
+        texto_base(observacion.descripcion_base),
         observacion.año,
         observacion.periodo,
         observacion.identificador,

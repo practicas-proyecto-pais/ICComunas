@@ -113,20 +113,27 @@ def test_periodos_inclusivos(periodo: str, esperado: bool) -> None:
     assert incluye_año(periodo, 2024) == esperado
 
 
-def _descargar(configuracion: ConfiguracionFuente, valor: float = 5) -> Path:
+def _descargar(
+    configuracion: ConfiguracionFuente,
+    valor: float = 5,
+    nombre: str = "Población censada",
+    descripcion: str | None = "Población comunal publicada por el INE.",
+) -> Path:
     """Producir una fuente local con años, temporadas y un mes para probar la entrada pública."""
     return guardar_observaciones(
         [
             Observacion(
                 territorio="IQUIQUE",
                 codigo="01101",
-                variable="Población",
+                variable=nombre,
+                nombre_base=nombre,
+                descripcion_base=descripcion,
                 valor=valor,
                 año=2024,
                 periodo=periodo,
                 identificador="poblacion",
                 unidad="personas",
-                descripcion="Población comunal publicada por el INE.",
+                descripcion=descripcion,
                 fuente="INE",
                 url="https://example.org/datos",
                 url_institucion="https://example.org",
@@ -149,6 +156,17 @@ def test_recoleccion_reemplaza_resultados_conserva_procedencia_y_continua_fallos
             {
                 "version": 1,
                 "variables": {},
+                "desactualizadas": {
+                    "historica": {
+                        "Variables 2016": ["Indicador histórico"],
+                        "Estado": "descartada",
+                        "Motivo": "Sin datos comparables.",
+                        "Reemplazada": False,
+                        "Reemplazos": [],
+                        "Alternativas recopiladas": [],
+                        "Referencias": [],
+                    }
+                },
                 "datos_comunales": {
                     "observatorio_publico:poblacion": {
                         "Nombre": "Población",
@@ -220,14 +238,28 @@ def test_recoleccion_reemplaza_resultados_conserva_procedencia_y_continua_fallos
     assert ficha["Nombre"] == "Población"
     assert ficha["Descripción"] == "Población comunal publicada por el INE."
 
+    assert ficha["Nombre base"] == "Población censada"
+    assert ficha["Descripción base"] == ficha["Descripción"]
+    registro_inicial = registro.read_bytes()
+    manual = json.loads(registro_inicial)["datos_comunales"][
+        "observatorio_publico:poblacion"
+    ]
+    assert "Nombre base" not in manual and "Descripción base" not in manual
+    assert manual["Nombre"] == "Población"
+    assert manual["Descripción"] == ficha["Descripción"]
+
     assert ficha["Unidad"] == "personas"
     assert ficha["Periodo"] == ["2023-2024", "2024"]
     assert ficha["Fuente"] == "INE"
     assert ficha["URL Fuente"] == "https://example.org/datos"
 
     assert ficha["Subsistema"] == "Sociedad"
-    assert ficha["Grupo de revisión"] == "Población censada y estimada"
-    assert ficha["Comentarios de clasificación"] == "Usar como contexto comunal."
+    assert manual["Grupo de revisión"] == "Población censada y estimada"
+    assert manual["Comentarios de clasificación"] == "Usar como contexto comunal."
+    assert "historica" in json.loads(registro_inicial)["desactualizadas"]
+    assert "desactualizadas" not in configuracion["clasificacion"]
+    assert "Grupo de revisión" not in ficha
+    assert "Comentarios de clasificación" not in ficha
     assert ficha["En estudio 2016"] is False
     assert "Categoría" not in ficha and "Sentido" not in ficha
 
@@ -260,11 +292,32 @@ def test_recoleccion_reemplaza_resultados_conserva_procedencia_y_continua_fallos
         modulo,
         "recolectores",
         lambda año: {
-            "observatorio_publico": partial(_descargar, valor=7),
+            "observatorio_publico": partial(
+                _descargar, valor=7, nombre="Habitantes", descripcion=None
+            ),
         },
     )
 
     modulo.recolectar_datos(2024)
+
+    assert registro.read_bytes() == registro_inicial
+    segunda = json.loads(matriz.with_name("configuracion.json").read_bytes())
+    actual = segunda["clasificacion"]["datos_comunales"][
+        "observatorio_publico:poblacion"
+    ]
+    fuentes = json.loads(
+        matriz.with_name("datos_comunas.procedencia.json").read_bytes()
+    )
+    for salida in (actual, *fuentes["comunas"]["Iquique"]["Población"]):
+        assert salida["Nombre"] == manual["Nombre"]
+        assert salida["Descripción"] == manual["Descripción"]
+        assert salida["Nombre base"] == "Habitantes"
+        assert salida["Descripción base"] is None
+
+    with matriz.open(encoding="utf-8", newline="") as archivo:
+        assert {
+            (f["Nombre base"], f["Descripción base"]) for f in csv.DictReader(archivo)
+        } == {("Habitantes", "NaN")}
 
     assert (
         json.loads(matriz.with_name("datos_comunas.json").read_text(encoding="utf-8"))[
@@ -300,6 +353,8 @@ def test_senapred_conserva_ronda_y_año_individual() -> None:
     assert len(filas) == 5
     assert all(f.periodo == "2024-2025" and f.año == 2025 for f in filas)
     assert filas[0].valor == 0.25
+    assert filas[0].nombre_base == "c2_icfsr"
+    assert filas[0].descripcion_base is None
 
 
 def test_configuracion_enriquece_por_clave_exacta_sin_alterar_decisiones() -> None:
@@ -316,6 +371,7 @@ def test_configuracion_enriquece_por_clave_exacta_sin_alterar_decisiones() -> No
                 "Sentido": "positivo",
                 "Nombre ICC": "Nombre elegido",
                 "Grupo de revisión": "Puntajes relacionados",
+                "Comentarios de clasificación": "Decisión de clasificación",
             },
             "fuente_b:puntaje": {
                 "Nombre": "Puntaje publicado",
@@ -349,6 +405,10 @@ def test_configuracion_enriquece_por_clave_exacta_sin_alterar_decisiones() -> No
         for fuente in ("fuente_a", "fuente_b", "fuente_nueva")
     ]
 
+    filas[0]["Nombre base"] = "Original A"
+    filas[1]["Nombre base"] = "Original B"
+    filas.append({**filas[1], "Nombre base": "Original C"})
+
     salida = enriquecer_registro(
         registro,
         filas,
@@ -359,12 +419,18 @@ def test_configuracion_enriquece_por_clave_exacta_sin_alterar_decisiones() -> No
     assert isinstance(variables, dict)
     assert variables["fuente_a:puntaje"]["Variable"] == "Nombre elegido (%)"
     assert variables["fuente_a:puntaje"]["Nombre ICC"] == "Nombre elegido"
-    assert variables["fuente_a:puntaje"]["Grupo de revisión"] == "Puntajes relacionados"
+    for ficha in variables.values():
+        assert "Grupo de revisión" not in ficha
+        assert "Comentarios de clasificación" not in ficha
 
     assert variables["fuente_b:puntaje"]["Descripción"] == "Descripción de fuente_b"
+    assert variables["fuente_a:puntaje"]["Nombre base"] == "Original A"
+    assert variables["fuente_b:puntaje"]["Nombre base"] == ["Original B", "Original C"]
     assert variables["fuente_b:puntaje"]["Sentido"] == "negativo"
     assert variables["fuente_b:puntaje"]["Unidad"] is None
 
+    assert variables["fuente_ausente:puntaje"]["Nombre base"] is None
+    assert variables["fuente_ausente:puntaje"]["Descripción base"] is None
     assert variables["fuente_ausente:puntaje"]["Variable"] is None
     assert variables["fuente_ausente:puntaje"]["Periodo"] is None
 

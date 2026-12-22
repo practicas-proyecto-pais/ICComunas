@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from collections.abc import Callable, Iterator
 from dataclasses import replace
 from pathlib import Path
@@ -139,7 +140,13 @@ def test_cruces_censo_conservan_universos_y_no_imputan_edad() -> None:
         )
     }
 
-    assert observaciones["censo_escolaridad_fuerza_trabajo"].valor == 15.0
+    escolaridad = observaciones["censo_escolaridad_fuerza_trabajo"]
+    assert escolaridad.valor == 15.0
+    assert all(
+        "revisar conteos" not in (o.descripcion or "").lower()
+        for o in observaciones.values()
+    )
+    assert escolaridad.nombre_base is None and escolaridad.descripcion_base is None
     assert observaciones["censo_ocupados_postgrado"].valor == 50.0
     assert observaciones["censo_migracion_interna"].valor == 25.0
     # Conservamos la supresión de edad aunque exista un tramo quinquenal disponible
@@ -242,6 +249,77 @@ def test_retc_separa_declarados_y_estimados_por_comuna_generadora(
     }
     assert {registro.territorio for registro in observaciones} == {"Iquique"}
     assert {registro.codigo for registro in observaciones} == {"01101"}
+    assert {registro.nombre_base for registro in observaciones} == {"Eliminación"}
+    assert all(registro.descripcion_base is None for registro in observaciones)
+
+
+def test_retc_separa_contaminante_y_textos_del_recolector(tmp_path: Path) -> None:
+    """Conservar el contaminante literal sin convertir la explicación de la suma en metadato oficial."""
+    libro = Workbook()
+    hoja = libro.active
+    assert hoja is not None
+    hoja.append(
+        [
+            "año",
+            "comuna",
+            "codigo_unico_territorial",
+            "emision_retc",
+            "contaminante_id",
+            "contaminante",
+            "origen_data",
+        ]
+    )
+    hoja.append([2024, "Iquique", 1101, 3, 339, "PM10, primary", "RUEA"])
+    hoja.append([2024, "Pica", 1405, 7, 339, None, "RUEA"])
+    archivo = tmp_path / "emisiones.xlsx"
+    libro.save(archivo)
+
+    fila, sin_rotulo = convertir_retc(archivo, "https://example.org", 2024, "emisiones")
+    assert sin_rotulo.nombre_base is None
+
+    assert fila.nombre_base == "PM10, primary"
+    assert fila.variable != fila.nombre_base
+    assert fila.descripcion and fila.descripcion_base is None
+
+
+def test_observatorio_recupera_textos_aunque_falte_la_medicion(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    configuracion_fuente: ConfiguracionFuente,
+) -> None:
+    """Separar los metadatos del catálogo y del recurso del valor numérico ausente."""
+    catalogo = {
+        "generado": "2024",
+        "indicadores": [
+            {"id": "pob", "alcance": "comuna", "nombre": "Población censada"}
+        ],
+    }
+    recurso = {
+        "generado": "2024",
+        "indicador": {"id": "pob", "descripcion": "Personas censadas."},
+        "valores": [
+            {
+                "periodo": "2024",
+                "nivel": "comuna",
+                "territorio": "Iquique",
+                "codigo": "01101",
+                "valor": None,
+            }
+        ],
+    }
+    archivo = tmp_path / "pob.json"
+    archivo.write_text(json.dumps(recurso), encoding="utf8")
+    monkeypatch.setattr(
+        observatorio_publico, "descargar_archivo", lambda *args: archivo
+    )
+
+    (fila,) = _observaciones_op(
+        catalogo, ("pob",), configuracion_fuente, "https://example.org", 2024
+    )
+
+    assert fila.valor is None
+    assert fila.nombre_base == "Población censada"
+    assert fila.descripcion_base == "Personas censadas."
 
 
 def test_observatorio_rechaza_indicadores_regionales_antes_de_descargar(

@@ -6,7 +6,7 @@ import logging
 from collections import defaultdict
 from typing import cast
 
-from .clasificacion import Clasificaciones
+from .clasificacion import CAMPOS_BASE, Clasificaciones, texto_base
 
 
 def construir_perfil(
@@ -38,7 +38,7 @@ def construir_perfil(
     }
     territorios: dict[str, str | None] = {}
     valores: dict[tuple[str, str], set[float]] = defaultdict(set)
-    fuentes: dict[str, dict[str, list[dict[str, str]]]] = defaultdict(
+    fuentes: dict[str, dict[str, list[dict[str, str | None]]]] = defaultdict(
         lambda: defaultdict(list)
     )
     for fila in filas:
@@ -60,6 +60,7 @@ def construir_perfil(
         fuentes[nombre][atributo].append(
             {
                 "Nombre": atributo,
+                **{campo: texto_base(fila.get(campo)) for campo in CAMPOS_BASE},
                 "Descripción": cast(
                     str,
                     datos_comunales[fila["ID Clasificación"]].get("Descripción")

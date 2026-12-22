@@ -92,6 +92,10 @@ def test_conversion_conserva_periodos_y_valida_binarios(
 
     assert llamadas == [(URL, "sinim.zip")]
 
+    assert set(zip(tabla["Nombre base"], tabla["Descripción base"], strict=True)) == {
+        ("Recepción definitiva", "Proporción de roles"),
+        ("Plan regulador", "Existencia del plan"),
+    }
     assert set(tabla["Periodo"]) == {"2023", "2024"}
     assert set(tabla["Código CUT"]) == {"01101"}
     assert tabla.loc[tabla["ID Indicador"].eq("sinim_base_maepr"), "Valor"].iloc[

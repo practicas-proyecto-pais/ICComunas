@@ -101,12 +101,16 @@ def test_conteo_publicado_o_reservado_se_conserva(tmp_path: Path) -> None:
         f.identificador: f for f in _rubros_empresas(archivo, "https://sii.cl", 2024)
     }
 
+    assert (
+        filas["sii_empresas_rubro_j"].nombre_base == "J - Información y comunicaciones"
+    )
     assert filas["sii_empresas_rubro_j"].valor == 0
     assert filas["sii_empresas_rubro_j"].estado == "preliminar"
 
     assert filas["sii_empresas_rubro_m"].valor is None
     assert filas["sii_empresas_rubro_m"].estado == "reservado_o_sin_dato"
 
+    assert filas["sii_empresas_alojamiento_comidas"].nombre_base is None
     assert filas["sii_empresas_alojamiento_comidas"].valor is None
     assert filas["sii_empresas_alojamiento_comidas"].estado == "sin_cierre"
 
