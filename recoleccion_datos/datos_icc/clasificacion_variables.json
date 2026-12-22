@@ -348,7 +348,7 @@
       "Categoría": "Infraestructura y Continuidad de Servicios",
       "Sentido": "negativo",
       "Grupo de revisión": null,
-      "Comentarios de clasificación": "Subsistema cambiado desde Sostenibilidad ambiental para unir la cadena ARClim de inseguridad hídrica urbana",
+      "Comentarios de clasificación": "Este componente forma parte de la cadena de inseguridad hídrica urbana de ARClim, que se clasifica en Resiliencia territorial.",
       "En estudio 2016": false
     },
     "observatorio_publico:arclim_agua_exposicion": {
@@ -358,7 +358,7 @@
       "Categoría": "Infraestructura y Continuidad de Servicios",
       "Sentido": "negativo",
       "Grupo de revisión": null,
-      "Comentarios de clasificación": "Subsistema cambiado desde Sostenibilidad ambiental para unir la cadena ARClim de inseguridad hídrica urbana",
+      "Comentarios de clasificación": "Este componente forma parte de la cadena de inseguridad hídrica urbana de ARClim, que se clasifica en Resiliencia territorial.",
       "En estudio 2016": false
     },
     "observatorio_publico:arclim_agua_riesgo": {
@@ -578,7 +578,7 @@
       "Categoría": "Bienes Públicos",
       "Sentido": "neutro",
       "Grupo de revisión": null,
-      "Comentarios de clasificación": "Categoría revisada: antes Calidad de Vida. La comparación del riesgo vial requiere una medida compatible de exposición al tránsito, ausente entre los insumos disponibles.",
+      "Comentarios de clasificación": "La comparación del riesgo vial requiere una medida compatible de exposición al tránsito, ausente entre los insumos disponibles.",
       "En estudio 2016": false
     },
     "observatorio_publico:conaset_lesionados": {
@@ -588,7 +588,7 @@
       "Categoría": "Bienes Públicos",
       "Sentido": "neutro",
       "Grupo de revisión": null,
-      "Comentarios de clasificación": "Categoría revisada: antes Calidad de Vida. La comparación del riesgo vial requiere una medida compatible de exposición al tránsito, ausente entre los insumos disponibles.",
+      "Comentarios de clasificación": "La comparación del riesgo vial requiere una medida compatible de exposición al tránsito, ausente entre los insumos disponibles.",
       "En estudio 2016": false
     },
     "observatorio_publico:conaset_siniestros": {
@@ -598,7 +598,7 @@
       "Categoría": "Bienes Públicos",
       "Sentido": "neutro",
       "Grupo de revisión": null,
-      "Comentarios de clasificación": "Categoría revisada: antes Calidad de Vida. La comparación del riesgo vial requiere una medida compatible de exposición al tránsito, ausente entre los insumos disponibles.",
+      "Comentarios de clasificación": "La comparación del riesgo vial requiere una medida compatible de exposición al tránsito, ausente entre los insumos disponibles.",
       "En estudio 2016": false
     },
     "observatorio_publico:deficit_habitacional": {
@@ -878,7 +878,6 @@
       "Categoría": "Entorno Urbano",
       "Sentido": "neutro",
       "Grupo de revisión": null,
-      "Comentarios de clasificación": "Categoría revisada: antes Calidad de Vida",
       "En estudio 2016": false
     },
     "observatorio_publico:minvu_deficit_por_100_hogares": {
@@ -898,7 +897,6 @@
       "Categoría": "Entorno Urbano",
       "Sentido": "neutro",
       "Grupo de revisión": null,
-      "Comentarios de clasificación": "Categoría revisada: antes Bienes Públicos",
       "En estudio 2016": false
     },
     "observatorio_publico:minvu_hacinamiento_no_ampliable": {
@@ -928,7 +926,7 @@
       "Categoría": "Calidad de Vida",
       "Sentido": "neutro",
       "Grupo de revisión": null,
-      "Comentarios de clasificación": "Categoría revisada: antes Bienes Públicos. Es un componente del déficit habitacional que puede solaparse con otros componentes y cuya magnitud depende del tamaño comunal.",
+      "Comentarios de clasificación": "Es un componente del déficit habitacional que puede solaparse con otros componentes y cuya magnitud depende del tamaño comunal.",
       "En estudio 2016": false
     },
     "observatorio_publico:minvu_nucleos_hacinados": {
@@ -948,7 +946,6 @@
       "Categoría": "Entorno Urbano",
       "Sentido": "neutro",
       "Grupo de revisión": null,
-      "Comentarios de clasificación": "Categoría revisada: antes Bienes Públicos",
       "En estudio 2016": false
     },
     "observatorio_publico:minvu_viviendas_aprobadas": {
@@ -958,7 +955,6 @@
       "Categoría": "Entorno Urbano",
       "Sentido": "neutro",
       "Grupo de revisión": null,
-      "Comentarios de clasificación": "Categoría revisada: antes Bienes Públicos",
       "En estudio 2016": false
     },
     "observatorio_publico:pct_afrodescendientes": {
@@ -1018,7 +1014,7 @@
       "Categoría": "Calidad de Vida",
       "Sentido": "negativo",
       "Grupo de revisión": null,
-      "Comentarios de clasificación": "Categoría revisada: antes Bienes Públicos Mayor proporción de hogares que arriendan sin contrato se utiliza como aproximación a la informalidad del arriendo, distinta de la proporción total de arrendatarios.",
+      "Comentarios de clasificación": "Mayor proporción de hogares que arriendan sin contrato se utiliza como aproximación a la informalidad del arriendo, distinta de la proporción total de arrendatarios.",
       "En estudio 2016": false
     },
     "observatorio_publico:pct_asistencia_basica": {
@@ -1078,7 +1074,7 @@
       "Categoría": "Transición Energética",
       "Sentido": "negativo",
       "Grupo de revisión": null,
-      "Comentarios de clasificación": "Sentido corregido de Positivo a Negativo: Mayor uso de leña implica más contaminación intradomiciliaria y atmosférica",
+      "Comentarios de clasificación": "Un mayor uso de leña implica más contaminación intradomiciliaria y atmosférica.",
       "En estudio 2016": false
     },
     "observatorio_publico:pct_casados": {
@@ -1098,7 +1094,7 @@
       "Categoría": "Transición Energética",
       "Sentido": "negativo",
       "Grupo de revisión": null,
-      "Comentarios de clasificación": "Categoría revisada: antes Bienes Públicos El uso de leña como combustible principal de cocina se incorpora como aproximación a dependencia energética residencial de la leña. No mide emisiones ni distingue tecnologías. Revisar el solapamiento con calefacción con leña.",
+      "Comentarios de clasificación": "El uso de leña como combustible principal de cocina se incorpora como aproximación a dependencia energética residencial de la leña. No mide emisiones ni distingue tecnologías. Un mismo hogar puede utilizar leña tanto para cocinar como para calefacción.",
       "En estudio 2016": false
     },
     "observatorio_publico:pct_convivientes": {
@@ -1138,7 +1134,7 @@
       "Categoría": "Calidad de Vida",
       "Sentido": "positivo",
       "Grupo de revisión": "Acceso digital de los hogares",
-      "Comentarios de clasificación": "Mayor disponibilidad de computador representa mejores condiciones materiales de acceso digital. Revisar el solapamiento con los indicadores de acceso a internet.",
+      "Comentarios de clasificación": "Mayor disponibilidad de computador representa mejores condiciones materiales de acceso digital. La disponibilidad de computador y el acceso a internet pueden reflejar condiciones de acceso digital comunes.",
       "En estudio 2016": false
     },
     "observatorio_publico:pct_hogares_con_ninos": {
@@ -1158,7 +1154,7 @@
       "Categoría": "Apertura a Redes Externas",
       "Sentido": "positivo",
       "Grupo de revisión": "Acceso digital de los hogares",
-      "Comentarios de clasificación": "Antecedente ICC 2016: INTERNET. Continuidad conceptual con una medición reformulada. El indicador actual mide hogares con acceso a internet, no conexiones por 1.000 habitantes. Mayor acceso de los hogares a internet representa mejores condiciones de conectividad. Revisar el solapamiento con acceso fijo y disponibilidad de computador. Su asignación a Apertura a Redes Externas conserva la continuidad conceptual con INTERNET de 2016 y con la conectividad incluida en la categoría del estudio de 2017. El acceso a internet facilita conexiones y circulación de información fuera de la comuna.",
+      "Comentarios de clasificación": "Antecedente ICC 2016: INTERNET. Continuidad conceptual con una medición reformulada. El indicador actual mide hogares con acceso a internet, no conexiones por 1.000 habitantes. Mayor acceso de los hogares a internet representa mejores condiciones de conectividad. La medición puede solaparse con las de acceso fijo y disponibilidad de computador. Su asignación a Apertura a Redes Externas conserva la continuidad conceptual con INTERNET de 2016 y con la conectividad incluida en la categoría del estudio de 2017. El acceso a internet facilita conexiones y circulación de información fuera de la comuna.",
       "En estudio 2016": true
     },
     "observatorio_publico:pct_hogares_internet_fija": {
@@ -1168,7 +1164,7 @@
       "Categoría": "Bienes Públicos",
       "Sentido": "neutro",
       "Grupo de revisión": "Acceso digital de los hogares",
-      "Comentarios de clasificación": "Mayor acceso fijo representa mejores condiciones de conectividad de los hogares. Revisar su inclusión conjunta con acceso total y disponibilidad de computador. Las tres medidas de conectividad fija presentan correlaciones de Spearman entre 0,84 y 0,94 en el universo comunal de 2024. El sentido neutro evita repetir su aportación dentro de Bienes Públicos.",
+      "Comentarios de clasificación": "Mayor acceso fijo representa mejores condiciones de conectividad de los hogares. Las tres medidas de conectividad fija presentan correlaciones de Spearman entre 0,84 y 0,94 en las comunas del estudio de 2024. El sentido neutro evita repetir su aportación dentro de Bienes Públicos.",
       "En estudio 2016": false
     },
     "observatorio_publico:pct_hogares_propietarios": {
@@ -1278,7 +1274,7 @@
       "Categoría": "Infraestructura y Continuidad de Servicios",
       "Sentido": "negativo",
       "Grupo de revisión": null,
-      "Comentarios de clasificación": "Sentido corregido de Neutro a Negativo: Mayor porcentaje de viviendas sin electricidad es una carencia",
+      "Comentarios de clasificación": "Una mayor proporción de viviendas sin electricidad indica una mayor carencia de servicios básicos.",
       "En estudio 2016": false
     },
     "observatorio_publico:pct_transporte_auto": {
@@ -1348,7 +1344,7 @@
       "Categoría": "Mercado de Trabajo",
       "Sentido": "neutro",
       "Grupo de revisión": "Población censada y estimada",
-      "Comentarios de clasificación": "Población censada y estimada corresponden a referencias demográficas distintas. Revisar la coherencia de la medida usada como indicador y como denominador.",
+      "Comentarios de clasificación": "Población censada y estimada corresponden a referencias demográficas distintas. La elección de una u otra como denominador afecta la comparabilidad de los indicadores.",
       "En estudio 2016": false
     },
     "observatorio_publico:siet_areas_verdes_urbanas": {
@@ -1408,7 +1404,7 @@
       "Categoría": "Bienes Públicos",
       "Sentido": "negativo",
       "Grupo de revisión": "Accesibilidad a educación básica",
-      "Comentarios de clasificación": "Distancia y tiempo de viaje al mismo servicio son medidas relacionadas de accesibilidad. Revisar su complementariedad y redundancia antes de ponderarlas conjuntamente.",
+      "Comentarios de clasificación": "Distancia y tiempo de viaje al mismo servicio son medidas relacionadas de accesibilidad. Su ponderación conjunta puede dar un peso mayor al acceso a ese servicio.",
       "En estudio 2016": false
     },
     "observatorio_publico:siet_dist_carabineros": {
@@ -1418,7 +1414,7 @@
       "Categoría": "Bienes Públicos",
       "Sentido": "negativo",
       "Grupo de revisión": "Accesibilidad a Carabineros",
-      "Comentarios de clasificación": "Distancia y tiempo de viaje al mismo servicio son medidas relacionadas de accesibilidad. Revisar su complementariedad y redundancia antes de ponderarlas conjuntamente.",
+      "Comentarios de clasificación": "Distancia y tiempo de viaje al mismo servicio son medidas relacionadas de accesibilidad. Su ponderación conjunta puede dar un peso mayor al acceso a ese servicio.",
       "En estudio 2016": false
     },
     "observatorio_publico:siet_dist_media": {
@@ -1428,7 +1424,7 @@
       "Categoría": "Bienes Públicos",
       "Sentido": "negativo",
       "Grupo de revisión": "Accesibilidad a educación media",
-      "Comentarios de clasificación": "Distancia y tiempo de viaje al mismo servicio son medidas relacionadas de accesibilidad. Revisar su complementariedad y redundancia antes de ponderarlas conjuntamente.",
+      "Comentarios de clasificación": "Distancia y tiempo de viaje al mismo servicio son medidas relacionadas de accesibilidad. Su ponderación conjunta puede dar un peso mayor al acceso a ese servicio.",
       "En estudio 2016": false
     },
     "observatorio_publico:siet_dist_parvularia": {
@@ -1438,7 +1434,7 @@
       "Categoría": "Bienes Públicos",
       "Sentido": "negativo",
       "Grupo de revisión": "Accesibilidad a educación parvularia",
-      "Comentarios de clasificación": "Distancia y tiempo de viaje al mismo servicio son medidas relacionadas de accesibilidad. Revisar su complementariedad y redundancia antes de ponderarlas conjuntamente.",
+      "Comentarios de clasificación": "Distancia y tiempo de viaje al mismo servicio son medidas relacionadas de accesibilidad. Su ponderación conjunta puede dar un peso mayor al acceso a ese servicio.",
       "En estudio 2016": false
     },
     "observatorio_publico:siet_dist_salud": {
@@ -1448,7 +1444,7 @@
       "Categoría": "Bienes Públicos",
       "Sentido": "negativo",
       "Grupo de revisión": "Accesibilidad a atención primaria de salud",
-      "Comentarios de clasificación": "Distancia y tiempo de viaje al mismo servicio son medidas relacionadas de accesibilidad. Revisar su complementariedad y redundancia antes de ponderarlas conjuntamente.",
+      "Comentarios de clasificación": "Distancia y tiempo de viaje al mismo servicio son medidas relacionadas de accesibilidad. Su ponderación conjunta puede dar un peso mayor al acceso a ese servicio.",
       "En estudio 2016": false
     },
     "observatorio_publico:siet_energia_solar": {
@@ -1528,7 +1524,7 @@
       "Categoría": "Bienes Públicos",
       "Sentido": "negativo",
       "Grupo de revisión": "Accesibilidad a educación básica",
-      "Comentarios de clasificación": "Distancia y tiempo de viaje al mismo servicio son medidas relacionadas de accesibilidad. Revisar su complementariedad y redundancia antes de ponderarlas conjuntamente.",
+      "Comentarios de clasificación": "Distancia y tiempo de viaje al mismo servicio son medidas relacionadas de accesibilidad. Su ponderación conjunta puede dar un peso mayor al acceso a ese servicio.",
       "En estudio 2016": false
     },
     "observatorio_publico:siet_tiempo_carabineros": {
@@ -1538,7 +1534,7 @@
       "Categoría": "Bienes Públicos",
       "Sentido": "negativo",
       "Grupo de revisión": "Accesibilidad a Carabineros",
-      "Comentarios de clasificación": "Distancia y tiempo de viaje al mismo servicio son medidas relacionadas de accesibilidad. Revisar su complementariedad y redundancia antes de ponderarlas conjuntamente.",
+      "Comentarios de clasificación": "Distancia y tiempo de viaje al mismo servicio son medidas relacionadas de accesibilidad. Su ponderación conjunta puede dar un peso mayor al acceso a ese servicio.",
       "En estudio 2016": false
     },
     "observatorio_publico:siet_tiempo_media": {
@@ -1548,7 +1544,7 @@
       "Categoría": "Bienes Públicos",
       "Sentido": "negativo",
       "Grupo de revisión": "Accesibilidad a educación media",
-      "Comentarios de clasificación": "Distancia y tiempo de viaje al mismo servicio son medidas relacionadas de accesibilidad. Revisar su complementariedad y redundancia antes de ponderarlas conjuntamente.",
+      "Comentarios de clasificación": "Distancia y tiempo de viaje al mismo servicio son medidas relacionadas de accesibilidad. Su ponderación conjunta puede dar un peso mayor al acceso a ese servicio.",
       "En estudio 2016": false
     },
     "observatorio_publico:siet_tiempo_parvularia": {
@@ -1558,7 +1554,7 @@
       "Categoría": "Bienes Públicos",
       "Sentido": "negativo",
       "Grupo de revisión": "Accesibilidad a educación parvularia",
-      "Comentarios de clasificación": "Distancia y tiempo de viaje al mismo servicio son medidas relacionadas de accesibilidad. Revisar su complementariedad y redundancia antes de ponderarlas conjuntamente.",
+      "Comentarios de clasificación": "Distancia y tiempo de viaje al mismo servicio son medidas relacionadas de accesibilidad. Su ponderación conjunta puede dar un peso mayor al acceso a ese servicio.",
       "En estudio 2016": false
     },
     "observatorio_publico:siet_tiempo_salud": {
@@ -1568,7 +1564,7 @@
       "Categoría": "Bienes Públicos",
       "Sentido": "negativo",
       "Grupo de revisión": "Accesibilidad a atención primaria de salud",
-      "Comentarios de clasificación": "Distancia y tiempo de viaje al mismo servicio son medidas relacionadas de accesibilidad. Revisar su complementariedad y redundancia antes de ponderarlas conjuntamente.",
+      "Comentarios de clasificación": "Distancia y tiempo de viaje al mismo servicio son medidas relacionadas de accesibilidad. Su ponderación conjunta puede dar un peso mayor al acceso a ese servicio.",
       "En estudio 2016": false
     },
     "observatorio_publico:sii_empresas": {
@@ -1599,7 +1595,7 @@
       "Categoría": null,
       "Sentido": "neutro",
       "Grupo de revisión": null,
-      "Comentarios de clasificación": "Se conserva como antecedente educativo. El rendimiento escolar no mide resultados de la gestión municipal ni eficiencia del gasto. Se retira del índice por decisión T17.2, sin eliminar sus observaciones.",
+      "Comentarios de clasificación": "Se conserva como antecedente educativo. El rendimiento escolar no mide resultados de la gestión municipal ni eficiencia del gasto.",
       "En estudio 2016": false
     },
     "observatorio_publico:simce_lect_4b": {
@@ -1609,7 +1605,7 @@
       "Categoría": null,
       "Sentido": "neutro",
       "Grupo de revisión": null,
-      "Comentarios de clasificación": "Se conserva como antecedente educativo. El rendimiento escolar no mide resultados de la gestión municipal ni eficiencia del gasto. Se retira del índice por decisión T17.2, sin eliminar sus observaciones.",
+      "Comentarios de clasificación": "Se conserva como antecedente educativo. El rendimiento escolar no mide resultados de la gestión municipal ni eficiencia del gasto.",
       "En estudio 2016": false
     },
     "observatorio_publico:simce_mate_2m": {
@@ -1619,7 +1615,7 @@
       "Categoría": null,
       "Sentido": "neutro",
       "Grupo de revisión": null,
-      "Comentarios de clasificación": "Se conserva como antecedente educativo. El rendimiento escolar no mide resultados de la gestión municipal ni eficiencia del gasto. Se retira del índice por decisión T17.2, sin eliminar sus observaciones.",
+      "Comentarios de clasificación": "Se conserva como antecedente educativo. El rendimiento escolar no mide resultados de la gestión municipal ni eficiencia del gasto.",
       "En estudio 2016": false
     },
     "observatorio_publico:simce_mate_4b": {
@@ -1629,7 +1625,7 @@
       "Categoría": null,
       "Sentido": "neutro",
       "Grupo de revisión": null,
-      "Comentarios de clasificación": "Se conserva como antecedente educativo. El rendimiento escolar no mide resultados de la gestión municipal ni eficiencia del gasto. Se retira del índice por decisión T17.2, sin eliminar sus observaciones.",
+      "Comentarios de clasificación": "Se conserva como antecedente educativo. El rendimiento escolar no mide resultados de la gestión municipal ni eficiencia del gasto.",
       "En estudio 2016": false
     },
     "observatorio_publico:sinca_pm25_anual": {
@@ -1669,7 +1665,7 @@
       "Categoría": "Recursos Naturales y Ecosistemas",
       "Sentido": "positivo",
       "Grupo de revisión": "Áreas verdes con mantenimiento",
-      "Comentarios de clasificación": "Revisar la relación entre superficie absoluta con mantenimiento y superficie por habitante, verificando cobertura, período y denominador. La superficie de áreas verdes con mantenimiento por habitante aproxima dotación y conservación municipal de infraestructura verde y servicios ecosistémicos urbanos. Su asignación a Recursos Naturales y Ecosistemas mantiene coherencia con las medidas de áreas verdes SIET. La interpretación requiere revisar extremos publicados y diferencias de cobertura, densidad y población atendida. En Villa Alegre, la superficie publicada para 2024 es 60.788.498 m², frente a 67.814 m² en 2023 y 72.936 m² en 2025. En Buin también se observa un salto transitorio. Los extremos se reproducen al dividir MAVM por población estimada. Su origen y escala requieren confirmación con la fuente antes de comparar comunas con esta medida.",
+      "Comentarios de clasificación": "La comparación de la superficie total con mantenimiento y la superficie por habitante depende de la cobertura, el período y la población usada como denominador. La superficie de áreas verdes con mantenimiento por habitante aproxima dotación y conservación municipal de infraestructura verde y servicios ecosistémicos urbanos. Su asignación a Recursos Naturales y Ecosistemas mantiene coherencia con las medidas de áreas verdes SIET. Los valores extremos y las diferencias de cobertura, densidad y población atendida limitan la comparación. En Villa Alegre, la superficie publicada para 2024 es 60.788.498 m², frente a 67.814 m² en 2023 y 72.936 m² en 2025. En Buin también se observa un salto transitorio. Los extremos se reproducen al dividir MAVM por población estimada. La incertidumbre sobre el origen y la escala de estos valores limita la comparación entre comunas.",
       "En estudio 2016": false
     },
     "observatorio_publico:sinim_funcionarios_mil": {
@@ -1729,7 +1725,7 @@
       "Categoría": "Eficiencia Pública",
       "Sentido": "negativo",
       "Grupo de revisión": null,
-      "Comentarios de clasificación": "Aproximación débil a la composición del gasto municipal. Un porcentaje menor deja más recursos para otros fines, pero depende de los servicios provistos directamente y de costos fijos. No mide resultados ni productividad de la gestión. Decisión T17.3. Contrastar con un escenario sin la categoría.",
+      "Comentarios de clasificación": "Aproximación débil a la composición del gasto municipal. Un porcentaje menor deja más recursos para otros fines, pero depende de los servicios provistos directamente y de costos fijos. No mide resultados ni productividad de la gestión.",
       "En estudio 2016": false
     },
     "observatorio_publico:sinim_pct_honorarios": {
@@ -1884,7 +1880,7 @@
     },
     "retc/emisiones:retc_emisiones_136_d_s_n_63_2023_mma_d_s_n_63_2023_mma": {
       "Nombre": "Emisiones: Carbon dioxide (D.S. N°63/2023 MMA. D.S. N°63/2023 MMA)",
-      "Descripción": "Masa de Carbon dioxide emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. D.S. N°63/2023 MMA. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de dióxido de carbono emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -1894,7 +1890,7 @@
     },
     "retc/emisiones:retc_emisiones_136_ruea": {
       "Nombre": "Emisiones: Carbon dioxide (RUEA)",
-      "Descripción": "Masa de Carbon dioxide emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: RUEA. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de dióxido de carbono emitida por fuentes puntuales ubicadas en la comuna del establecimiento, según los registros RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
@@ -1904,7 +1900,7 @@
     },
     "retc/emisiones:retc_emisiones_137_ruea": {
       "Nombre": "Emisiones: Carbon monoxide (RUEA)",
-      "Descripción": "Masa de Carbon monoxide emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: RUEA. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de monóxido de carbono emitida por fuentes puntuales ubicadas en la comuna del establecimiento, según los registros RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
@@ -1914,7 +1910,7 @@
     },
     "retc/emisiones:retc_emisiones_250_ruea": {
       "Nombre": "Emisiones: Lead (RUEA)",
-      "Descripción": "Masa de Lead emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: RUEA. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de plomo emitida por fuentes puntuales ubicadas en la comuna del establecimiento, según los registros RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
@@ -1924,7 +1920,7 @@
     },
     "retc/emisiones:retc_emisiones_260_ruea": {
       "Nombre": "Emisiones: Mercury (RUEA)",
-      "Descripción": "Masa de Mercury emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: RUEA. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de mercurio emitida por fuentes puntuales ubicadas en la comuna del establecimiento, según los registros RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
@@ -1934,7 +1930,7 @@
     },
     "retc/emisiones:retc_emisiones_261_ruea": {
       "Nombre": "Emisiones: Methane (RUEA)",
-      "Descripción": "Masa de Methane emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: RUEA. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de metano emitida por fuentes puntuales ubicadas en la comuna del establecimiento, según los registros RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
@@ -1944,7 +1940,7 @@
     },
     "retc/emisiones:retc_emisiones_303_d_s_n_13_2011_mma_distribución_emisiones_establecimiento_en_fuentes_individuales_disponibles_en_ruea_d_s_n_13_2011_mma_distribución_emisiones_establecimiento_en_fuentes_individuales_disponibles_en_ruea_": {
       "Nombre": "Emisiones: Nitrogen oxides (NOx) (D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.)",
-      "Descripción": "Masa de Nitrogen oxides emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: NOx) (D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de óxidos de nitrógeno (NOx) emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°13/2011 MMA. Distribución de las emisiones del establecimiento en fuentes individuales disponibles en RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -1954,7 +1950,7 @@
     },
     "retc/emisiones:retc_emisiones_303_d_s_n_63_2023_mma_d_s_n_63_2023_mma": {
       "Nombre": "Emisiones: Nitrogen oxides (NOx) (D.S. N°63/2023 MMA. D.S. N°63/2023 MMA)",
-      "Descripción": "Masa de Nitrogen oxides emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: NOx) (D.S. N°63/2023 MMA. D.S. N°63/2023 MMA. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de óxidos de nitrógeno (NOx) emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -1964,7 +1960,7 @@
     },
     "retc/emisiones:retc_emisiones_303_ruea": {
       "Nombre": "Emisiones: Nitrogen oxides (NOx) (RUEA)",
-      "Descripción": "Masa de Nitrogen oxides emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: NOx) (RUEA. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de óxidos de nitrógeno (NOx) emitida por fuentes puntuales ubicadas en la comuna del establecimiento, según los registros RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
@@ -1974,7 +1970,7 @@
     },
     "retc/emisiones:retc_emisiones_304_ruea": {
       "Nombre": "Emisiones: Nitrous oxide (RUEA)",
-      "Descripción": "Masa de Nitrous oxide emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: RUEA. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de óxido nitroso emitida por fuentes puntuales ubicadas en la comuna del establecimiento, según los registros RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
@@ -1984,7 +1980,7 @@
     },
     "retc/emisiones:retc_emisiones_336_d_s_n_13_2011_mma_distribución_emisiones_establecimiento_en_fuentes_individuales_disponibles_en_ruea_d_s_n_13_2011_mma_distribución_emisiones_establecimiento_en_fuentes_individuales_disponibles_en_ruea_": {
       "Nombre": "Emisiones: PM, primary (D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.)",
-      "Descripción": "Masa de PM, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°13/2011 MMA. Distribución de las emisiones del establecimiento en fuentes individuales disponibles en RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -1994,7 +1990,7 @@
     },
     "retc/emisiones:retc_emisiones_336_d_s_n_63_2023_mma_d_s_n_63_2023_mma": {
       "Nombre": "Emisiones: PM, primary (D.S. N°63/2023 MMA. D.S. N°63/2023 MMA)",
-      "Descripción": "Masa de PM, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. D.S. N°63/2023 MMA. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2004,7 +2000,7 @@
     },
     "retc/emisiones:retc_emisiones_336_ruea": {
       "Nombre": "Emisiones: PM, primary (RUEA)",
-      "Descripción": "Masa de PM, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: RUEA. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario emitida por fuentes puntuales ubicadas en la comuna del establecimiento, según los registros RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2014,7 +2010,7 @@
     },
     "retc/emisiones:retc_emisiones_339_d_s_n_13_2011_mma_distribución_emisiones_establecimiento_en_fuentes_individuales_disponibles_en_ruea_estimación_emision_combustible_primario_como_mp_mp10_mp2_5_debido_a_la_naturaleza_del_combustible_se_omite_emision_combustible_secundario_debido_a_que_no_es_posible_extrapolar_el_valor_de_la_normativa_": {
       "Nombre": "Emisiones: PM10, primary (D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. Estimación emision combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible.Se omite emision combustible secundario debido a que no es posible extrapolar el valor de la normativa.)",
-      "Descripción": "Masa de PM10, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. Estimación emision combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible.Se omite emision combustible secundario debido a que no es posible extrapolar el valor de la normativa.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM10 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°13/2011 MMA. Distribución de las emisiones del establecimiento en fuentes individuales disponibles en RUEA. Estimación de la emisión del combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible. Se omite la emisión del combustible secundario debido a que no es posible extrapolar el valor de la normativa. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2024,7 +2020,7 @@
     },
     "retc/emisiones:retc_emisiones_339_d_s_n_13_2011_mma_distribución_emisiones_establecimiento_en_fuentes_individuales_disponibles_en_ruea_extrapolación_emision_combustible_primario_de_mp_en_base_a_emisiones_ruea_se_omite_emision_combustible_secundario_debido_a_que_no_es_posible_extrapolar_el_valor_de_la_normativa_": {
       "Nombre": "Emisiones: PM10, primary (D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. Extrapolación emision combustible primario de MP, en base a emisiones RUEA.Se omite emision combustible secundario debido a que no es posible extrapolar el valor de la normativa.)",
-      "Descripción": "Masa de PM10, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. Extrapolación emision combustible primario de MP, en base a emisiones RUEA.Se omite emision combustible secundario debido a que no es posible extrapolar el valor de la normativa.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM10 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°13/2011 MMA. Distribución de las emisiones del establecimiento en fuentes individuales disponibles en RUEA. Extrapolación de la emisión del combustible primario de MP, en base a emisiones RUEA. Se omite la emisión del combustible secundario debido a que no es posible extrapolar el valor de la normativa. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2034,7 +2030,7 @@
     },
     "retc/emisiones:retc_emisiones_339_d_s_n_63_2023_mma_estimación_emision_combustible_primario_como_mp_mp10_mp2_5_debido_a_la_naturaleza_del_combustible_": {
       "Nombre": "Emisiones: PM10, primary (D.S. N°63/2023 MMA. Estimación emision combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible.)",
-      "Descripción": "Masa de PM10, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Estimación emision combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM10 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Estimación de la emisión del combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2044,7 +2040,7 @@
     },
     "retc/emisiones:retc_emisiones_339_d_s_n_63_2023_mma_estimación_emision_combustible_primario_como_mp_mp10_mp2_5_debido_a_la_naturaleza_del_combustible_estimación_emision_combustible_secundario_como_mp_mp10_mp2_5_debido_a_la_naturaleza_del_combustible_": {
       "Nombre": "Emisiones: PM10, primary (D.S. N°63/2023 MMA. Estimación emision combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible.Estimación emision combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible.)",
-      "Descripción": "Masa de PM10, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Estimación emision combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible.Estimación emision combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM10 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Estimación de la emisión del combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible. Estimación de la emisión del combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2054,7 +2050,7 @@
     },
     "retc/emisiones:retc_emisiones_339_d_s_n_63_2023_mma_estimación_emision_combustible_primario_como_mp_mp10_mp2_5_debido_a_la_naturaleza_del_combustible_extrapolación_emision_combustible_secundario_de_mp_en_base_a_emisiones_ruea_": {
       "Nombre": "Emisiones: PM10, primary (D.S. N°63/2023 MMA. Estimación emision combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible.Extrapolación emision combustible secundario de MP, en base a emisiones RUEA.)",
-      "Descripción": "Masa de PM10, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Estimación emision combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible.Extrapolación emision combustible secundario de MP, en base a emisiones RUEA.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM10 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Estimación de la emisión del combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible. Extrapolación de la emisión del combustible secundario de MP, en base a emisiones RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2064,7 +2060,7 @@
     },
     "retc/emisiones:retc_emisiones_339_d_s_n_63_2023_mma_estimación_emision_combustible_primario_como_mp_mp10_mp2_5_debido_a_la_naturaleza_del_combustible_se_omite_emision_combustible_secundario_debido_a_que_no_es_posible_extrapolar_el_valor_de_la_normativa_": {
       "Nombre": "Emisiones: PM10, primary (D.S. N°63/2023 MMA. Estimación emision combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible.Se omite emision combustible secundario debido a que no es posible extrapolar el valor de la normativa.)",
-      "Descripción": "Masa de PM10, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Estimación emision combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible.Se omite emision combustible secundario debido a que no es posible extrapolar el valor de la normativa.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM10 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Estimación de la emisión del combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible. Se omite la emisión del combustible secundario debido a que no es posible extrapolar el valor de la normativa. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2074,7 +2070,7 @@
     },
     "retc/emisiones:retc_emisiones_339_d_s_n_63_2023_mma_estimación_emision_combustible_secundario_como_mp_mp10_mp2_5_debido_a_la_naturaleza_del_combustible_": {
       "Nombre": "Emisiones: PM10, primary (D.S. N°63/2023 MMA. Estimación emision combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible.)",
-      "Descripción": "Masa de PM10, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Estimación emision combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM10 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Estimación de la emisión del combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2084,7 +2080,7 @@
     },
     "retc/emisiones:retc_emisiones_339_d_s_n_63_2023_mma_extrapolación_emision_combustible_primario_de_mp_en_base_a_emisiones_ruea_": {
       "Nombre": "Emisiones: PM10, primary (D.S. N°63/2023 MMA. Extrapolación emision combustible primario de MP, en base a emisiones RUEA.)",
-      "Descripción": "Masa de PM10, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Extrapolación emision combustible primario de MP, en base a emisiones RUEA.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM10 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Extrapolación de la emisión del combustible primario de MP, en base a emisiones RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2094,7 +2090,7 @@
     },
     "retc/emisiones:retc_emisiones_339_d_s_n_63_2023_mma_extrapolación_emision_combustible_primario_de_mp_en_base_a_emisiones_ruea_estimación_emision_combustible_secundario_como_mp_mp10_mp2_5_debido_a_la_naturaleza_del_combustible_": {
       "Nombre": "Emisiones: PM10, primary (D.S. N°63/2023 MMA. Extrapolación emision combustible primario de MP, en base a emisiones RUEA.Estimación emision combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible.)",
-      "Descripción": "Masa de PM10, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Extrapolación emision combustible primario de MP, en base a emisiones RUEA.Estimación emision combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM10 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Extrapolación de la emisión del combustible primario de MP, en base a emisiones RUEA. Estimación de la emisión del combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2104,7 +2100,7 @@
     },
     "retc/emisiones:retc_emisiones_339_d_s_n_63_2023_mma_extrapolación_emision_combustible_primario_de_mp_en_base_a_emisiones_ruea_extrapolación_emision_combustible_secundario_de_mp_en_base_a_emisiones_ruea_": {
       "Nombre": "Emisiones: PM10, primary (D.S. N°63/2023 MMA. Extrapolación emision combustible primario de MP, en base a emisiones RUEA.Extrapolación emision combustible secundario de MP, en base a emisiones RUEA.)",
-      "Descripción": "Masa de PM10, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Extrapolación emision combustible primario de MP, en base a emisiones RUEA.Extrapolación emision combustible secundario de MP, en base a emisiones RUEA.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM10 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Extrapolación de la emisión del combustible primario de MP, en base a emisiones RUEA. Extrapolación de la emisión del combustible secundario de MP, en base a emisiones RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2114,7 +2110,7 @@
     },
     "retc/emisiones:retc_emisiones_339_d_s_n_63_2023_mma_extrapolación_emision_combustible_primario_de_mp_en_base_a_emisiones_ruea_se_omite_emision_combustible_secundario_debido_a_que_no_es_posible_extrapolar_el_valor_de_la_normativa_": {
       "Nombre": "Emisiones: PM10, primary (D.S. N°63/2023 MMA. Extrapolación emision combustible primario de MP, en base a emisiones RUEA.Se omite emision combustible secundario debido a que no es posible extrapolar el valor de la normativa.)",
-      "Descripción": "Masa de PM10, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Extrapolación emision combustible primario de MP, en base a emisiones RUEA.Se omite emision combustible secundario debido a que no es posible extrapolar el valor de la normativa.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM10 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Extrapolación de la emisión del combustible primario de MP, en base a emisiones RUEA. Se omite la emisión del combustible secundario debido a que no es posible extrapolar el valor de la normativa. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2124,7 +2120,7 @@
     },
     "retc/emisiones:retc_emisiones_339_d_s_n_63_2023_mma_extrapolación_emision_combustible_secundario_de_mp_en_base_a_emisiones_ruea_": {
       "Nombre": "Emisiones: PM10, primary (D.S. N°63/2023 MMA. Extrapolación emision combustible secundario de MP, en base a emisiones RUEA.)",
-      "Descripción": "Masa de PM10, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Extrapolación emision combustible secundario de MP, en base a emisiones RUEA.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM10 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Extrapolación de la emisión del combustible secundario de MP, en base a emisiones RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2134,7 +2130,7 @@
     },
     "retc/emisiones:retc_emisiones_339_d_s_n_63_2023_mma_se_omite_emision_combustible_primario_debido_a_que_no_es_posible_extrapolar_el_valor_de_la_normativa_": {
       "Nombre": "Emisiones: PM10, primary (D.S. N°63/2023 MMA. Se omite emision combustible primario debido a que no es posible extrapolar el valor de la normativa.)",
-      "Descripción": "Masa de PM10, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Se omite emision combustible primario debido a que no es posible extrapolar el valor de la normativa.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM10 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Se omite la emisión del combustible primario debido a que no es posible extrapolar el valor de la normativa. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2144,7 +2140,7 @@
     },
     "retc/emisiones:retc_emisiones_339_d_s_n_63_2023_mma_se_omite_emision_combustible_primario_debido_a_que_no_es_posible_extrapolar_el_valor_de_la_normativa_estimación_emision_combustible_secundario_como_mp_mp10_mp2_5_debido_a_la_naturaleza_del_combustible_": {
       "Nombre": "Emisiones: PM10, primary (D.S. N°63/2023 MMA. Se omite emision combustible primario debido a que no es posible extrapolar el valor de la normativa.Estimación emision combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible.)",
-      "Descripción": "Masa de PM10, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Se omite emision combustible primario debido a que no es posible extrapolar el valor de la normativa.Estimación emision combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM10 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Se omite la emisión del combustible primario debido a que no es posible extrapolar el valor de la normativa. Estimación de la emisión del combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2154,7 +2150,7 @@
     },
     "retc/emisiones:retc_emisiones_339_d_s_n_63_2023_mma_se_omite_emision_combustible_primario_debido_a_que_no_es_posible_extrapolar_el_valor_de_la_normativa_extrapolación_emision_combustible_secundario_de_mp_en_base_a_emisiones_ruea_": {
       "Nombre": "Emisiones: PM10, primary (D.S. N°63/2023 MMA. Se omite emision combustible primario debido a que no es posible extrapolar el valor de la normativa.Extrapolación emision combustible secundario de MP, en base a emisiones RUEA.)",
-      "Descripción": "Masa de PM10, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Se omite emision combustible primario debido a que no es posible extrapolar el valor de la normativa.Extrapolación emision combustible secundario de MP, en base a emisiones RUEA.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM10 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Se omite la emisión del combustible primario debido a que no es posible extrapolar el valor de la normativa. Extrapolación de la emisión del combustible secundario de MP, en base a emisiones RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2164,7 +2160,7 @@
     },
     "retc/emisiones:retc_emisiones_339_d_s_n_63_2023_mma_se_omite_emision_combustible_secundario_debido_a_que_no_es_posible_extrapolar_el_valor_de_la_normativa_": {
       "Nombre": "Emisiones: PM10, primary (D.S. N°63/2023 MMA. Se omite emision combustible secundario debido a que no es posible extrapolar el valor de la normativa.)",
-      "Descripción": "Masa de PM10, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Se omite emision combustible secundario debido a que no es posible extrapolar el valor de la normativa.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM10 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Se omite la emisión del combustible secundario debido a que no es posible extrapolar el valor de la normativa. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2174,7 +2170,7 @@
     },
     "retc/emisiones:retc_emisiones_339_ruea": {
       "Nombre": "Emisiones: PM10, primary (RUEA)",
-      "Descripción": "Masa de PM10, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: RUEA. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM10 emitida por fuentes puntuales ubicadas en la comuna del establecimiento, según los registros RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2184,7 +2180,7 @@
     },
     "retc/emisiones:retc_emisiones_341_d_s_n_13_2011_mma_distribución_emisiones_establecimiento_en_fuentes_individuales_disponibles_en_ruea_estimación_emision_combustible_primario_como_mp_mp10_mp2_5_debido_a_la_naturaleza_del_combustible_se_omite_emision_combustible_secundario_debido_a_que_no_es_posible_extrapolar_el_valor_de_la_normativa_": {
       "Nombre": "Emisiones: PM2.5, primary (D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. Estimación emision combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible.Se omite emision combustible secundario debido a que no es posible extrapolar el valor de la normativa.)",
-      "Descripción": "Masa de PM2.5, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. Estimación emision combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible.Se omite emision combustible secundario debido a que no es posible extrapolar el valor de la normativa.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM2,5 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°13/2011 MMA. Distribución de las emisiones del establecimiento en fuentes individuales disponibles en RUEA. Estimación de la emisión del combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible. Se omite la emisión del combustible secundario debido a que no es posible extrapolar el valor de la normativa. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2194,7 +2190,7 @@
     },
     "retc/emisiones:retc_emisiones_341_d_s_n_13_2011_mma_distribución_emisiones_establecimiento_en_fuentes_individuales_disponibles_en_ruea_extrapolación_emision_combustible_primario_de_mp_en_base_a_emisiones_ruea_se_omite_emision_combustible_secundario_debido_a_que_no_es_posible_extrapolar_el_valor_de_la_normativa_": {
       "Nombre": "Emisiones: PM2.5, primary (D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. Extrapolación emision combustible primario de MP, en base a emisiones RUEA.Se omite emision combustible secundario debido a que no es posible extrapolar el valor de la normativa.)",
-      "Descripción": "Masa de PM2.5, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. Extrapolación emision combustible primario de MP, en base a emisiones RUEA.Se omite emision combustible secundario debido a que no es posible extrapolar el valor de la normativa.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM2,5 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°13/2011 MMA. Distribución de las emisiones del establecimiento en fuentes individuales disponibles en RUEA. Extrapolación de la emisión del combustible primario de MP, en base a emisiones RUEA. Se omite la emisión del combustible secundario debido a que no es posible extrapolar el valor de la normativa. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2204,7 +2200,7 @@
     },
     "retc/emisiones:retc_emisiones_341_d_s_n_63_2023_mma_estimación_emision_combustible_primario_como_mp_mp10_mp2_5_debido_a_la_naturaleza_del_combustible_": {
       "Nombre": "Emisiones: PM2.5, primary (D.S. N°63/2023 MMA. Estimación emision combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible.)",
-      "Descripción": "Masa de PM2.5, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Estimación emision combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM2,5 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Estimación de la emisión del combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2214,7 +2210,7 @@
     },
     "retc/emisiones:retc_emisiones_341_d_s_n_63_2023_mma_estimación_emision_combustible_primario_como_mp_mp10_mp2_5_debido_a_la_naturaleza_del_combustible_estimación_emision_combustible_secundario_como_mp_mp10_mp2_5_debido_a_la_naturaleza_del_combustible_": {
       "Nombre": "Emisiones: PM2.5, primary (D.S. N°63/2023 MMA. Estimación emision combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible.Estimación emision combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible.)",
-      "Descripción": "Masa de PM2.5, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Estimación emision combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible.Estimación emision combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM2,5 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Estimación de la emisión del combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible. Estimación de la emisión del combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2224,7 +2220,7 @@
     },
     "retc/emisiones:retc_emisiones_341_d_s_n_63_2023_mma_estimación_emision_combustible_primario_como_mp_mp10_mp2_5_debido_a_la_naturaleza_del_combustible_extrapolación_emision_combustible_secundario_de_mp_en_base_a_emisiones_ruea_": {
       "Nombre": "Emisiones: PM2.5, primary (D.S. N°63/2023 MMA. Estimación emision combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible.Extrapolación emision combustible secundario de MP, en base a emisiones RUEA.)",
-      "Descripción": "Masa de PM2.5, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Estimación emision combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible.Extrapolación emision combustible secundario de MP, en base a emisiones RUEA.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM2,5 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Estimación de la emisión del combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible. Extrapolación de la emisión del combustible secundario de MP, en base a emisiones RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2234,7 +2230,7 @@
     },
     "retc/emisiones:retc_emisiones_341_d_s_n_63_2023_mma_estimación_emision_combustible_primario_como_mp_mp10_mp2_5_debido_a_la_naturaleza_del_combustible_se_omite_emision_combustible_secundario_debido_a_que_no_es_posible_extrapolar_el_valor_de_la_normativa_": {
       "Nombre": "Emisiones: PM2.5, primary (D.S. N°63/2023 MMA. Estimación emision combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible.Se omite emision combustible secundario debido a que no es posible extrapolar el valor de la normativa.)",
-      "Descripción": "Masa de PM2.5, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Estimación emision combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible.Se omite emision combustible secundario debido a que no es posible extrapolar el valor de la normativa.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM2,5 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Estimación de la emisión del combustible primario como MP=MP10=MP2.5 debido a la naturaleza del combustible. Se omite la emisión del combustible secundario debido a que no es posible extrapolar el valor de la normativa. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2244,7 +2240,7 @@
     },
     "retc/emisiones:retc_emisiones_341_d_s_n_63_2023_mma_estimación_emision_combustible_secundario_como_mp_mp10_mp2_5_debido_a_la_naturaleza_del_combustible_": {
       "Nombre": "Emisiones: PM2.5, primary (D.S. N°63/2023 MMA. Estimación emision combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible.)",
-      "Descripción": "Masa de PM2.5, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Estimación emision combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM2,5 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Estimación de la emisión del combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2254,7 +2250,7 @@
     },
     "retc/emisiones:retc_emisiones_341_d_s_n_63_2023_mma_extrapolación_emision_combustible_primario_de_mp_en_base_a_emisiones_ruea_": {
       "Nombre": "Emisiones: PM2.5, primary (D.S. N°63/2023 MMA. Extrapolación emision combustible primario de MP, en base a emisiones RUEA.)",
-      "Descripción": "Masa de PM2.5, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Extrapolación emision combustible primario de MP, en base a emisiones RUEA.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM2,5 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Extrapolación de la emisión del combustible primario de MP, en base a emisiones RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2264,7 +2260,7 @@
     },
     "retc/emisiones:retc_emisiones_341_d_s_n_63_2023_mma_extrapolación_emision_combustible_primario_de_mp_en_base_a_emisiones_ruea_estimación_emision_combustible_secundario_como_mp_mp10_mp2_5_debido_a_la_naturaleza_del_combustible_": {
       "Nombre": "Emisiones: PM2.5, primary (D.S. N°63/2023 MMA. Extrapolación emision combustible primario de MP, en base a emisiones RUEA.Estimación emision combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible.)",
-      "Descripción": "Masa de PM2.5, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Extrapolación emision combustible primario de MP, en base a emisiones RUEA.Estimación emision combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM2,5 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Extrapolación de la emisión del combustible primario de MP, en base a emisiones RUEA. Estimación de la emisión del combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2274,7 +2270,7 @@
     },
     "retc/emisiones:retc_emisiones_341_d_s_n_63_2023_mma_extrapolación_emision_combustible_primario_de_mp_en_base_a_emisiones_ruea_extrapolación_emision_combustible_secundario_de_mp_en_base_a_emisiones_ruea_": {
       "Nombre": "Emisiones: PM2.5, primary (D.S. N°63/2023 MMA. Extrapolación emision combustible primario de MP, en base a emisiones RUEA.Extrapolación emision combustible secundario de MP, en base a emisiones RUEA.)",
-      "Descripción": "Masa de PM2.5, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Extrapolación emision combustible primario de MP, en base a emisiones RUEA.Extrapolación emision combustible secundario de MP, en base a emisiones RUEA.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM2,5 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Extrapolación de la emisión del combustible primario de MP, en base a emisiones RUEA. Extrapolación de la emisión del combustible secundario de MP, en base a emisiones RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2284,7 +2280,7 @@
     },
     "retc/emisiones:retc_emisiones_341_d_s_n_63_2023_mma_extrapolación_emision_combustible_primario_de_mp_en_base_a_emisiones_ruea_se_omite_emision_combustible_secundario_debido_a_que_no_es_posible_extrapolar_el_valor_de_la_normativa_": {
       "Nombre": "Emisiones: PM2.5, primary (D.S. N°63/2023 MMA. Extrapolación emision combustible primario de MP, en base a emisiones RUEA.Se omite emision combustible secundario debido a que no es posible extrapolar el valor de la normativa.)",
-      "Descripción": "Masa de PM2.5, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Extrapolación emision combustible primario de MP, en base a emisiones RUEA.Se omite emision combustible secundario debido a que no es posible extrapolar el valor de la normativa.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM2,5 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Extrapolación de la emisión del combustible primario de MP, en base a emisiones RUEA. Se omite la emisión del combustible secundario debido a que no es posible extrapolar el valor de la normativa. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2294,7 +2290,7 @@
     },
     "retc/emisiones:retc_emisiones_341_d_s_n_63_2023_mma_extrapolación_emision_combustible_secundario_de_mp_en_base_a_emisiones_ruea_": {
       "Nombre": "Emisiones: PM2.5, primary (D.S. N°63/2023 MMA. Extrapolación emision combustible secundario de MP, en base a emisiones RUEA.)",
-      "Descripción": "Masa de PM2.5, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Extrapolación emision combustible secundario de MP, en base a emisiones RUEA.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM2,5 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Extrapolación de la emisión del combustible secundario de MP, en base a emisiones RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2304,7 +2300,7 @@
     },
     "retc/emisiones:retc_emisiones_341_d_s_n_63_2023_mma_se_omite_emision_combustible_primario_debido_a_que_no_es_posible_extrapolar_el_valor_de_la_normativa_": {
       "Nombre": "Emisiones: PM2.5, primary (D.S. N°63/2023 MMA. Se omite emision combustible primario debido a que no es posible extrapolar el valor de la normativa.)",
-      "Descripción": "Masa de PM2.5, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Se omite emision combustible primario debido a que no es posible extrapolar el valor de la normativa.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM2,5 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Se omite la emisión del combustible primario debido a que no es posible extrapolar el valor de la normativa. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2314,7 +2310,7 @@
     },
     "retc/emisiones:retc_emisiones_341_d_s_n_63_2023_mma_se_omite_emision_combustible_primario_debido_a_que_no_es_posible_extrapolar_el_valor_de_la_normativa_estimación_emision_combustible_secundario_como_mp_mp10_mp2_5_debido_a_la_naturaleza_del_combustible_": {
       "Nombre": "Emisiones: PM2.5, primary (D.S. N°63/2023 MMA. Se omite emision combustible primario debido a que no es posible extrapolar el valor de la normativa.Estimación emision combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible.)",
-      "Descripción": "Masa de PM2.5, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Se omite emision combustible primario debido a que no es posible extrapolar el valor de la normativa.Estimación emision combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM2,5 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Se omite la emisión del combustible primario debido a que no es posible extrapolar el valor de la normativa. Estimación de la emisión del combustible secundario como MP=MP10=MP2.5 debido a la naturaleza del combustible. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2324,7 +2320,7 @@
     },
     "retc/emisiones:retc_emisiones_341_d_s_n_63_2023_mma_se_omite_emision_combustible_primario_debido_a_que_no_es_posible_extrapolar_el_valor_de_la_normativa_extrapolación_emision_combustible_secundario_de_mp_en_base_a_emisiones_ruea_": {
       "Nombre": "Emisiones: PM2.5, primary (D.S. N°63/2023 MMA. Se omite emision combustible primario debido a que no es posible extrapolar el valor de la normativa.Extrapolación emision combustible secundario de MP, en base a emisiones RUEA.)",
-      "Descripción": "Masa de PM2.5, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Se omite emision combustible primario debido a que no es posible extrapolar el valor de la normativa.Extrapolación emision combustible secundario de MP, en base a emisiones RUEA.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM2,5 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Se omite la emisión del combustible primario debido a que no es posible extrapolar el valor de la normativa. Extrapolación de la emisión del combustible secundario de MP, en base a emisiones RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2334,7 +2330,7 @@
     },
     "retc/emisiones:retc_emisiones_341_d_s_n_63_2023_mma_se_omite_emision_combustible_secundario_debido_a_que_no_es_posible_extrapolar_el_valor_de_la_normativa_": {
       "Nombre": "Emisiones: PM2.5, primary (D.S. N°63/2023 MMA. Se omite emision combustible secundario debido a que no es posible extrapolar el valor de la normativa.)",
-      "Descripción": "Masa de PM2.5, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Se omite emision combustible secundario debido a que no es posible extrapolar el valor de la normativa.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM2,5 emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Se omite la emisión del combustible secundario debido a que no es posible extrapolar el valor de la normativa. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2344,7 +2340,7 @@
     },
     "retc/emisiones:retc_emisiones_341_ruea": {
       "Nombre": "Emisiones: PM2.5, primary (RUEA)",
-      "Descripción": "Masa de PM2.5, primary emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: RUEA. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de material particulado primario PM2,5 emitida por fuentes puntuales ubicadas en la comuna del establecimiento, según los registros RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
@@ -2354,7 +2350,7 @@
     },
     "retc/emisiones:retc_emisiones_380_d_s_n_13_2011_mma_distribución_emisiones_establecimiento_en_fuentes_individuales_disponibles_en_ruea_d_s_n_13_2011_mma_distribución_emisiones_establecimiento_en_fuentes_individuales_disponibles_en_ruea_": {
       "Nombre": "Emisiones: Sulfur dioxide (D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.)",
-      "Descripción": "Masa de Sulfur dioxide emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de dióxido de azufre emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°13/2011 MMA. Distribución de las emisiones del establecimiento en fuentes individuales disponibles en RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2364,7 +2360,7 @@
     },
     "retc/emisiones:retc_emisiones_380_d_s_n_28_2013_mma_distribución_emisiones_establecimiento_en_fuentes_individuales_disponibles_en_ruea_": {
       "Nombre": "Emisiones: Sulfur dioxide (D.S. N°28/2013 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.)",
-      "Descripción": "Masa de Sulfur dioxide emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°28/2013 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de dióxido de azufre emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°28/2013 MMA. Distribución de las emisiones del establecimiento en fuentes individuales disponibles en RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2374,7 +2370,7 @@
     },
     "retc/emisiones:retc_emisiones_380_d_s_n_63_2023_mma_d_s_n_63_2023_mma": {
       "Nombre": "Emisiones: Sulfur dioxide (D.S. N°63/2023 MMA. D.S. N°63/2023 MMA)",
-      "Descripción": "Masa de Sulfur dioxide emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. D.S. N°63/2023 MMA. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de dióxido de azufre emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2384,7 +2380,7 @@
     },
     "retc/emisiones:retc_emisiones_380_ruea": {
       "Nombre": "Emisiones: Sulfur dioxide (RUEA)",
-      "Descripción": "Masa de Sulfur dioxide emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: RUEA. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de dióxido de azufre emitida por fuentes puntuales ubicadas en la comuna del establecimiento, según los registros RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2394,7 +2390,7 @@
     },
     "retc/emisiones:retc_emisiones_380_ruea_estimación_a_partir_del_sox_se_asume_98_del_sox_es_so2": {
       "Nombre": "Emisiones: Sulfur dioxide (RUEA. Estimación a partir del SOx, se asume 98% del SOx es SO2)",
-      "Descripción": "Masa de Sulfur dioxide emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: RUEA. Estimación a partir del SOx, se asume 98% del SOx es SO2. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de dióxido de azufre emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: RUEA. Estimación a partir del SOx, se asume 98% del SOx es SO2. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2404,7 +2400,7 @@
     },
     "retc/emisiones:retc_emisiones_381_d_s_n_13_2011_mma_distribución_emisiones_establecimiento_en_fuentes_individuales_disponibles_en_ruea_d_s_n_13_2011_mma_distribución_emisiones_establecimiento_en_fuentes_individuales_disponibles_en_ruea_aproximación_en_base_a_so2_asumiendo_98_de_sox_es_so2": {
       "Nombre": "Emisiones: Sulfur oxides (SOx) (D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. Aproximación en base a SO2, asumiendo 98% de SOx es SO2)",
-      "Descripción": "Masa de Sulfur oxides emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: SOx) (D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. D.S. N°13/2011 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. Aproximación en base a SO2, asumiendo 98% de SOx es SO2. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de óxidos de azufre (SOx) emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°13/2011 MMA. Distribución de las emisiones del establecimiento en fuentes individuales disponibles en RUEA. Aproximación en base a SO2, asumiendo 98% de SOx es SO2. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2414,7 +2410,7 @@
     },
     "retc/emisiones:retc_emisiones_381_d_s_n_28_2013_mma_distribución_emisiones_establecimiento_en_fuentes_individuales_disponibles_en_ruea_aproximación_en_base_a_so2_asumiendo_98_de_sox_es_so2": {
       "Nombre": "Emisiones: Sulfur oxides (SOx) (D.S. N°28/2013 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. Aproximación en base a SO2, asumiendo 98% de SOx es SO2)",
-      "Descripción": "Masa de Sulfur oxides emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: SOx) (D.S. N°28/2013 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. Aproximación en base a SO2, asumiendo 98% de SOx es SO2. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de óxidos de azufre (SOx) emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°28/2013 MMA. Distribución de las emisiones del establecimiento en fuentes individuales disponibles en RUEA. Aproximación en base a SO2, asumiendo 98% de SOx es SO2. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2424,7 +2420,7 @@
     },
     "retc/emisiones:retc_emisiones_381_d_s_n_63_2023_mma_d_s_n_63_2023_mma_aproximación_en_base_a_so2_asumiendo_98_de_sox_es_so2": {
       "Nombre": "Emisiones: Sulfur oxides (SOx) (D.S. N°63/2023 MMA. D.S. N°63/2023 MMA. Aproximación en base a SO2, asumiendo 98% de SOx es SO2)",
-      "Descripción": "Masa de Sulfur oxides emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: SOx) (D.S. N°63/2023 MMA. D.S. N°63/2023 MMA. Aproximación en base a SO2, asumiendo 98% de SOx es SO2. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de óxidos de azufre (SOx) emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°63/2023 MMA. Aproximación en base a SO2, asumiendo 98% de SOx es SO2. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2434,7 +2430,7 @@
     },
     "retc/emisiones:retc_emisiones_381_ruea": {
       "Nombre": "Emisiones: Sulfur oxides (SOx) (RUEA)",
-      "Descripción": "Masa de Sulfur oxides emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: SOx) (RUEA. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de óxidos de azufre (SOx) emitida por fuentes puntuales ubicadas en la comuna del establecimiento, según los registros RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
@@ -2444,7 +2440,7 @@
     },
     "retc/emisiones:retc_emisiones_381_ruea_estimación_a_partir_del_so2_se_asume_98_del_sox_es_so2": {
       "Nombre": "Emisiones: Sulfur oxides (SOx) (RUEA. Estimación a partir del SO2, se asume 98% del SOx es SO2)",
-      "Descripción": "Masa de Sulfur oxides emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: SOx) (RUEA. Estimación a partir del SO2, se asume 98% del SOx es SO2. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de óxidos de azufre (SOx) emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: RUEA. Estimación a partir del SO2, se asume 98% del SOx es SO2. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2454,7 +2450,7 @@
     },
     "retc/emisiones:retc_emisiones_397_ruea": {
       "Nombre": "Emisiones: Toluene (RUEA)",
-      "Descripción": "Masa de Toluene emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: RUEA. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de tolueno emitida por fuentes puntuales ubicadas en la comuna del establecimiento, según los registros RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
@@ -2464,7 +2460,7 @@
     },
     "retc/emisiones:retc_emisiones_417_ruea": {
       "Nombre": "Emisiones: Volatile organic compounds (VOC) (RUEA)",
-      "Descripción": "Masa de Volatile organic compounds emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: VOC) (RUEA. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de compuestos orgánicos volátiles (VOC) emitida por fuentes puntuales ubicadas en la comuna del establecimiento, según los registros RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
@@ -2474,7 +2470,7 @@
     },
     "retc/emisiones:retc_emisiones_87_ruea": {
       "Nombre": "Emisiones: Ammonia (RUEA)",
-      "Descripción": "Masa de Ammonia emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: RUEA. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de amoníaco emitida por fuentes puntuales ubicadas en la comuna del establecimiento, según los registros RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
@@ -2484,7 +2480,7 @@
     },
     "retc/emisiones:retc_emisiones_93_d_s_n_28_2013_mma_distribución_emisiones_establecimiento_en_fuentes_individuales_disponibles_en_ruea_": {
       "Nombre": "Emisiones: Arsenic (D.S. N°28/2013 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.)",
-      "Descripción": "Masa de Arsenic emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°28/2013 MMA. Distribución emisiones establecimiento en fuentes individuales disponibles en RUEA.. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de arsénico emitida por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: D.S. N°28/2013 MMA. Distribución de las emisiones del establecimiento en fuentes individuales disponibles en RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "neutro",
@@ -2494,7 +2490,7 @@
     },
     "retc/emisiones:retc_emisiones_93_ruea": {
       "Nombre": "Emisiones: Arsenic (RUEA)",
-      "Descripción": "Masa de Arsenic emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: RUEA. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de arsénico emitida por fuentes puntuales ubicadas en la comuna del establecimiento, según los registros RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
@@ -2504,7 +2500,7 @@
     },
     "retc/emisiones:retc_emisiones_98_ruea": {
       "Nombre": "Emisiones: Benzene (RUEA)",
-      "Descripción": "Masa de Benzene emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: RUEA. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de benceno emitida por fuentes puntuales ubicadas en la comuna del establecimiento, según los registros RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
@@ -2514,7 +2510,7 @@
     },
     "retc/emisiones:retc_emisiones_999_ruea": {
       "Nombre": "Emisiones: PCDD-F (RUEA)",
-      "Descripción": "Masa de PCDD-F emitida durante el año por fuentes puntuales ubicadas en la comuna del establecimiento. Procedencia de la medición o estimación: RUEA. Representa emisiones industriales registradas, no concentración ambiental ni exposición de residentes. La unidad y sus límites documentales se indican en los comentarios de clasificación.",
+      "Descripción": "Masa anual de dioxinas y furanos (PCDD-F) emitida por fuentes puntuales ubicadas en la comuna del establecimiento, según los registros RUEA. La cifra corresponde a emisiones industriales. No mide la concentración ambiental ni la exposición de la población.",
       "Subsistema": "Sostenibilidad ambiental",
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
@@ -2529,7 +2525,7 @@
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
       "Grupo de revisión": "Residuos por eliminación y método de reporte",
-      "Comentarios de clasificación": "Revisar la cobertura de los registros declarados y estimados por distintos métodos para el mismo tratamiento. Comprobar si corresponden a unidades distintas o a mediciones alternativas antes de combinarlos.",
+      "Comentarios de clasificación": "La cobertura puede variar entre registros declarados y estimados. Para un mismo tratamiento, los distintos métodos pueden representar mediciones alternativas de los mismos residuos, por lo que sumarlas puede duplicar cantidades.",
       "En estudio 2016": false
     },
     "retc/residuos:retc_residuos_eliminación_estimado_factor_regional_": {
@@ -2539,7 +2535,7 @@
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
       "Grupo de revisión": "Residuos por eliminación y método de reporte",
-      "Comentarios de clasificación": "Revisar la cobertura de los registros declarados y estimados por distintos métodos para el mismo tratamiento. Comprobar si corresponden a unidades distintas o a mediciones alternativas antes de combinarlos.",
+      "Comentarios de clasificación": "La cobertura puede variar entre registros declarados y estimados. Para un mismo tratamiento, los distintos métodos pueden representar mediciones alternativas de los mismos residuos, por lo que sumarlas puede duplicar cantidades.",
       "En estudio 2016": false
     },
     "retc/residuos:retc_residuos_eliminación_estimado_mediana_": {
@@ -2549,7 +2545,7 @@
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
       "Grupo de revisión": "Residuos por eliminación y método de reporte",
-      "Comentarios de clasificación": "Revisar la cobertura de los registros declarados y estimados por distintos métodos para el mismo tratamiento. Comprobar si corresponden a unidades distintas o a mediciones alternativas antes de combinarlos.",
+      "Comentarios de clasificación": "La cobertura puede variar entre registros declarados y estimados. Para un mismo tratamiento, los distintos métodos pueden representar mediciones alternativas de los mismos residuos, por lo que sumarlas puede duplicar cantidades.",
       "En estudio 2016": false
     },
     "retc/residuos:retc_residuos_none_declarado": {
@@ -2559,7 +2555,7 @@
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
       "Grupo de revisión": "Residuos por tratamiento no informado y método de reporte",
-      "Comentarios de clasificación": "Etiqueta None reemplazada por Tratamiento no informado; el ID se mantiene para no romper el vínculo con los datos. Revisar la cobertura de los registros declarados y estimados por distintos métodos para el mismo tratamiento. Comprobar si corresponden a unidades distintas o a mediciones alternativas antes de combinarlos.",
+      "Comentarios de clasificación": "La cobertura puede variar entre registros declarados y estimados. Para un mismo tratamiento, los distintos métodos pueden representar mediciones alternativas de los mismos residuos, por lo que sumarlas puede duplicar cantidades.",
       "Nombre ICC": "Residuos: Tratamiento no informado (Declarado)",
       "En estudio 2016": false
     },
@@ -2570,7 +2566,7 @@
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
       "Grupo de revisión": "Residuos por tratamiento no informado y método de reporte",
-      "Comentarios de clasificación": "Etiqueta None reemplazada por Tratamiento no informado; el ID se mantiene para no romper el vínculo con los datos. Revisar la cobertura de los registros declarados y estimados por distintos métodos para el mismo tratamiento. Comprobar si corresponden a unidades distintas o a mediciones alternativas antes de combinarlos.",
+      "Comentarios de clasificación": "La cobertura puede variar entre registros declarados y estimados. Para un mismo tratamiento, los distintos métodos pueden representar mediciones alternativas de los mismos residuos, por lo que sumarlas puede duplicar cantidades.",
       "Nombre ICC": "Residuos: Tratamiento no informado (Estimado (Factor Regional))",
       "En estudio 2016": false
     },
@@ -2581,7 +2577,7 @@
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
       "Grupo de revisión": "Residuos por tratamiento no informado y método de reporte",
-      "Comentarios de clasificación": "Etiqueta None reemplazada por Tratamiento no informado; el ID se mantiene para no romper el vínculo con los datos. Revisar la cobertura de los registros declarados y estimados por distintos métodos para el mismo tratamiento. Comprobar si corresponden a unidades distintas o a mediciones alternativas antes de combinarlos.",
+      "Comentarios de clasificación": "La cobertura puede variar entre registros declarados y estimados. Para un mismo tratamiento, los distintos métodos pueden representar mediciones alternativas de los mismos residuos, por lo que sumarlas puede duplicar cantidades.",
       "Nombre ICC": "Residuos: Tratamiento no informado (Estimado (Mediana))",
       "En estudio 2016": false
     },
@@ -2592,7 +2588,7 @@
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
       "Grupo de revisión": "Residuos por recepción y almacenamiento y método de reporte",
-      "Comentarios de clasificación": "Revisar la cobertura de los registros declarados y estimados por distintos métodos para el mismo tratamiento. Comprobar si corresponden a unidades distintas o a mediciones alternativas antes de combinarlos.",
+      "Comentarios de clasificación": "La cobertura puede variar entre registros declarados y estimados. Para un mismo tratamiento, los distintos métodos pueden representar mediciones alternativas de los mismos residuos, por lo que sumarlas puede duplicar cantidades.",
       "En estudio 2016": false
     },
     "retc/residuos:retc_residuos_recepción_y_almacenamiento_estimado_factor_regional_": {
@@ -2602,7 +2598,7 @@
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
       "Grupo de revisión": "Residuos por recepción y almacenamiento y método de reporte",
-      "Comentarios de clasificación": "Revisar la cobertura de los registros declarados y estimados por distintos métodos para el mismo tratamiento. Comprobar si corresponden a unidades distintas o a mediciones alternativas antes de combinarlos.",
+      "Comentarios de clasificación": "La cobertura puede variar entre registros declarados y estimados. Para un mismo tratamiento, los distintos métodos pueden representar mediciones alternativas de los mismos residuos, por lo que sumarlas puede duplicar cantidades.",
       "En estudio 2016": false
     },
     "retc/residuos:retc_residuos_recepción_y_almacenamiento_estimado_mediana_": {
@@ -2612,7 +2608,7 @@
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
       "Grupo de revisión": "Residuos por recepción y almacenamiento y método de reporte",
-      "Comentarios de clasificación": "Revisar la cobertura de los registros declarados y estimados por distintos métodos para el mismo tratamiento. Comprobar si corresponden a unidades distintas o a mediciones alternativas antes de combinarlos.",
+      "Comentarios de clasificación": "La cobertura puede variar entre registros declarados y estimados. Para un mismo tratamiento, los distintos métodos pueden representar mediciones alternativas de los mismos residuos, por lo que sumarlas puede duplicar cantidades.",
       "En estudio 2016": false
     },
     "retc/residuos:retc_residuos_valorización_declarado": {
@@ -2622,7 +2618,7 @@
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
       "Grupo de revisión": "Residuos por valorización y método de reporte",
-      "Comentarios de clasificación": "Revisar la cobertura de los registros declarados y estimados por distintos métodos para el mismo tratamiento. Comprobar si corresponden a unidades distintas o a mediciones alternativas antes de combinarlos.",
+      "Comentarios de clasificación": "La cobertura puede variar entre registros declarados y estimados. Para un mismo tratamiento, los distintos métodos pueden representar mediciones alternativas de los mismos residuos, por lo que sumarlas puede duplicar cantidades.",
       "En estudio 2016": false
     },
     "retc/residuos:retc_residuos_valorización_estimado_mediana_": {
@@ -2632,7 +2628,7 @@
       "Categoría": "Emisiones y Calidad Ambiental",
       "Sentido": "negativo",
       "Grupo de revisión": "Residuos por valorización y método de reporte",
-      "Comentarios de clasificación": "Revisar la cobertura de los registros declarados y estimados por distintos métodos para el mismo tratamiento. Comprobar si corresponden a unidades distintas o a mediciones alternativas antes de combinarlos.",
+      "Comentarios de clasificación": "La cobertura puede variar entre registros declarados y estimados. Para un mismo tratamiento, los distintos métodos pueden representar mediciones alternativas de los mismos residuos, por lo que sumarlas puede duplicar cantidades.",
       "En estudio 2016": false
     },
     "senapred:senapred_c2_cc": {
@@ -2662,7 +2658,7 @@
       "Categoría": "Exposición a Riesgos",
       "Sentido": "neutro",
       "Grupo de revisión": "ICFSR y componentes",
-      "Comentarios de clasificación": "Asignación ICC del índice integrado de factores subyacentes del riesgo a Exposición a Riesgos como aproximación a la vulnerabilidad territorial. Integra ordenamiento territorial, cambio climático y recursos naturales, condiciones socioeconómicas y gobernanza. Mayor puntaje representa mayores factores de riesgo. Revisar su inclusión conjunta con los cuatro componentes para evitar ponderar repetidamente la misma información. Referencia: https://senapred.cl/factores-subyacentes/ El índice es una combinación lineal de los cuatro componentes activos. Su sentido neutro evita duplicar la aportación de esos componentes al índice de competitividad.",
+      "Comentarios de clasificación": "Asignación ICC del índice integrado de factores subyacentes del riesgo a Exposición a Riesgos como aproximación a la vulnerabilidad territorial. Integra ordenamiento territorial, cambio climático y recursos naturales, condiciones socioeconómicas y gobernanza. Mayor puntaje representa mayores factores de riesgo. Referencia: https://senapred.cl/factores-subyacentes/ El índice es una combinación lineal de los cuatro componentes activos. Su sentido neutro evita duplicar la aportación de esos componentes al índice de competitividad.",
       "En estudio 2016": false
     },
     "senapred:senapred_c2_ot": {
@@ -2722,7 +2718,7 @@
       "Categoría": "Dinámica Empresarial",
       "Sentido": "neutro",
       "Grupo de revisión": "Número de empresas total y por tamaño",
-      "Comentarios de clasificación": "Revisar la representación conjunta del total y sus desgloses por tamaño para evitar ponderaciones repetidas. La selección o combinación requiere una decisión metodológica.",
+      "Comentarios de clasificación": "Los desgloses por tamaño forman parte del total comunal de empresas. Ponderar el total junto con sus desgloses puede duplicar la contribución de las mismas empresas.",
       "En estudio 2016": false
     },
     "sii/empresas:sii_numero_de_empresas_grande": {
@@ -2732,7 +2728,7 @@
       "Categoría": "Dinámica Empresarial",
       "Sentido": "neutro",
       "Grupo de revisión": "Número de empresas total y por tamaño",
-      "Comentarios de clasificación": "Revisar la representación conjunta del total y sus desgloses por tamaño para evitar ponderaciones repetidas. La selección o combinación requiere una decisión metodológica.",
+      "Comentarios de clasificación": "Los desgloses por tamaño forman parte del total comunal de empresas. Ponderar el total junto con sus desgloses puede duplicar la contribución de las mismas empresas.",
       "En estudio 2016": false
     },
     "sii/empresas:sii_numero_de_empresas_mediana": {
@@ -2742,7 +2738,7 @@
       "Categoría": "Dinámica Empresarial",
       "Sentido": "neutro",
       "Grupo de revisión": "Número de empresas total y por tamaño",
-      "Comentarios de clasificación": "Revisar la representación conjunta del total y sus desgloses por tamaño para evitar ponderaciones repetidas. La selección o combinación requiere una decisión metodológica.",
+      "Comentarios de clasificación": "Los desgloses por tamaño forman parte del total comunal de empresas. Ponderar el total junto con sus desgloses puede duplicar la contribución de las mismas empresas.",
       "En estudio 2016": false
     },
     "sii/empresas:sii_numero_de_empresas_micro": {
@@ -2752,7 +2748,7 @@
       "Categoría": "Dinámica Empresarial",
       "Sentido": "neutro",
       "Grupo de revisión": "Número de empresas total y por tamaño",
-      "Comentarios de clasificación": "Revisar la representación conjunta del total y sus desgloses por tamaño para evitar ponderaciones repetidas. La selección o combinación requiere una decisión metodológica.",
+      "Comentarios de clasificación": "Los desgloses por tamaño forman parte del total comunal de empresas. Ponderar el total junto con sus desgloses puede duplicar la contribución de las mismas empresas.",
       "En estudio 2016": false
     },
     "sii/empresas:sii_numero_de_empresas_pequena": {
@@ -2762,7 +2758,7 @@
       "Categoría": "Dinámica Empresarial",
       "Sentido": "neutro",
       "Grupo de revisión": "Número de empresas total y por tamaño",
-      "Comentarios de clasificación": "Revisar la representación conjunta del total y sus desgloses por tamaño para evitar ponderaciones repetidas. La selección o combinación requiere una decisión metodológica.",
+      "Comentarios de clasificación": "Los desgloses por tamaño forman parte del total comunal de empresas. Ponderar el total junto con sus desgloses puede duplicar la contribución de las mismas empresas.",
       "En estudio 2016": false
     },
     "sii/empresas:sii_numero_de_empresas_sin_ventas_sin_informacion": {
@@ -2772,7 +2768,7 @@
       "Categoría": "Dinámica Empresarial",
       "Sentido": "neutro",
       "Grupo de revisión": "Número de empresas total y por tamaño",
-      "Comentarios de clasificación": "Revisar la representación conjunta del total y sus desgloses por tamaño para evitar ponderaciones repetidas. La selección o combinación requiere una decisión metodológica.",
+      "Comentarios de clasificación": "Los desgloses por tamaño forman parte del total comunal de empresas. Ponderar el total junto con sus desgloses puede duplicar la contribución de las mismas empresas.",
       "En estudio 2016": false
     },
     "sii/empresas:sii_numero_de_trabajadores_dependientes_informados": {
@@ -2892,7 +2888,7 @@
       "Categoría": "Entorno Urbano",
       "Sentido": "positivo",
       "Grupo de revisión": null,
-      "Comentarios de clasificación": "La existencia de un plan regulador aproxima disponibilidad de un instrumento formal para ordenar el desarrollo urbano. Su efectividad depende de la vigencia, contenido y aplicación del plan. La existencia acredita un instrumento formal. Su interpretación requiere revisar contenido, aplicación y comparabilidad de las necesidades de planificación entre comunas urbanas y rurales.",
+      "Comentarios de clasificación": "La existencia de un plan regulador acredita un instrumento formal de ordenamiento urbano. Su efectividad depende de la vigencia, el contenido y la aplicación del plan. Las necesidades de planificación difieren entre comunas urbanas y rurales.",
       "En estudio 2016": false
     },
     "sinim_observatorio:sinim_base_mavm": {
@@ -2902,7 +2898,7 @@
       "Categoría": "Recursos Naturales y Ecosistemas",
       "Sentido": "neutro",
       "Grupo de revisión": "Áreas verdes con mantenimiento",
-      "Comentarios de clasificación": "Revisar la relación entre superficie absoluta con mantenimiento y superficie por habitante, verificando cobertura, período y denominador. La superficie absoluta depende del tamaño territorial y de la población atendida. Su comparación requiere un denominador pertinente y revisar la calidad de los valores publicados y la posible superposición con otras medidas de áreas verdes.",
+      "Comentarios de clasificación": "La comparación de la superficie total con mantenimiento y la superficie por habitante depende de la cobertura, el período y la población usada como denominador. La superficie absoluta depende del tamaño territorial y de la población atendida. La comparabilidad depende del denominador, la calidad de los valores publicados y el posible solapamiento con otras medidas de áreas verdes.",
       "En estudio 2016": false
     },
     "sinim_observatorio:sinim_base_mmpqc": {
@@ -2912,7 +2908,7 @@
       "Categoría": "Recursos Naturales y Ecosistemas",
       "Sentido": "neutro",
       "Grupo de revisión": null,
-      "Comentarios de clasificación": "Una mayor superficie de parques urbanos aproxima más recursos verdes de uso público. La comparación depende del tamaño de la población, distribución y estado de esos espacios. La superficie absoluta de parques depende del tamaño territorial y de la población atendida. Su comparación requiere un denominador pertinente y revisar la calidad de los valores publicados y la posible superposición con otras medidas de áreas verdes.",
+      "Comentarios de clasificación": "Una mayor superficie de parques urbanos aproxima más recursos verdes de uso público. La comparación depende del tamaño de la población, distribución y estado de esos espacios. La superficie absoluta de parques depende del tamaño territorial y de la población atendida. La comparabilidad depende del denominador, la calidad de los valores publicados y el posible solapamiento con otras medidas de áreas verdes.",
       "En estudio 2016": false
     },
     "sinim_observatorio:sinim_base_mmpzc": {
@@ -2922,7 +2918,7 @@
       "Categoría": "Recursos Naturales y Ecosistemas",
       "Sentido": "neutro",
       "Grupo de revisión": null,
-      "Comentarios de clasificación": "Una mayor superficie de plazas aproxima más recursos verdes de uso público. La comparación depende del tamaño de la población, distribución y estado de esos espacios. La superficie absoluta de plazas depende del tamaño territorial y de la población atendida. Su comparación requiere un denominador pertinente y revisar la calidad de los valores publicados y la posible superposición con otras medidas de áreas verdes.",
+      "Comentarios de clasificación": "Una mayor superficie de plazas aproxima más recursos verdes de uso público. La comparación depende del tamaño de la población, distribución y estado de esos espacios. La superficie absoluta de plazas depende del tamaño territorial y de la población atendida. La comparabilidad depende del denominador, la calidad de los valores publicados y el posible solapamiento con otras medidas de áreas verdes.",
       "En estudio 2016": false
     },
     "sinim_observatorio:sinim_base_mnsegciurr": {
@@ -3042,7 +3038,7 @@
       "Categoría": "Mercado de Trabajo",
       "Sentido": "positivo",
       "En estudio 2016": false,
-      "Comentarios de clasificación": "Aprobado por el usuario el 4 de diciembre de 2026. Renta laboral anual por relación dependiente equivalente de año completo, vinculada a la remuneración del trabajo. Sentido positivo por mayores ingresos laborales. Comparte el universo del formulario 1887 con su denominador. Se asigna por domicilio tributario del empleador y no mide productividad ni ingresos de residentes. Fuente metodológica: https://www.sii.cl/sobre_el_sii/estadisticas_de_empresas.html ."
+      "Comentarios de clasificación": "Renta laboral anual por relación dependiente equivalente de año completo, vinculada a la remuneración del trabajo. Sentido positivo por mayores ingresos laborales. Comparte el universo del formulario 1887 con su denominador. Se asigna por domicilio tributario del empleador y no mide productividad ni ingresos de residentes. Fuente metodológica: https://www.sii.cl/sobre_el_sii/estadisticas_de_empresas.html ."
     },
     "sii/derivados:sii_primeras_inscripciones_por_100_empresas": {
       "Nombre": "Primeros inicios de actividades de primera categoría por cada 100 empresas",
@@ -3051,7 +3047,7 @@
       "Categoría": "Dinámica Empresarial",
       "Sentido": "positivo",
       "En estudio 2016": false,
-      "Comentarios de clasificación": "Aprobado por el usuario el 4 de diciembre de 2026. Aproxima la entrada formal de contribuyentes de primera categoría respecto del stock empresarial tributario de la misma comuna y año. Sentido positivo como renovación empresarial. No mide crecimiento neto, supervivencia ni empresas activas nacidas en la comuna. Los universos del flujo y del stock no son idénticos. Localización por domicilio tributario. Fuente: https://www.sii.cl/sobre_el_sii/inicio_de_actividades_por_ano.html y https://www.sii.cl/sobre_el_sii/estadisticas_de_empresas.html ."
+      "Comentarios de clasificación": "Aproxima la entrada formal de contribuyentes de primera categoría respecto del stock empresarial tributario de la misma comuna y año. Sentido positivo como renovación empresarial. No mide crecimiento neto, supervivencia ni empresas activas nacidas en la comuna. Los universos del flujo y del stock no son idénticos. Localización por domicilio tributario. Fuente: https://www.sii.cl/sobre_el_sii/inicio_de_actividades_por_ano.html y https://www.sii.cl/sobre_el_sii/estadisticas_de_empresas.html ."
     },
     "observatorio_publico/derivados:superficie_comunal_km2": {
       "Nombre": "Superficie comunal reconstruida de la DPA 2018 (km²)",
@@ -3290,7 +3286,7 @@
       "Descripción": "Personas censadas, incluidas las de viviendas colectivas y en situación de calle.",
       "Subsistema": "Economía",
       "Grupo de revisión": "Población censada y estimada",
-      "Comentarios de clasificación": "Antecedente ICC 2016: tamaño del mercado de trabajo, medido mediante población. Se actualizan el censo y la unidad territorial, sin atribuir a las comunas las delimitaciones urbanas originales. Población censada y estimada corresponden a referencias demográficas distintas. Revisar la coherencia de la medida usada como indicador y como denominador.",
+      "Comentarios de clasificación": "Antecedente ICC 2016: tamaño del mercado de trabajo, medido mediante población. Se actualizan el censo y la unidad territorial, sin atribuir a las comunas las delimitaciones urbanas originales. Población censada y estimada corresponden a referencias demográficas distintas. La elección de una u otra como denominador afecta la comparabilidad de los indicadores.",
       "En estudio 2016": true
     },
     "observatorio_publico:sii_microempresas_pct": {
